@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the three standalone Rev B2 ASME Y14.5-2018 A3 drawing sheets."""
+"""Build the three standalone Rev B3 ASME Y14.5-2018 A3 drawing sheets."""
 
 from __future__ import annotations
 
@@ -290,7 +290,7 @@ def place_sheet_symbol(
 
 
 def build_bom_symbol(builder: SheetBuilder) -> None:
-    widths = [9.0, 45.0, 7.0, 40.0, 19.0]
+    widths = [10.0, 49.0, 10.0, 36.0, 21.0]
     row_h = 4.25
     rows = [
         ["ITEM", "PART NAME", "QTY", "MATERIAL", "UNIT MASS (g)"],
@@ -298,13 +298,8 @@ def build_bom_symbol(builder: SheetBuilder) -> None:
         ["2", "baffle_plate (BAFFLE PLATE)", "1", "316L SS", MASS_BAFFLE],
         ["3", "injector_faceplate (SHOWERHEAD)", "1", "316L SS", MASS_FACEPLATE],
         ["4", "chamber_adapter_ring", "1", "316L SS", MASS_RING],
-        [
-            "5",
-            "upper PTFE/FKM / lower C-seal",
-            "2",
-            "PTFE/FKM + MET C-SEAL/FFKM",
-            MASS_ORING,
-        ],
+        ["5", "upper manifold seal", "1", "PTFE / FKM (Viton)", MASS_ORING],
+        ["6", "lower chamber seal", "1", "Metallic C-Seal / FFKM", MASS_ORING],
         ["REF", "12X SHCS + NUTS/WASHERS", "12", "STEEL (REF)", "REF"],
     ]
     nrows = len(rows)
@@ -336,7 +331,7 @@ def build_bom_symbol(builder: SheetBuilder) -> None:
         for c, cell in enumerate(row):
             align = "centre" if c in (0, 2, 4) else "left"
             tx = x + (widths[c] / 2.0 if align == "centre" else 1.2)
-            cell_cap = 1.20 if (r == 5 and c == 3) else 1.75
+            cell_cap = 1.70
             pieces.append(text_piece([tx, y], cell, cap=cell_cap, align=align))
             x += widths[c]
     res = builder.run(
@@ -356,7 +351,7 @@ def build_bom_symbol(builder: SheetBuilder) -> None:
                 "command": "drawing.symbol.place",
                 "params": {
                     "anchor": {"sheet": builder.sheet_id},
-                    "at": [282.0, 74.0],
+                    "at": [278.0, 74.0],
                     "symbol": symbol_id,
                     "scale": 1,
                     "angle": 0,
@@ -393,8 +388,8 @@ def repoint_scdwg_source(path: Path) -> None:
 def finalize_sheet(sb: SheetBuilder, name: str, preview_png: bool = False) -> None:
     FINAL_DIR.mkdir(parents=True, exist_ok=True)
     scdwg = FINAL_DIR / f"{name}.scdwg"
-    pdf = FINAL_DIR / f"{name}_revB2.pdf"
-    png = FINAL_DIR / f"{name}_revB2.png"
+    pdf = FINAL_DIR / f"{name}_revB3.pdf"
+    png = FINAL_DIR / f"{name}_revB3.png"
     check_json = sb.sheet_root / f"{sb.key}_check.json"
     proc = subprocess.run(
         [CLI, "check", str(sb.design), "--json-out", str(check_json)],
@@ -623,7 +618,7 @@ def build_sheet1() -> None:
         "document_type": "ASSEMBLY",
         "document_status": "FOR MFG",
         "language": "EN",
-        "revision": "Rev B2",
+        "revision": "Rev B3",
         "department": "MECHANICAL ENG",
     }
     top_pos = [300.0, 203.0]
@@ -886,7 +881,7 @@ def build_sheet1() -> None:
     )
     sb.run(
         [
-            note({"sheet": sb.sheet_id}, [14, 22], notes_text, cap=1.45, align="left"),
+            note({"sheet": sb.sheet_id}, [14, 26], notes_text, cap=1.30, align="left"),
             note(
                 {"sheet": sb.sheet_id},
                 [300, 136],
@@ -981,8 +976,8 @@ def build_sheet1() -> None:
         ("BALLOON_2", "2", [134, 206], sp(30, 39)),  # baffle plate
         ("BALLOON_3", "3", [80, 184], sp(-30, 12)),  # faceplate body clear of orifices
         ("BALLOON_4", "4", [70, 154.5], sp(-62, -3.5)),  # chamber adapter ring
-        ("BALLOON_5A", "5", [160, 185], sp(66, 16.9)),  # upper seal
-        ("BALLOON_5B", "5", [160, 154.5], sp(66, 1.1)),  # lower seal
+        ("BALLOON_5", "5", [160, 185], sp(66, 16.9)),  # upper seal
+        ("BALLOON_6", "6", [160, 154.5], sp(66, 1.1)),  # lower seal
     ]
     for name, number, center, tip in balloons:
         define_item_balloon(sb, name, number, center, tip)
@@ -1052,7 +1047,7 @@ def build_sheet2() -> None:
         "document_type": "PART DRAWING",
         "document_status": "FOR MFG",
         "language": "EN",
-        "revision": "Rev B2",
+        "revision": "Rev B3",
         "department": "MECHANICAL ENG",
     }
     hide_others = [
@@ -1070,7 +1065,7 @@ def build_sheet2() -> None:
     detail_center = [333.0, 113.5]
     detail_model_center = [79.6, 24.9]
     detail_model_r = 13.5
-    detail_scale = 3.0
+    detail_scale = 2.5
     iso_pos = [225.0, 112.0]
 
     commands = [
@@ -1334,18 +1329,22 @@ def build_sheet2() -> None:
     notes_text = (
         "MANUFACTURING NOTES:\n"
         "1. GENERAL TOLERANCES: ISO 2768-mK.\n"
-        "2. SURFACE FINISH: Ra 0.8 um ON DATUM A SEALING FACE AND DATUM B PILOT DIAMETER; Ra 3.2 um ALL OTHER MACHINED SURFACES.\n"
-        "3. CNC MACHINED FROM 316L STAINLESS STEEL BILLET; SEPARATE DROP-IN BAFFLE PLATE SEATS ON INTERNAL SHOULDER.\n"
-        "4. INTERNAL DOME CONTOUR: RADIAL SEMI-AXIS 60.0, CROWN 24.0; CAVITY APEX 45.0 ABOVE FLANGE FACE. BAFFLE SEAT SHOULDER:\n"
-        "   Ø116.0 x 2.0 WIDE x 2.0 THK AT Z = 39.0; BRAZE OR TACK-WELD BAFFLE PLATE TO Ø116.0 SHOULDER AFTER CNC MACHINING\n"
+        "2. SURFACE FINISH: Ra 0.8 um ON DATUM A SEALING FACE AND DATUM B PILOT DIAMETER;\n"
+        "   Ra 3.2 um ALL OTHER MACHINED SURFACES.\n"
+        "3. CNC MACHINED FROM 316L STAINLESS STEEL BILLET; SEPARATE DROP-IN BAFFLE PLATE\n"
+        "   SEATS ON INTERNAL SHOULDER.\n"
+        "4. INTERNAL DOME CONTOUR: RADIAL SEMI-AXIS 60.0, CROWN 24.0; CAVITY APEX 45.0\n"
+        "   ABOVE FLANGE FACE. BAFFLE SEAT SHOULDER: Ø116.0 x 2.0 WIDE x 2.0 THK AT Z = 39.0;\n"
+        "   BRAZE OR TACK-WELD BAFFLE PLATE TO Ø116.0 SHOULDER AFTER CNC MACHINING\n"
         "   TO REACT FORWARD PROPELLANT DELTA-P (DO NOT RELY ON SLIP FIT ALONE).\n"
-        "5. PASSIVATE PER AMS 2700. BREAK SHARP OUTER EDGES 0.3 mm MAX. MATING SEALS: UPPER PTFE/FKM (VITON); LOWER METALLIC C-SEAL / FFKM.\n"
+        "5. PASSIVATE PER AMS 2700. BREAK SHARP OUTER EDGES 0.3 mm MAX.\n"
+        "   MATING SEALS: UPPER PTFE/FKM (VITON); LOWER METALLIC C-SEAL / FFKM.\n"
         "6. INTERPRET DIMENSIONS AND TOLERANCES PER ASME Y14.5-2018. ALL DIMENSIONS IN MM.\n"
         "7. ALL PATTERN DIMENSIONS CONTROLLING TRUE POSITION FEATURES ARE BASIC PER ASME Y14.5-2018."
     )
     sb.run(
         [
-            note({"sheet": sb.sheet_id}, [14, 31], notes_text, cap=1.32, align="left"),
+            note({"sheet": sb.sheet_id}, [14, 32], notes_text, cap=1.32, align="left"),
             note(
                 {"sheet": sb.sheet_id},
                 [78, 135],
@@ -1355,8 +1354,8 @@ def build_sheet2() -> None:
             ),
             note(
                 {"sheet": sb.sheet_id},
-                [333, 158],
-                "DETAIL D  (SCALE 3:1)",
+                [333, 152.5],
+                "DETAIL D  (SCALE 2.5:1)",
                 cap=1.70,
                 align="center",
             ),
@@ -1433,7 +1432,7 @@ def build_sheet2() -> None:
     manual.append(line_stroke([wx0, wy], [wx1, wy], "thin"))
     manual += arrow_line([wx0 + 4, wy], [wx0, wy], 1.3, "thin")
     manual += arrow_line([wx1 - 4, wy], [wx1, wy], 1.3, "thin")
-    manual.append(text_piece([wx0 - 3.0, wy - 1.5], "8.0 WALL", cap=1.5, align="right"))
+    manual.append(text_piece([wx0 - 3.0, wy + 0.3], "8.0 WALL", cap=1.5, align="right"))
     # internal cavity Ø120 at z=30
     cy = sp(0, 30)[1]
     c0, c1 = sp(-60, 30)[0], sp(60, 30)[0]
@@ -1451,7 +1450,7 @@ def build_sheet2() -> None:
     manual += arrow_line([s1 - 7, sy], [s1, sy], 1.5, "thin")
     manual.append(
         text_piece(
-            [(s0 + s1) / 2, sy + 4.2],
+            [(s0 + s1) / 2, sy + 7.2],
             "Ø116.0 BAFFLE SEAT SHOULDER",
             cap=1.50,
             align="centre",
@@ -1674,7 +1673,7 @@ def build_sheet3() -> None:
         "document_type": "PART DRAWING",
         "document_status": "FOR MFG",
         "language": "EN",
-        "revision": "Rev B2",
+        "revision": "Rev B3",
         "department": "MECHANICAL ENG",
     }
     hide_others = [
@@ -1688,6 +1687,8 @@ def build_sheet3() -> None:
         )
     ]
     bottom_pos = [112.0, 142.0]
+    bottom_scale = 0.70
+    sec_scale = 1.0
     sec_pos = [238.0, 252.0]
     detail_center = [326.0, 139.0]
     detail_model_center = [70.0, 9.0]
@@ -1716,7 +1717,7 @@ def build_sheet3() -> None:
             "params": {
                 "sheet": "Sheet 1",
                 "view": "bottom",
-                "scale": "1:1",
+                "scale": "0.70:1",
                 "position_mm": bottom_pos,
                 "hide_bodies": hide_others,
                 "visual_style": "visible",
@@ -1778,7 +1779,7 @@ def build_sheet3() -> None:
                 "params": {
                     "view": section_id,
                     "set": {
-                        "scale": "1.25:1",
+                        "scale": "1:1",
                         "place": {"at": sec_pos},
                         "label": {"letter": "C"},
                     },
@@ -1825,23 +1826,23 @@ def build_sheet3() -> None:
         sb,
         scratch_png,
         sec_center_paper,
-        detail_model_r * 1.25,
+        detail_model_r * sec_scale,
         detail_center,
         detail_model_r * detail_scale,
         detail_png,
     )
     parent_border: list[dict[str, Any]] = [
-        circle_path(sec_center_paper, detail_model_r * 1.25, "thin")
+        circle_path(sec_center_paper, detail_model_r * sec_scale, "thin")
     ]
     parent_border.append(
         text_piece(
             [
-                sec_center_paper[0] + detail_model_r * 1.25 + 0.8,
-                sec_center_paper[1] + 7.0,
+                sec_center_paper[0],
+                sec_center_paper[1] - detail_model_r * sec_scale - 4.2,
             ],
             "DETAIL E",
             cap=1.55,
-            align="left",
+            align="centre",
         )
     )
     place_sheet_symbol(sb, "DETAIL_E_BOUNDARY", parent_border, "detail_e_boundary")
@@ -1859,7 +1860,7 @@ def build_sheet3() -> None:
             dim_cmd(
                 bottom_id,
                 {"overall": {"body": "injector_faceplate", "direction": "horizontal"}},
-                line_through_mm=[bottom_pos[0], bottom_pos[1] + 100.0],
+                line_through_mm=[bottom_pos[0], bottom_pos[1] + 73.0],
                 decimals=1,
                 override_text="Ø186.0",
             ),
@@ -1915,7 +1916,7 @@ def build_sheet3() -> None:
                         "direction": "vertical",
                     }
                 },
-                line_through_mm=[376.0, sec_pos[1]],
+                line_through_mm=[359.0, sec_pos[1]],
                 decimals=1,
             ),
         ),
@@ -1930,7 +1931,7 @@ def build_sheet3() -> None:
                         "direction": "vertical",
                     }
                 },
-                line_through_mm=[360.0, sec_pos[1]],
+                line_through_mm=[343.0, sec_pos[1]],
                 decimals=1,
             ),
         ),
@@ -1945,7 +1946,7 @@ def build_sheet3() -> None:
                         "direction": "vertical",
                     }
                 },
-                line_through_mm=[360.0, sec_pos[1]],
+                line_through_mm=[343.0, sec_pos[1]],
                 decimals=1,
             ),
         ),
@@ -1969,18 +1970,18 @@ def build_sheet3() -> None:
     sb.run(
         [
             note(
-                {"sheet": sb.sheet_id}, [14, 27.5], notes_text, cap=1.45, align="left"
+                {"sheet": sb.sheet_id}, [16.5, 38], notes_text, cap=1.45, align="left"
             ),
             note(
                 {"sheet": sb.sheet_id},
-                [112, 41],
-                "BOTTOM VIEW (-Z)  SHOWERHEAD FACE  SCALE 1:1",
+                [112, 67],
+                "BOTTOM VIEW (-Z)  SHOWERHEAD FACE  SCALE 0.70:1",
                 cap=1.55,
                 align="center",
             ),
             note(
                 {"sheet": sb.sheet_id},
-                [326, 184],
+                [326, 187],
                 "DETAIL E  (SCALE 3:1)",
                 cap=1.7,
                 align="center",
@@ -2006,10 +2007,10 @@ def build_sheet3() -> None:
     # ---- Bottom view overlays ----
     ov: list[dict[str, Any]] = []
     for r in (20.0, 36.0, 50.0, 81.0):
-        ov.append(circle_path(bottom_pos, r, "thin"))
-    ov.append(circle_path(bottom_pos, 60.0, "thin"))
+        ov.append(circle_path(bottom_pos, r * bottom_scale, "thin"))
+    ov.append(circle_path(bottom_pos, 60.0 * bottom_scale, "thin"))
     # pattern block
-    bx = 208.0
+    bx = 192.0
     rows = [
         (103.0, "49X Ø3.2 ±0.02 ORIFICES THRU:", 1.55),
         (97.0, "1X CENTER ORIFICE", 1.35),
@@ -2031,38 +2032,38 @@ def build_sheet3() -> None:
     )
     # BCD callout
     ov += arrow_line(
-        [bx + 0.5, 236.0],
+        [bx + 0.5, 233.0],
         bp(81.0 * math.cos(math.radians(-30)), 81.0 * math.sin(math.radians(-30))),
         1.3,
         "thin",
     )
     ov.append(
-        text_piece([bx, 236.8], "Ø162.0 BCD, 12X EQ SPACED 30°", cap=1.35, align="left")
+        text_piece([bx, 233.8], "Ø162.0 BCD, 12X EQ SPACED 30°", cap=1.35, align="left")
     )
     # chamber interface reference callout
     ov += arrow_line(
-        [bx + 0.5, 78.7],
+        [bx + 0.5, 79.7],
         bp(60.0 * math.cos(math.radians(45)), 60.0 * math.sin(math.radians(45))),
         1.3,
         "thin",
     )
     ov.append(
-        text_piece([bx, 79.5], "Ø120.0 CHAMBER INTERFACE (REF)", cap=1.25, align="left")
+        text_piece([bx, 80.5], "Ø120.0 CHAMBER INTERFACE (REF)", cap=1.25, align="left")
     )
     place_sheet_symbol(sb, "BOTTOM_VIEW_OVERLAY", ov, "bottom_overlay")
 
     # ---- Section C-C manual annotations ----
     sm: list[dict[str, Any]] = []
     ox, oy = sp3(50.0, 9.0)
-    sm.append(line_stroke([278.0, 237.2], [ox - 1.0, oy + 0.7], "thin"))
-    sm += arrow_line([278.0, 237.2], [ox - 1.0, oy + 0.7], 1.2, "thin")
+    sm.append(line_stroke([287.5, 237.0], [ox - 1.0, oy + 0.7], "thin"))
+    sm += arrow_line([287.5, 237.0], [ox - 1.0, oy + 0.7], 1.2, "thin")
     sm.append(
         text_piece(
-            [258.0, 238.0], "ORIFICE Ø3.2 THRU x 18.0 LONG;", cap=1.20, align="left"
+            [256.0, 235.5], "ORIFICE Ø3.2 THRU x 18.0 LONG;", cap=1.20, align="left"
         )
     )
     sm.append(
-        text_piece([258.0, 234.8], "L/D = 5.625 (THICK PLATE)", cap=1.20, align="left")
+        text_piece([256.0, 232.3], "L/D = 5.625 (THICK PLATE)", cap=1.20, align="left")
     )
     # O-ring gland location note
     gx, gy = sp3(66.0, 18.0)
@@ -2243,7 +2244,7 @@ def build_sheet3() -> None:
         ]
 
     de: list[dict[str, Any]] = []
-    rx = 369.0
+    rx = 373.0
     legend = [
         (171.0, "GLAND / CLEARANCE DETAIL:", 1.15),
         (167.5, "WIDTH 3.5 +0.10/-0.00", 1.05),

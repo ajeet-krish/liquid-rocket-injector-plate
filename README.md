@@ -1,6 +1,6 @@
-# Liquid Rocket Injector Plate & Manifold CAD (Rev B2)
+# Liquid Rocket Injector Plate & Manifold CAD (Rev B3)
 
-A parametric multi-body SolidCraft assembly of a liquid rocket injector plate, dome manifold, drop-in baffle, chamber adapter ring, and static seals, released at **Rev B2** with the verified Rev B solid geometry intact plus targeted drawing, BOM, seal-material, and documentation cleanup. The project includes rebuilt baseline and thick-plate solid assemblies, baffled and unbaffled CFD fluid domains, STEP and STL exports, matched screenshots, a machine-readable audit, and a standalone three-sheet ASME Y14.5-2018 A3 drawing package.
+A parametric multi-body SolidCraft assembly of a liquid rocket injector plate, dome manifold, drop-in baffle, chamber adapter ring, and static seals, released at **Rev B3** with the verified Rev B solid geometry intact plus targeted drawing, BOM, seal-material, and documentation cleanup. The project includes rebuilt baseline and thick-plate solid assemblies, baffled and unbaffled CFD fluid domains, STEP and STL exports, matched screenshots, a machine-readable audit, and a standalone three-sheet ASME Y14.5-2018 A3 drawing package.
 
 <p align="center">
   <img src="https://img.shields.io/badge/SolidCraft-parametric_CAD-2563eb?style=flat-square" />
@@ -9,7 +9,20 @@ A parametric multi-body SolidCraft assembly of a liquid rocket injector plate, d
   <img src="https://img.shields.io/badge/CFD_FEA-handoff_geometry-f59e0b?style=flat-square" />
 </p>
 
-**Status:** Rev B2 complete. The verified Rev B solid geometry is unchanged: baseline and thick-plate solid assemblies are closed and watertight with zero pairwise interference. Four fluid domains (baffled and unbaffled, baseline and thick-plate) are single connected closed bodies. STEP read-back matches the native models. The three-sheet Rev B2 drawing package is exported and checked. CFD and FEA results are still planned, not completed.
+**Status:** Rev B3 complete. The verified Rev B solid geometry is unchanged: baseline and thick-plate solid assemblies are closed and watertight with zero pairwise interference. Four fluid domains (baffled and unbaffled, baseline and thick-plate) are single connected closed bodies. STEP read-back matches the native models. The three-sheet Rev B3 drawing package is exported and checked. CFD and FEA results are still planned, not completed.
+
+## Revision B3 Drawing Polish
+
+1. **Sheet 1 BOM and notes**
+   - BOM Item 5 split into Item 5 `upper manifold seal`, Qty `1`, `PTFE / FKM (Viton)`, Unit Mass `3.080` g and Item 6 `lower chamber seal`, Qty `1`, `Metallic C-Seal / FFKM`, Unit Mass `3.080` g; title-block total mass remains `8670.445 g`.
+   - Lower seal balloon on Section A-A updated from `5` to `6`; BOM columns widened so `UNIT MASS (g)`, `QTY`, material names, and `12X SHCS + NUTS/WASHERS` have zero clipping; General Assembly Notes lifted and tightened for clean footer clearance.
+2. **Sheet 2 layout**
+   - `DETAIL D` reduced from `3:1` to `2.5:1` for clear title-block margin; Manufacturing Notes `1` through `7` reflowed as one evenly spaced lower-left block; `Ø116.0 BAFFLE SEAT SHOULDER` and `8.0 WALL` lifted clear of adjacent lines.
+3. **Sheet 3 layout**
+   - `BOTTOM VIEW (-Z) SHOWERHEAD FACE` reduced to `0.70:1` and `SECTION C-C` reduced to `1:1`; both male pilot spigots remain `Ø180.0 g6 (-0.014/-0.039)`.
+   - The `49X Ø3.2 ±0.02` concentric-ring callout block, Detail E O-ring groove callouts, and Manufacturing Notes `1` through `7` moved into the opened whitespace with at least 6 mm clear margin.
+4. **Release files**
+   - All three title blocks are `Rev B3`; standalone exports are `drawings/INJ-101-ASSY_revB3.pdf`/`.png`, `drawings/INJ-101-001_revB3.pdf`/`.png`, and `drawings/INJ-101-002_revB3.pdf`/`.png`; combined package is `drawings/rocket_injector_drawing_package_revB3.pdf`.
 
 ## Revision B2 Cleanup
 
@@ -51,17 +64,17 @@ A parametric multi-body SolidCraft assembly of a liquid rocket injector plate, d
 | **Bottom showerhead view** | **Baffled thick-plate fluid domain** |
 | ![Thick-plate bottom view](screenshots/rocket_injector_thick_plate_bottom.png) | ![Baffled thick-plate fluid](screenshots/injector_baffled_thick_plate_fluid.png) |
 
-## Drawing Package Previews (Rev B2, A3, 3 Sheets)
+## Drawing Package Previews (Rev B3, A3, 3 Sheets)
 
 | Sheet 1 of 3: Assembly, INJ-101-ASSY | Sheet 2 of 3: Injector Dome, INJ-101-001 |
 |---|---|
-| ![Sheet 1 assembly drawing](drawings/INJ-101-ASSY_revB2.png) | ![Sheet 2 injector dome drawing](drawings/INJ-101-001_revB2.png) |
+| ![Sheet 1 assembly drawing](drawings/INJ-101-ASSY_revB3.png) | ![Sheet 2 injector dome drawing](drawings/INJ-101-001_revB3.png) |
 
 | Sheet 3 of 3: Showerhead Faceplate, INJ-101-002 |
 |---|
-| ![Sheet 3 injector faceplate drawing](drawings/INJ-101-002_revB2.png) |
+| ![Sheet 3 injector faceplate drawing](drawings/INJ-101-002_revB3.png) |
 
-The three sheets are standalone ISO A3 landscape (420 x 297 mm) drawings using third-angle projection, ASME Y14.5-2018, ISO 2768-mK general tolerances, and Document status `FOR MFG`. The combined Rev B2 package is `drawings/rocket_injector_drawing_package_revB2.pdf`; previous Rev B exports are retained.
+The three sheets are standalone ISO A3 landscape (420 x 297 mm) drawings using third-angle projection, ASME Y14.5-2018, ISO 2768-mK general tolerances, and Document status `FOR MFG`. The combined Rev B3 package is `drawings/rocket_injector_drawing_package_revB3.pdf`; previous Rev B2 and Rev B exports are retained.
 
 ## Project Summary
 
@@ -256,12 +269,12 @@ exports/injector_unbaffled_thick_plate_fluid.stl
 
 ## Drawing Package
 
-- `drawings/INJ-101-ASSY_revB2.pdf` and `.png`: Sheet 1 of 3, assembly, top view, Section A-A, bottom showerhead view, isometric reference, BOM, general assembly notes.
-- `drawings/INJ-101-001_revB2.pdf` and `.png`: Sheet 2 of 3, `injector_dome`, top view, Section B-B at 1:1, Detail D at 3:1, isometric reference, GD&T.
-- `drawings/INJ-101-002_revB2.pdf` and `.png`: Sheet 3 of 3, `injector_faceplate`, bottom showerhead view at 1:1, Section C-C at 1.25:1, Detail E at 3:1, isometric reference, GD&T, title-block scale `AS NOTED`.
-- `drawings/rocket_injector_drawing_package_revB2.pdf`: combined three-sheet Rev B2 vector PDF.
-- `drawings/*.scdwg`: native SolidCraft drawing files updated to Rev B2, referencing `../rocket_injector_thick_plate.sc`.
-- `drawings/INJ-101-*.pdf`, `drawings/INJ-101-*.png`, and `drawings/rocket_injector_drawing_package_revB.pdf`: previous Rev B exports retained alongside the Rev B2 files.
+- `drawings/INJ-101-ASSY_revB3.pdf` and `.png`: Sheet 1 of 3, assembly, top view, Section A-A, bottom showerhead view, isometric reference, split seal BOM Items 5 and 6, general assembly notes.
+- `drawings/INJ-101-001_revB3.pdf` and `.png`: Sheet 2 of 3, `injector_dome`, top view, Section B-B at 1:1, Detail D at 2.5:1, isometric reference, GD&T.
+- `drawings/INJ-101-002_revB3.pdf` and `.png`: Sheet 3 of 3, `injector_faceplate`, bottom showerhead view at 0.70:1, Section C-C at 1:1, Detail E at 3:1, isometric reference, GD&T, title-block scale `AS NOTED`.
+- `drawings/rocket_injector_drawing_package_revB3.pdf`: combined three-sheet Rev B3 vector PDF.
+- `drawings/*.scdwg`: native SolidCraft drawing files updated to Rev B3, referencing `../rocket_injector_thick_plate.sc`.
+- `drawings/INJ-101-*_revB2.*`, `drawings/INJ-101-*.pdf`, `drawings/INJ-101-*.png`, and `drawings/rocket_injector_drawing_package_revB.pdf`: previous Rev B2 and Rev B exports retained alongside the Rev B3 files.
 - Drawings were generated by `scripts/drawings/build_drawings.py` and checked with SolidCraft `drawing.check` (no findings beyond expected title-block and text overrides).
 
 ## Screenshots
@@ -284,7 +297,7 @@ liquid-rocket-injector-plate/
 ├── README.md
 ├── .gitignore
 ├── rocket_injector_baseline.sc          # Rev B baseline 14 mm solid assembly (6 bodies)
-├── rocket_injector_thick_plate.sc       # Rev B thick-plate 18 mm solid assembly (6 bodies), Rev B2 drawing source
+├── rocket_injector_thick_plate.sc       # Rev B thick-plate 18 mm solid assembly (6 bodies), Rev B2/Rev B3 drawing source
 ├── fluid_domain_variants.sc             # Rev B baffled baseline fluid-domain master
 ├── variants/
 │   ├── fluid_baffled_baseline.sc
