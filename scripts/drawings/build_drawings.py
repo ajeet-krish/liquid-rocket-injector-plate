@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the three standalone Rev B ASME Y14.5-2018 A3 drawing sheets."""
+"""Build the three standalone Rev B2 ASME Y14.5-2018 A3 drawing sheets."""
 
 from __future__ import annotations
 
@@ -290,7 +290,7 @@ def place_sheet_symbol(
 
 
 def build_bom_symbol(builder: SheetBuilder) -> None:
-    widths = [10.0, 48.0, 8.0, 30.0, 24.0]
+    widths = [9.0, 45.0, 7.0, 40.0, 19.0]
     row_h = 4.25
     rows = [
         ["ITEM", "PART NAME", "QTY", "MATERIAL", "UNIT MASS (g)"],
@@ -298,7 +298,13 @@ def build_bom_symbol(builder: SheetBuilder) -> None:
         ["2", "baffle_plate (BAFFLE PLATE)", "1", "316L SS", MASS_BAFFLE],
         ["3", "injector_faceplate (SHOWERHEAD)", "1", "316L SS", MASS_FACEPLATE],
         ["4", "chamber_adapter_ring", "1", "316L SS", MASS_RING],
-        ["5", "upper / lower O-rings", "2", "EPDM", MASS_ORING],
+        [
+            "5",
+            "upper PTFE/FKM / lower C-seal",
+            "2",
+            "PTFE/FKM + MET C-SEAL/FFKM",
+            MASS_ORING,
+        ],
         ["REF", "12X SHCS + NUTS/WASHERS", "12", "STEEL (REF)", "REF"],
     ]
     nrows = len(rows)
@@ -330,7 +336,8 @@ def build_bom_symbol(builder: SheetBuilder) -> None:
         for c, cell in enumerate(row):
             align = "centre" if c in (0, 2, 4) else "left"
             tx = x + (widths[c] / 2.0 if align == "centre" else 1.2)
-            pieces.append(text_piece([tx, y], cell, cap=1.75, align=align))
+            cell_cap = 1.20 if (r == 5 and c == 3) else 1.75
+            pieces.append(text_piece([tx, y], cell, cap=cell_cap, align=align))
             x += widths[c]
     res = builder.run(
         [
@@ -386,8 +393,8 @@ def repoint_scdwg_source(path: Path) -> None:
 def finalize_sheet(sb: SheetBuilder, name: str, preview_png: bool = False) -> None:
     FINAL_DIR.mkdir(parents=True, exist_ok=True)
     scdwg = FINAL_DIR / f"{name}.scdwg"
-    pdf = FINAL_DIR / f"{name}.pdf"
-    png = FINAL_DIR / f"{name}.png"
+    pdf = FINAL_DIR / f"{name}_revB2.pdf"
+    png = FINAL_DIR / f"{name}_revB2.png"
     check_json = sb.sheet_root / f"{sb.key}_check.json"
     proc = subprocess.run(
         [CLI, "check", str(sb.design), "--json-out", str(check_json)],
@@ -522,7 +529,7 @@ def dome_in_material(x: float, z: float) -> bool:
             return False
         if 76.5 <= r <= 85.5:
             return False
-        if r > 91.5 and z > 30.5 and (r - 91.5) ** 2 + (z - 30.5) ** 2 > 1.5 ** 2:
+        if r > 91.5 and z > 30.5 and (r - 91.5) ** 2 + (z - 30.5) ** 2 > 1.5**2:
             return False
         return True
     if z < 39.0:
@@ -534,15 +541,25 @@ def dome_in_material(x: float, z: float) -> bool:
             return True
         return False
     if z <= 106.0:
-        outer_dome = 68.0 * max(0.0, 1.0 - ((z - 39.0) / 32.0) ** 2) ** 0.5 if z <= 71.0 else 0.0
+        outer_dome = (
+            68.0 * max(0.0, 1.0 - ((z - 39.0) / 32.0) ** 2) ** 0.5 if z <= 71.0 else 0.0
+        )
         outer = max(outer_dome, 24.0)
-        inner_dome = 60.0 * max(0.0, 1.0 - ((z - 39.0) / 24.0) ** 2) ** 0.5 if z <= 63.0 else 0.0
+        inner_dome = (
+            60.0 * max(0.0, 1.0 - ((z - 39.0) / 24.0) ** 2) ** 0.5 if z <= 63.0 else 0.0
+        )
         inner = max(inner_dome, 16.0)
         return inner <= r <= outer
     return False
 
 
-def make_dome_hatch(map_pt, spacing: float = 2.8, clip_circle: tuple[float, float, float] | None = None, xlim=(-95.0, 95.0), zlim=(14.0, 107.0)) -> list[dict[str, Any]]:
+def make_dome_hatch(
+    map_pt,
+    spacing: float = 2.8,
+    clip_circle: tuple[float, float, float] | None = None,
+    xlim=(-95.0, 95.0),
+    zlim=(14.0, 107.0),
+) -> list[dict[str, Any]]:
     segs: list[tuple[list[float], list[float]]] = []
     step_node = 0.25
     c = xlim[0] + zlim[0]
@@ -570,15 +587,15 @@ def make_dome_hatch(map_pt, spacing: float = 2.8, clip_circle: tuple[float, floa
                 if start_pt is not None and prev_ok is not None:
                     p0 = map_pt(start_pt[0], start_pt[1])
                     p1 = map_pt(prev_ok[0], prev_ok[1])
-                    if (p1[0] - p0[0]) ** 2 + (p1[1] - p0[1]) ** 2 > 0.1 ** 2:
+                    if (p1[0] - p0[0]) ** 2 + (p1[1] - p0[1]) ** 2 > 0.1**2:
                         segs.append((p0, p1))
             t += step_node
         if inside and start_pt is not None and prev_ok is not None:
             p0 = map_pt(start_pt[0], start_pt[1])
             p1 = map_pt(prev_ok[0], prev_ok[1])
-            if (p1[0] - p0[0]) ** 2 + (p1[1] - p0[1]) ** 2 > 0.1 ** 2:
+            if (p1[0] - p0[0]) ** 2 + (p1[1] - p0[1]) ** 2 > 0.1**2:
                 segs.append((p0, p1))
-        c += spacing * (2.0 ** 0.5)
+        c += spacing * (2.0**0.5)
     pieces: list[dict[str, Any]] = []
     for a, b in segs:
         pieces.append(line_stroke(list(a), list(b), "thin"))
@@ -597,7 +614,7 @@ def build_sheet1() -> None:
         "approved_by": "N/A",
         "date_of_issue": DATE,
         "sheet": "1 OF 3",
-        "material": "316L SS + EPDM",
+        "material": "316L SS + PTFE/FKM / C-SEAL",
         "finish": "SEE NOTES",
         "mass": f"{MASS_TOTAL} g",
         "legal_owner": "Ajeet Krishnasamy",
@@ -606,12 +623,12 @@ def build_sheet1() -> None:
         "document_type": "ASSEMBLY",
         "document_status": "FOR MFG",
         "language": "EN",
-        "revision": "Rev B",
+        "revision": "Rev B2",
         "department": "MECHANICAL ENG",
     }
     top_pos = [300.0, 203.0]
-    sec_pos = [114.0, 213.0]
-    bottom_pos = [76.0, 96.0]
+    sec_pos = [114.0, 205.0]
+    bottom_pos = [76.0, 91.0]
 
     commands = [
         {
@@ -860,12 +877,12 @@ def build_sheet1() -> None:
     # ---- Notes ----
     notes_text = (
         "GENERAL ASSEMBLY NOTES:\n"
-        "1. INTERPRET DIMENSIONS AND TOLERANCES PER ASME Y14.5-2018. ALL DIMENSIONS IN MM.\n"
+        "1. INTERPRET DIMENSIONS AND TOLERANCES PER ASME Y14.5-2018. ALL DIMENSIONS IN MM; ALL PATTERN DIMENSIONS CONTROLLING TRUE POSITION FEATURES ARE BASIC.\n"
         "2. CLEAN ALL WETTED PROPELLANT SURFACES FOR OXYGEN/PROPELLANT SERVICE PER ASTM G93 LEVEL A.\n"
-        "3. INSTALL STATIC SEALS CLEAN AND DRY INTO UPPER AND LOWER GLANDS; TORQUE 12X FLANGE FASTENERS IN STAR SEQUENCE.\n"
+        "3. INSTALL UPPER PTFE/FKM (VITON) SEAL AND LOWER METALLIC C-SEAL / FFKM CLEAN AND DRY INTO GLANDS; TORQUE 12X FLANGE FASTENERS IN STAR SEQUENCE.\n"
         "4. PROOF-PRESSURE TEST HYDROSTATICALLY AND LEAK-TEST WITH GN2 WITH ZERO PRESSURE DECAY OVER 15 MIN.\n"
-        "5. SHOWN: THICK-PLATE BAFFLED CONFIGURATION (INTERCHANGEABLE WITH BASELINE FACEPLATE ON IDENTICAL 12-BOLT FLANGE).\n"
-        "6. ALL PATTERN DIMENSIONS CONTROLLING TRUE POSITION FEATURES ARE BASIC PER ASME Y14.5-2018."
+        "5. BRAZE OR TACK-WELD BAFFLE PLATE TO Ø116.0 SHOULDER AFTER CNC MACHINING TO REACT FORWARD PROPELLANT DELTA-P (DO NOT RELY ON SLIP FIT ALONE).\n"
+        "6. SHOWN: THICK-PLATE BAFFLED CONFIGURATION (INTERCHANGEABLE WITH BASELINE FACEPLATE ON IDENTICAL 12-BOLT FLANGE)."
     )
     sb.run(
         [
@@ -879,7 +896,7 @@ def build_sheet1() -> None:
             ),
             note(
                 {"sheet": sb.sheet_id},
-                [76, 40.5],
+                [76, 35.5],
                 "BOTTOM VIEW (-Z)  SCALE 0.55:1",
                 cap=1.8,
                 align="center",
@@ -919,26 +936,26 @@ def build_sheet1() -> None:
         "bottom_callout",
     )
 
-    # Manual dimension symbol for inlet neck height 35.0 on Section A-A (apex point not capturable natively).
+    # Manual dimension symbol for inlet neck height 35.0 on Section A-A.
     attrs: list[dict[str, Any]] = []
-    # extension line from top face z=106 at x=45 to line at x=150
-    p_top_left = sp(24, 106)
-    p_apex = sp(0, 71)
+    # extension lines anchored at the neck top and the outer neck-to-dome fillet shoulder
+    p_top = sp(24, 106)
+    p_shoulder = sp(24, 71)
     line_x = 160.0
     attrs.append(
-        line_stroke(
-            [p_top_left[0] + 1.0, p_top_left[1]], [line_x + 2, p_top_left[1]], "thin"
-        )
+        line_stroke([p_top[0] + 1.0, p_top[1]], [line_x + 2, p_top[1]], "thin")
     )
-    attrs.append(line_stroke([p_apex[0], p_apex[1]], [line_x + 2, p_apex[1]], "thin"))
-    attrs.append(line_stroke([line_x, p_top_left[1]], [line_x, p_apex[1]], "thin"))
+    attrs.append(
+        line_stroke([p_shoulder[0], p_shoulder[1]], [line_x + 2, p_shoulder[1]], "thin")
+    )
+    attrs.append(line_stroke([line_x, p_top[1]], [line_x, p_shoulder[1]], "thin"))
+    attrs += arrow_line([line_x, p_top[1] + 6], [line_x, p_top[1]], 1.7, "thin")
     attrs += arrow_line(
-        [line_x, p_top_left[1] + 6], [line_x, p_top_left[1]], 1.7, "thin"
+        [line_x, p_shoulder[1] - 6], [line_x, p_shoulder[1]], 1.7, "thin"
     )
-    attrs += arrow_line([line_x, p_apex[1] - 6], [line_x, p_apex[1]], 1.7, "thin")
     attrs.append(
         text_piece(
-            [line_x + 2.5, (p_top_left[1] + p_apex[1]) / 2 - 1.0],
+            [line_x + 2.5, (p_top[1] + p_shoulder[1]) / 2 - 1.0],
             "35.0",
             cap=2.0,
             align="left",
@@ -946,7 +963,7 @@ def build_sheet1() -> None:
     )
     attrs.append(
         text_piece(
-            [line_x + 2.5, (p_top_left[1] + p_apex[1]) / 2 - 4.0],
+            [line_x + 2.5, (p_top[1] + p_shoulder[1]) / 2 - 4.0],
             "INLET NECK",
             cap=1.5,
             align="left",
@@ -960,12 +977,12 @@ def build_sheet1() -> None:
     place_sheet_symbol(sb, "DOME_SECTION_HATCH", section_hatch, "dome_section_hatch")
 
     balloons = [
-        ("BALLOON_1", "1", [82, 214], sp(-53, 50)),  # dome inner wall
-        ("BALLOON_2", "2", [134, 214], sp(30, 39)),  # baffle plate
-        ("BALLOON_3", "3", [80, 192], sp(-35, 18)),  # faceplate
-        ("BALLOON_4", "4", [70, 162.5], sp(-62, -3.5)),  # chamber adapter ring
-        ("BALLOON_5A", "5", [160, 193], sp(66, 16.9)),  # upper O-ring
-        ("BALLOON_5B", "5", [160, 162.5], sp(66, 1.1)),  # lower O-ring
+        ("BALLOON_1", "1", [82, 206], sp(-53, 50)),  # dome inner wall
+        ("BALLOON_2", "2", [134, 206], sp(30, 39)),  # baffle plate
+        ("BALLOON_3", "3", [80, 184], sp(-30, 12)),  # faceplate body clear of orifices
+        ("BALLOON_4", "4", [70, 154.5], sp(-62, -3.5)),  # chamber adapter ring
+        ("BALLOON_5A", "5", [160, 185], sp(66, 16.9)),  # upper seal
+        ("BALLOON_5B", "5", [160, 154.5], sp(66, 1.1)),  # lower seal
     ]
     for name, number, center, tip in balloons:
         define_item_balloon(sb, name, number, center, tip)
@@ -1035,29 +1052,55 @@ def build_sheet2() -> None:
         "document_type": "PART DRAWING",
         "document_status": "FOR MFG",
         "language": "EN",
-        "revision": "Rev B",
+        "revision": "Rev B2",
         "department": "MECHANICAL ENG",
     }
-    hide_others = [{"body": b} for b in ("baffle_plate", "injector_faceplate", "chamber_adapter_ring", "oring_upper", "oring_lower")]
+    hide_others = [
+        {"body": b}
+        for b in (
+            "baffle_plate",
+            "injector_faceplate",
+            "chamber_adapter_ring",
+            "oring_upper",
+            "oring_lower",
+        )
+    ]
     top_pos = [95.0, 205.0]
-    sec_pos = [285.0, 214.0]
-    detail_center = [333.0, 118.0]
-    detail_model_center = [80.5, 28.5]
-    detail_model_r = 13.0
+    sec_pos = [285.0, 205.0]
+    detail_center = [333.0, 113.5]
+    detail_model_center = [79.6, 24.9]
+    detail_model_r = 13.5
     detail_scale = 3.0
     iso_pos = [225.0, 112.0]
 
     commands = [
-        {"command": "drawing.create", "params": {
-            "name": sb.drawing_name, "template": "iso-a3-part",
-            "first_sheet_paper": {"size": {"standard": "a3"}, "orientation": "landscape", "dpi": 300},
-            "projection": "third", "units": "mm",
-        }},
+        {
+            "command": "drawing.create",
+            "params": {
+                "name": sb.drawing_name,
+                "template": "iso-a3-part",
+                "first_sheet_paper": {
+                    "size": {"standard": "a3"},
+                    "orientation": "landscape",
+                    "dpi": 300,
+                },
+                "projection": "third",
+                "units": "mm",
+            },
+        },
         {"command": "drawing.gdt.standard", "params": {"standard": "asme"}},
-        {"command": "drawing.view.base", "params": {
-            "sheet": "Sheet 1", "view": "top", "scale": "0.70:1", "position_mm": top_pos,
-            "hide_bodies": hide_others, "visual_style": "visible", "tangent_edges": "hide",
-        }},
+        {
+            "command": "drawing.view.base",
+            "params": {
+                "sheet": "Sheet 1",
+                "view": "top",
+                "scale": "0.70:1",
+                "position_mm": top_pos,
+                "hide_bodies": hide_others,
+                "visual_style": "visible",
+                "tangent_edges": "hide",
+            },
+        },
     ]
     res = sb.create(commands, "views_top")
     drawing = res[0]
@@ -1066,25 +1109,62 @@ def build_sheet2() -> None:
     sb.ids["sheet2"] = sb.sheet_id
     sb.ids["top"] = top_id
 
-    res = sb.run([
-        {"command": "drawing.view.base", "params": {
-            "sheet": sb.sheet_id, "view": "iso_front_right", "scale": "0.34:1", "position_mm": iso_pos,
-            "hide_bodies": hide_others, "visual_style": "visible", "tangent_edges": "hide",
-        }},
-        {"command": "drawing.view.section", "params": {
-            "parent": top_id,
-            "line": {"kind": "full", "points": [[-102, 0], [102, 0]], "arrows": "left"},
-            "place": {"at": sec_pos},
-        }},
-        {"command": "drawing.sheet.set", "params": {"sheet": sb.sheet_id, "title_block_overrides": title_overrides}},
-    ], "views_iso_section")
+    res = sb.run(
+        [
+            {
+                "command": "drawing.view.base",
+                "params": {
+                    "sheet": sb.sheet_id,
+                    "view": "iso_front_right",
+                    "scale": "0.34:1",
+                    "position_mm": iso_pos,
+                    "hide_bodies": hide_others,
+                    "visual_style": "visible",
+                    "tangent_edges": "hide",
+                },
+            },
+            {
+                "command": "drawing.view.section",
+                "params": {
+                    "parent": top_id,
+                    "line": {
+                        "kind": "full",
+                        "points": [[-102, 0], [102, 0]],
+                        "arrows": "left",
+                    },
+                    "place": {"at": sec_pos},
+                },
+            },
+            {
+                "command": "drawing.sheet.set",
+                "params": {
+                    "sheet": sb.sheet_id,
+                    "title_block_overrides": title_overrides,
+                },
+            },
+        ],
+        "views_iso_section",
+    )
     iso_id = res[0]["view"]
     section_id = res[1]["view"]
     sb.ids["iso"] = iso_id
     sb.ids["section"] = section_id
-    sb.run([{"command": "drawing.view.edit", "params": {"view": section_id, "set": {
-        "scale": "1:1", "place": {"at": sec_pos}, "label": {"letter": "B"},
-    }}}], "section_scale")
+    sb.run(
+        [
+            {
+                "command": "drawing.view.edit",
+                "params": {
+                    "view": section_id,
+                    "set": {
+                        "scale": "1:1",
+                        "place": {"at": sec_pos},
+                        "label": {"letter": "B"},
+                    },
+                },
+            }
+        ],
+        "section_scale",
+    )
 
     top_info = view_info(sb, top_id, "vinspect_top")
     sec_info = view_info(sb, section_id, "vinspect_sec")
@@ -1094,28 +1174,157 @@ def build_sheet2() -> None:
     # Detail D boundary on Section B-B and clean 3:1 detail raster.
     sec_center_paper = sp(detail_model_center[0], detail_model_center[1])
     scratch_png = sb.sheet_root / "scratch_section_600.png"
-    sb.run([{"command": "drawing.export", "params": {
-        "sheet": sb.sheet_id, "format": "png", "path": str(scratch_png), "dpi": 600,
-        "colour": "grey", "paper": "white", "stamp": False,
-    }}], "scratch_export")
-    parent_border: list[dict[str, Any]] = [circle_path(sec_center_paper, detail_model_r, "thin")]
-    parent_border.append(text_piece([sec_center_paper[0] + detail_model_r + 0.8, sec_center_paper[1] + 7.5], "DETAIL D", cap=1.75, align="left"))
+    sb.run(
+        [
+            {
+                "command": "drawing.export",
+                "params": {
+                    "sheet": sb.sheet_id,
+                    "format": "png",
+                    "path": str(scratch_png),
+                    "dpi": 600,
+                    "colour": "grey",
+                    "paper": "white",
+                    "stamp": False,
+                },
+            }
+        ],
+        "scratch_export",
+    )
+    parent_border: list[dict[str, Any]] = [
+        circle_path(sec_center_paper, detail_model_r, "thin")
+    ]
+    parent_border.append(
+        text_piece(
+            [sec_center_paper[0] + detail_model_r + 0.8, sec_center_paper[1] + 7.5],
+            "DETAIL D",
+            cap=1.75,
+            align="left",
+        )
+    )
     place_sheet_symbol(sb, "DETAIL_D_BOUNDARY", parent_border, "detail_d_boundary")
     detail_png = sb.sheet_root / "detail_d_crop.png"
-    crop_circle_detail(sb, scratch_png, sec_center_paper, detail_model_r, detail_center, detail_model_r * detail_scale, detail_png)
-    place_sheet_symbol(sb, "DETAIL_D_BORDER", [circle_path(detail_center, detail_model_r * detail_scale, "visible")], "detail_d_border")
+    crop_circle_detail(
+        sb,
+        scratch_png,
+        sec_center_paper,
+        detail_model_r,
+        detail_center,
+        detail_model_r * detail_scale,
+        detail_png,
+    )
+    place_sheet_symbol(
+        sb,
+        "DETAIL_D_BORDER",
+        [circle_path(detail_center, detail_model_r * detail_scale, "visible")],
+        "detail_d_border",
+    )
 
     # ---- Dimensions ----
     dim_specs: list[tuple[str, dict[str, Any]]] = [
-        ("flange_od", dim_cmd(top_id, {"overall": {"body": "injector_dome", "direction": "horizontal"}}, line_through_mm=[top_pos[0], top_pos[1] + 70.0], decimals=1, override_text="Ø186.0")),
-        ("bolt_hole", dim_cmd(top_id, {"radial": {"edge": [0.0, -85.5, 32.0]}}, override_text="12X Ø9.0 THRU", text_to_mm=[112.0, 126.0], decimals=1)),
-        ("inlet_od", dim_cmd(top_id, {"radial": {"edge": [24.0, 0.0, 106.0]}}, override_text="Ø48.0", text_to_mm=[top_pos[0] + 25.0, top_pos[1] + 18.0], decimals=1)),
-        ("inlet_id", dim_cmd(top_id, {"radial": {"edge": [16.0, 0.0, 106.0]}}, override_text="Ø32.0", text_to_mm=[top_pos[0] - 22.0, top_pos[1] + 18.0], decimals=1)),
-        ("overall_h", dim_cmd(section_id, {"faces": {"a": {"body": "injector_dome", "index": 28}, "b": {"body": "injector_dome", "index": 12}, "direction": "vertical"}}, line_through_mm=[386.0, sec_pos[1]], decimals=1)),
-        ("flange_t", dim_cmd(section_id, {"faces": {"a": {"body": "injector_dome", "index": 27}, "b": {"body": "injector_dome", "index": 2}, "direction": "vertical"}}, line_through_mm=[186.0, sec_pos[1]], decimals=1)),
-        ("shoulder_pos", dim_cmd(section_id, {"faces": {"a": {"body": "injector_dome", "index": 27}, "b": {"body": "injector_dome", "index": 24}, "direction": "vertical"}}, line_through_mm=[174.0, sec_pos[1]], decimals=1)),
-        ("inlet_bore_id", dim_cmd(section_id, {"cylinder": {"face": {"body": "injector_dome", "index": 8}}}, decimals=1)),
-        ("pilot_dia", dim_cmd(section_id, {"cylinder": {"face": {"body": "injector_dome", "index": 29}}}, offset_mm=-1.2, decimals=1, override_text="Ø180.0 H7/g6")),
+        (
+            "flange_od",
+            dim_cmd(
+                top_id,
+                {"overall": {"body": "injector_dome", "direction": "horizontal"}},
+                line_through_mm=[top_pos[0], top_pos[1] + 70.0],
+                decimals=1,
+                override_text="Ø186.0",
+            ),
+        ),
+        (
+            "bolt_hole",
+            dim_cmd(
+                top_id,
+                {"radial": {"edge": [0.0, -85.5, 32.0]}},
+                override_text="12X Ø9.0 THRU",
+                text_to_mm=[112.0, 126.0],
+                decimals=1,
+            ),
+        ),
+        (
+            "inlet_od",
+            dim_cmd(
+                top_id,
+                {"radial": {"edge": [24.0, 0.0, 106.0]}},
+                override_text="Ø48.0",
+                text_to_mm=[top_pos[0] + 25.0, top_pos[1] + 18.0],
+                decimals=1,
+            ),
+        ),
+        (
+            "inlet_id",
+            dim_cmd(
+                top_id,
+                {"radial": {"edge": [16.0, 0.0, 106.0]}},
+                override_text="Ø32.0",
+                text_to_mm=[top_pos[0] - 22.0, top_pos[1] + 18.0],
+                decimals=1,
+            ),
+        ),
+        (
+            "overall_h",
+            dim_cmd(
+                section_id,
+                {
+                    "faces": {
+                        "a": {"body": "injector_dome", "index": 28},
+                        "b": {"body": "injector_dome", "index": 12},
+                        "direction": "vertical",
+                    }
+                },
+                line_through_mm=[386.0, sec_pos[1]],
+                decimals=1,
+            ),
+        ),
+        (
+            "flange_t",
+            dim_cmd(
+                section_id,
+                {
+                    "faces": {
+                        "a": {"body": "injector_dome", "index": 27},
+                        "b": {"body": "injector_dome", "index": 2},
+                        "direction": "vertical",
+                    }
+                },
+                line_through_mm=[186.0, sec_pos[1]],
+                decimals=1,
+            ),
+        ),
+        (
+            "shoulder_pos",
+            dim_cmd(
+                section_id,
+                {
+                    "faces": {
+                        "a": {"body": "injector_dome", "index": 27},
+                        "b": {"body": "injector_dome", "index": 24},
+                        "direction": "vertical",
+                    }
+                },
+                line_through_mm=[174.0, sec_pos[1]],
+                decimals=1,
+            ),
+        ),
+        (
+            "inlet_bore_id",
+            dim_cmd(
+                section_id,
+                {"cylinder": {"face": {"body": "injector_dome", "index": 8}}},
+                decimals=1,
+            ),
+        ),
+        (
+            "pilot_dia",
+            dim_cmd(
+                section_id,
+                {"cylinder": {"face": {"body": "injector_dome", "index": 29}}},
+                offset_mm=-5.0,
+                decimals=1,
+                override_text="Ø180.0 H7 (+0.040/-0.000)",
+            ),
+        ),
     ]
     dim_results = sb.run([c for _, c in dim_specs], "dimensions")
     for (key, _), r in zip(dim_specs, dim_results):
@@ -1128,24 +1337,62 @@ def build_sheet2() -> None:
         "2. SURFACE FINISH: Ra 0.8 um ON DATUM A SEALING FACE AND DATUM B PILOT DIAMETER; Ra 3.2 um ALL OTHER MACHINED SURFACES.\n"
         "3. CNC MACHINED FROM 316L STAINLESS STEEL BILLET; SEPARATE DROP-IN BAFFLE PLATE SEATS ON INTERNAL SHOULDER.\n"
         "4. INTERNAL DOME CONTOUR: RADIAL SEMI-AXIS 60.0, CROWN 24.0; CAVITY APEX 45.0 ABOVE FLANGE FACE. BAFFLE SEAT SHOULDER:\n"
-        "   Ø116.0 x 2.0 WIDE x 2.0 THK AT Z = 39.0; PRESS/SLIP FIT BAFFLE PLATE IN Ø120.0 BORE.\n"
-        "5. PASSIVATE PER AMS 2700. BREAK SHARP OUTER EDGES 0.3 mm MAX.\n"
+        "   Ø116.0 x 2.0 WIDE x 2.0 THK AT Z = 39.0; BRAZE OR TACK-WELD BAFFLE PLATE TO Ø116.0 SHOULDER AFTER CNC MACHINING\n"
+        "   TO REACT FORWARD PROPELLANT DELTA-P (DO NOT RELY ON SLIP FIT ALONE).\n"
+        "5. PASSIVATE PER AMS 2700. BREAK SHARP OUTER EDGES 0.3 mm MAX. MATING SEALS: UPPER PTFE/FKM (VITON); LOWER METALLIC C-SEAL / FFKM.\n"
         "6. INTERPRET DIMENSIONS AND TOLERANCES PER ASME Y14.5-2018. ALL DIMENSIONS IN MM.\n"
         "7. ALL PATTERN DIMENSIONS CONTROLLING TRUE POSITION FEATURES ARE BASIC PER ASME Y14.5-2018."
     )
-    sb.run([
-        note({"sheet": sb.sheet_id}, [14, 26], notes_text, cap=1.32, align="left"),
-        note({"sheet": sb.sheet_id}, [78, 135], "TOP VIEW (+Z)  SCALE 0.70:1", cap=1.80, align="center"),
-        note({"sheet": sb.sheet_id}, [333, 161], "DETAIL D  (SCALE 3:1)", cap=1.70, align="center"),
-        note({"sheet": sb.sheet_id}, [225, 143], "ISOMETRIC REFERENCE", cap=1.55, align="center"),
-        note({"sheet": sb.sheet_id}, [225, 139.5], "SCALE 0.34:1", cap=1.35, align="center"),
-    ], "notes")
+    sb.run(
+        [
+            note({"sheet": sb.sheet_id}, [14, 31], notes_text, cap=1.32, align="left"),
+            note(
+                {"sheet": sb.sheet_id},
+                [78, 135],
+                "TOP VIEW (+Z)  SCALE 0.70:1",
+                cap=1.80,
+                align="center",
+            ),
+            note(
+                {"sheet": sb.sheet_id},
+                [333, 158],
+                "DETAIL D  (SCALE 3:1)",
+                cap=1.70,
+                align="center",
+            ),
+            note(
+                {"sheet": sb.sheet_id},
+                [225, 143],
+                "ISOMETRIC REFERENCE",
+                cap=1.55,
+                align="center",
+            ),
+            note(
+                {"sheet": sb.sheet_id},
+                [225, 139.5],
+                "SCALE 0.34:1",
+                cap=1.35,
+                align="center",
+            ),
+        ],
+        "notes",
+    )
 
-    # ---- BCD pitch circle and callout on Top View ----
+    # ---- BCD pitch circle and callout clear of the bolt holes (below Top View) ----
     bcd_pieces: list[dict[str, Any]] = [circle_path(top_pos, 81.0 * 0.70, "thin")]
-    bcd_pieces += arrow_line([87.5, 163.5], [top_pos[0] - 0.6, top_pos[1] - 81.0 * 0.70 + 3.4], 1.6, "thin")
-    bcd_pieces.append(text_piece([68.0, 169.0], "Ø162.0 BCD", cap=1.55, align="left"))
-    bcd_pieces.append(text_piece([68.0, 165.3], "12X EQ SPACED 30°", cap=1.40, align="left"))
+    bcd_pieces += arrow_line(
+        [42.0, 129.0],
+        [
+            top_pos[0] + 81.0 * 0.70 * math.cos(math.radians(-120)),
+            top_pos[1] + 81.0 * 0.70 * math.sin(math.radians(-120)),
+        ],
+        1.6,
+        "thin",
+    )
+    bcd_pieces.append(text_piece([22.0, 127.5], "Ø162.0 BCD", cap=1.55, align="left"))
+    bcd_pieces.append(
+        text_piece([22.0, 123.8], "12X EQ SPACED 30°", cap=1.40, align="left")
+    )
     place_sheet_symbol(sb, "PITCH_BCD_CALLOUT", bcd_pieces, "pitch_bcd")
 
     # ---- Manual dimensions on Section B-B ----
@@ -1154,13 +1401,31 @@ def build_sheet2() -> None:
     top_pt = sp(-24, 106)
     apex_pt = sp(0, 71)
     line_x = 244.0
-    manual.append(line_stroke([top_pt[0] - 1, top_pt[1]], [line_x - 2, top_pt[1]], "thin"))
-    manual.append(line_stroke([apex_pt[0], apex_pt[1]], [line_x - 2, apex_pt[1]], "thin"))
+    manual.append(
+        line_stroke([top_pt[0] - 1, top_pt[1]], [line_x - 2, top_pt[1]], "thin")
+    )
+    manual.append(
+        line_stroke([apex_pt[0], apex_pt[1]], [line_x - 2, apex_pt[1]], "thin")
+    )
     manual.append(line_stroke([line_x, top_pt[1]], [line_x, apex_pt[1]], "thin"))
     manual += arrow_line([line_x, top_pt[1] + 6], [line_x, top_pt[1]], 1.5, "thin")
     manual += arrow_line([line_x, apex_pt[1] - 6], [line_x, apex_pt[1]], 1.5, "thin")
-    manual.append(text_piece([line_x - 2.5, (top_pt[1] + apex_pt[1]) / 2 + 1.0], "35.0", cap=1.75, align="right"))
-    manual.append(text_piece([line_x - 2.5, (top_pt[1] + apex_pt[1]) / 2 - 2.2], "INLET NECK", cap=1.25, align="right"))
+    manual.append(
+        text_piece(
+            [line_x - 2.5, (top_pt[1] + apex_pt[1]) / 2 + 1.0],
+            "35.0",
+            cap=1.75,
+            align="right",
+        )
+    )
+    manual.append(
+        text_piece(
+            [line_x - 2.5, (top_pt[1] + apex_pt[1]) / 2 - 2.2],
+            "INLET NECK",
+            cap=1.25,
+            align="right",
+        )
+    )
     # wall thickness 8.0 at z=36 (left wall)
     wx0 = sp(-68, 36)[0]
     wx1 = sp(-60, 36)[0]
@@ -1168,97 +1433,187 @@ def build_sheet2() -> None:
     manual.append(line_stroke([wx0, wy], [wx1, wy], "thin"))
     manual += arrow_line([wx0 + 4, wy], [wx0, wy], 1.3, "thin")
     manual += arrow_line([wx1 - 4, wy], [wx1, wy], 1.3, "thin")
-    manual.append(text_piece([wx0 - 2.0, wy + 1.0], "8.0 WALL", cap=1.5, align="right"))
+    manual.append(text_piece([wx0 - 3.0, wy - 1.5], "8.0 WALL", cap=1.5, align="right"))
     # internal cavity Ø120 at z=30
     cy = sp(0, 30)[1]
     c0, c1 = sp(-60, 30)[0], sp(60, 30)[0]
     manual.append(line_stroke([c0, cy], [c1, cy], "thin"))
     manual += arrow_line([c0 + 8, cy], [c0, cy], 1.6, "thin")
     manual += arrow_line([c1 - 8, cy], [c1, cy], 1.6, "thin")
-    manual.append(text_piece([(c0 + c1) / 2, cy + 1.6], "Ø120.0", cap=1.75, align="centre"))
+    manual.append(
+        text_piece([(c0 + c1) / 2, cy + 1.6], "Ø120.0", cap=1.75, align="centre")
+    )
     # baffle seat shoulder Ø116 at z=40
     sy = sp(0, 40)[1]
     s0, s1 = sp(-58, 40)[0], sp(58, 40)[0]
     manual.append(line_stroke([s0, sy], [s1, sy], "thin"))
     manual += arrow_line([s0 + 7, sy], [s0, sy], 1.5, "thin")
     manual += arrow_line([s1 - 7, sy], [s1, sy], 1.5, "thin")
-    manual.append(text_piece([(s0 + s1) / 2, sy + 1.5], "Ø116.0 BAFFLE SEAT SHOULDER", cap=1.50, align="centre"))
+    manual.append(
+        text_piece(
+            [(s0 + s1) / 2, sy + 4.2],
+            "Ø116.0 BAFFLE SEAT SHOULDER",
+            cap=1.50,
+            align="centre",
+        )
+    )
     # inlet stub end prep leader note
     tx, ty = sp(24, 106)
     manual.append(line_stroke([tx + 1, ty], [330.0, 252.0], "thin"))
     manual += arrow_line([tx + 1, ty], [tx - 0.5, ty], 1.5, "thin")
     manual.append(text_piece([330.5, 250.5], "INLET STUB END:", cap=1.45, align="left"))
-    manual.append(text_piece([330.5, 247.3], "Ø48.0 OD / Ø32.0 ID BORE", cap=1.35, align="left"))
-    manual.append(text_piece([330.5, 244.3], "FLAT FACE; BREAK EDGES 0.3 MAX", cap=1.25, align="left"))
+    manual.append(
+        text_piece([330.5, 247.3], "Ø48.0 OD / Ø32.0 ID BORE", cap=1.35, align="left")
+    )
+    manual.append(
+        text_piece(
+            [330.5, 244.3], "FLAT FACE; BREAK EDGES 0.3 MAX", cap=1.25, align="left"
+        )
+    )
     place_sheet_symbol(sb, "SECTION_B_MANUAL_DIMS", manual, "section_b_manual")
 
     # ---- GD&T ----
-    gdt = sb.run([
-        {"command": "drawing.gdt.datum.add", "params": {
-            "view": section_id, "letters": "A",
-            "controls": {"face": {"face": {"body": "injector_dome", "index": 27}, "end": [-82, -43.25]}},
-            "at": [-105, -55],
-        }},
-        {"command": "drawing.gdt.datum.add", "params": {
-            "view": section_id, "letters": "B",
-            "controls": {"face": {"face": {"body": "injector_dome", "index": 29}, "end": [90, -44]}},
-            "at": [102, -42],
-        }},
-    ], "gdt_datums")
+    gdt = sb.run(
+        [
+            {
+                "command": "drawing.gdt.datum.add",
+                "params": {
+                    "view": section_id,
+                    "letters": "A",
+                    "controls": {
+                        "face": {
+                            "face": {"body": "injector_dome", "index": 27},
+                            "end": [-82, -43.25],
+                        }
+                    },
+                    "at": [-105, -55],
+                },
+            },
+            {
+                "command": "drawing.gdt.datum.add",
+                "params": {
+                    "view": section_id,
+                    "letters": "B",
+                    "controls": {
+                        "face": {
+                            "face": {"body": "injector_dome", "index": 29},
+                            "end": [-37, -50.75],
+                        }
+                    },
+                    "at": [-37, -64],
+                },
+            },
+        ],
+        "gdt_datums",
+    )
     for label, r in zip(("A", "B"), gdt):
         sb.ids[f"datum_{label}"] = r.get("datum", r)
-    gdt_frames = sb.run([
-        {"command": "drawing.gdt.frame.add", "params": {
-            "view": section_id, "characteristic": "flatness",
-            "controls": {"face": {"face": {"body": "injector_dome", "index": 27}, "end": [-70, -43.25]}},
-            "tolerance_mm": 0.025, "at": [-118, -68],
-        }},
-        {"command": "drawing.gdt.frame.add", "params": {
-            "view": section_id, "characteristic": "perpendicularity",
-            "controls": {"dimension": sb.ids["pilot_dia"]},
-            "tolerance_mm": 0.025, "diameter": True, "datums": [{"letters": "A"}], "at": [-23, -58],
-        }},
-        {"command": "drawing.gdt.frame.add", "params": {
-            "view": section_id, "characteristic": "position",
-            "controls": {"dimension": sb.ids["inlet_bore_id"]},
-            "tolerance_mm": 0.10, "diameter": True, "datums": [{"letters": "A"}, {"letters": "B"}], "at": [-14, 36],
-        }},
-        {"command": "drawing.gdt.frame.add", "params": {
-            "view": section_id, "characteristic": "parallelism",
-            "controls": {"face": {"face": {"body": "injector_dome", "index": 2}, "end": [-88, -29.25]}},
-            "tolerance_mm": 0.05, "datums": [{"letters": "A"}], "at": [-105, -18],
-        }},
-        {"command": "drawing.gdt.frame.add", "params": {
-            "view": top_id, "characteristic": "position",
-            "controls": {"dimension": sb.ids["bolt_hole"]},
-            "tolerance_mm": 0.20, "diameter": True, "material": "maximum",
-            "datums": [{"letters": "A"}, {"letters": "B"}],
-            "at": [14, -91],
-        }},
-    ], "gdt_frames")
+    gdt_frames = sb.run(
+        [
+            {
+                "command": "drawing.gdt.frame.add",
+                "params": {
+                    "view": section_id,
+                    "characteristic": "flatness",
+                    "controls": {
+                        "face": {
+                            "face": {"body": "injector_dome", "index": 27},
+                            "end": [-70, -43.25],
+                        }
+                    },
+                    "tolerance_mm": 0.025,
+                    "at": [-118, -68],
+                },
+            },
+            {
+                "command": "drawing.gdt.frame.add",
+                "params": {
+                    "view": section_id,
+                    "characteristic": "perpendicularity",
+                    "controls": {"dimension": sb.ids["pilot_dia"]},
+                    "tolerance_mm": 0.025,
+                    "diameter": True,
+                    "datums": [{"letters": "A"}],
+                    "at": [-16, -65],
+                },
+            },
+            {
+                "command": "drawing.gdt.frame.add",
+                "params": {
+                    "view": section_id,
+                    "characteristic": "position",
+                    "controls": {"dimension": sb.ids["inlet_bore_id"]},
+                    "tolerance_mm": 0.10,
+                    "diameter": True,
+                    "datums": [{"letters": "A"}, {"letters": "B"}],
+                    "at": [-15, 46],
+                },
+            },
+            {
+                "command": "drawing.gdt.frame.add",
+                "params": {
+                    "view": section_id,
+                    "characteristic": "parallelism",
+                    "controls": {
+                        "face": {
+                            "face": {"body": "injector_dome", "index": 2},
+                            "end": [-88, -29.25],
+                        }
+                    },
+                    "tolerance_mm": 0.05,
+                    "datums": [{"letters": "A"}],
+                    "at": [-105, -18],
+                },
+            },
+            {
+                "command": "drawing.gdt.frame.add",
+                "params": {
+                    "view": top_id,
+                    "characteristic": "position",
+                    "controls": {"dimension": sb.ids["bolt_hole"]},
+                    "tolerance_mm": 0.20,
+                    "diameter": True,
+                    "material": "maximum",
+                    "datums": [{"letters": "A"}, {"letters": "B"}],
+                    "at": [14, -91],
+                },
+            },
+        ],
+        "gdt_frames",
+    )
     for idx, r in enumerate(gdt_frames):
         sb.ids[f"gdt_frame_{idx}"] = r.get("frame", r)
 
     # ---- Detail D annotations ----
     def dpt(x: float, z: float) -> list[float]:
-        return [detail_center[0] + (x - detail_model_center[0]) * detail_scale,
-                detail_center[1] + (z - detail_model_center[1]) * detail_scale]
+        return [
+            detail_center[0] + (x - detail_model_center[0]) * detail_scale,
+            detail_center[1] + (z - detail_model_center[1]) * detail_scale,
+        ]
 
     dpieces: list[dict[str, Any]] = []
     lx = 374.5
     # flat seating land
     dpieces += arrow_line([lx - 1.0, 146.0], dpt(80.0, 32.0), 1.5, "thin")
-    dpieces.append(text_piece([lx, 146.5], "FLAT SEATING LAND 21.0 WIDE", cap=1.15, align="left"))
+    dpieces.append(
+        text_piece([lx, 146.5], "FLAT SEATING LAND 21.0 WIDE", cap=1.15, align="left")
+    )
     # root fillet
     dpieces += arrow_line([lx - 1.0, 141.0], dpt(69.17, 33.17), 1.5, "thin")
     dpieces.append(text_piece([lx, 141.5], "R4.0 ROOT FILLET", cap=1.25, align="left"))
     # 9.0 radial clearance
     dpieces += arrow_line([lx - 1.0, 136.0], dpt(72.0, 32.0), 1.4, "thin")
-    dpieces.append(text_piece([lx, 136.5], "9.0 CL TO FILLET TANGENCY", cap=1.10, align="left"))
-    # pilot step
-    dpieces += arrow_line([lx - 1.0, 96.0], dpt(91.5, 17.3), 1.5, "thin")
-    dpieces.append(text_piece([lx, 96.5], "PILOT STEP 1.5 x 3.0 RADIAL", cap=1.05, align="left"))
-    dpieces.append(text_piece([lx, 92.5], "Ø180.0 H7/g6", cap=1.10, align="left"))
+    dpieces.append(
+        text_piece([lx, 136.5], "9.0 CL TO FILLET TANGENCY", cap=1.10, align="left")
+    )
+    # pilot step: point directly onto the 1.5 mm vertical pilot cylinder in Detail D
+    dpieces += arrow_line([lx - 1.0, 96.0], dpt(90.0, 17.25), 1.5, "thin")
+    dpieces.append(
+        text_piece([lx, 96.5], "PILOT STEP 1.5 x 3.0 RADIAL", cap=1.05, align="left")
+    )
+    dpieces.append(
+        text_piece([lx, 92.3], "Ø180.0 H7 (+0.040/-0.000)", cap=0.95, align="left")
+    )
     place_sheet_symbol(sb, "DETAIL_D_ANNOT", dpieces, "detail_d_annot")
 
     # ---- Section hatching (dome material) ----
@@ -1268,16 +1623,35 @@ def build_sheet2() -> None:
         lambda x, z: [dpt(x, z)[0], dpt(x, z)[1]],
         spacing=2.8,
         clip_circle=(detail_model_center[0], detail_model_center[1], detail_model_r),
-        xlim=(detail_model_center[0] - detail_model_r, detail_model_center[0] + detail_model_r),
-        zlim=(detail_model_center[1] - detail_model_r, detail_model_center[1] + detail_model_r),
+        xlim=(
+            detail_model_center[0] - detail_model_r,
+            detail_model_center[0] + detail_model_r,
+        ),
+        zlim=(
+            detail_model_center[1] - detail_model_r,
+            detail_model_center[1] + detail_model_r,
+        ),
     )
     place_sheet_symbol(sb, "DETAIL_D_HATCH", detail_hatch, "detail_d_hatch")
 
     preview = sb.sheet_root / "preview_sheet2.png"
-    sb.run([{"command": "drawing.export", "params": {
-        "sheet": sb.sheet_id, "format": "png", "path": str(preview), "dpi": 150,
-        "colour": "grey", "paper": "white", "stamp": False,
-    }}], "preview_export")
+    sb.run(
+        [
+            {
+                "command": "drawing.export",
+                "params": {
+                    "sheet": sb.sheet_id,
+                    "format": "png",
+                    "path": str(preview),
+                    "dpi": 150,
+                    "colour": "grey",
+                    "paper": "white",
+                    "stamp": False,
+                },
+            }
+        ],
+        "preview_export",
+    )
     print("Sheet2 preview:", preview)
     finalize_sheet(sb, "INJ-101-001")
 
@@ -1296,14 +1670,23 @@ def build_sheet3() -> None:
         "mass": f"{MASS_FACEPLATE} g",
         "legal_owner": "Ajeet Krishnasamy",
         "general_tolerances": "ISO 2768-mK",
-        "scale": "1:1",
+        "scale": "AS NOTED",
         "document_type": "PART DRAWING",
         "document_status": "FOR MFG",
         "language": "EN",
-        "revision": "Rev B",
+        "revision": "Rev B2",
         "department": "MECHANICAL ENG",
     }
-    hide_others = [{"body": b} for b in ("injector_dome", "baffle_plate", "chamber_adapter_ring", "oring_upper", "oring_lower")]
+    hide_others = [
+        {"body": b}
+        for b in (
+            "injector_dome",
+            "baffle_plate",
+            "chamber_adapter_ring",
+            "oring_upper",
+            "oring_lower",
+        )
+    ]
     bottom_pos = [112.0, 142.0]
     sec_pos = [238.0, 252.0]
     detail_center = [326.0, 139.0]
@@ -1313,16 +1696,33 @@ def build_sheet3() -> None:
     iso_pos = [365.0, 210.0]
 
     commands = [
-        {"command": "drawing.create", "params": {
-            "name": sb.drawing_name, "template": "iso-a3-part",
-            "first_sheet_paper": {"size": {"standard": "a3"}, "orientation": "landscape", "dpi": 300},
-            "projection": "third", "units": "mm",
-        }},
+        {
+            "command": "drawing.create",
+            "params": {
+                "name": sb.drawing_name,
+                "template": "iso-a3-part",
+                "first_sheet_paper": {
+                    "size": {"standard": "a3"},
+                    "orientation": "landscape",
+                    "dpi": 300,
+                },
+                "projection": "third",
+                "units": "mm",
+            },
+        },
         {"command": "drawing.gdt.standard", "params": {"standard": "asme"}},
-        {"command": "drawing.view.base", "params": {
-            "sheet": "Sheet 1", "view": "bottom", "scale": "1:1", "position_mm": bottom_pos,
-            "hide_bodies": hide_others, "visual_style": "visible", "tangent_edges": "hide",
-        }},
+        {
+            "command": "drawing.view.base",
+            "params": {
+                "sheet": "Sheet 1",
+                "view": "bottom",
+                "scale": "1:1",
+                "position_mm": bottom_pos,
+                "hide_bodies": hide_others,
+                "visual_style": "visible",
+                "tangent_edges": "hide",
+            },
+        },
     ]
     res = sb.create(commands, "views_bottom")
     drawing = res[0]
@@ -1331,55 +1731,224 @@ def build_sheet3() -> None:
     sb.ids["sheet3"] = sb.sheet_id
     sb.ids["bottom"] = bottom_id
 
-    res = sb.run([
-        {"command": "drawing.view.base", "params": {
-            "sheet": sb.sheet_id, "view": "iso_front_right", "scale": "0.30:1", "position_mm": iso_pos,
-            "hide_bodies": hide_others, "visual_style": "visible", "tangent_edges": "hide",
-        }},
-        {"command": "drawing.view.section", "params": {
-            "parent": bottom_id,
-            "line": {"kind": "full", "points": [[-96, 0], [96, 0]], "arrows": "left"},
-            "place": {"at": sec_pos},
-        }},
-        {"command": "drawing.sheet.set", "params": {"sheet": sb.sheet_id, "title_block_overrides": title_overrides}},
-    ], "views_iso_section")
+    res = sb.run(
+        [
+            {
+                "command": "drawing.view.base",
+                "params": {
+                    "sheet": sb.sheet_id,
+                    "view": "iso_front_right",
+                    "scale": "0.30:1",
+                    "position_mm": iso_pos,
+                    "hide_bodies": hide_others,
+                    "visual_style": "visible",
+                    "tangent_edges": "hide",
+                },
+            },
+            {
+                "command": "drawing.view.section",
+                "params": {
+                    "parent": bottom_id,
+                    "line": {
+                        "kind": "full",
+                        "points": [[-96, 0], [96, 0]],
+                        "arrows": "left",
+                    },
+                    "place": {"at": sec_pos},
+                },
+            },
+            {
+                "command": "drawing.sheet.set",
+                "params": {
+                    "sheet": sb.sheet_id,
+                    "title_block_overrides": title_overrides,
+                },
+            },
+        ],
+        "views_iso_section",
+    )
     iso_id = res[0]["view"]
     section_id = res[1]["view"]
     sb.ids["iso"] = iso_id
     sb.ids["section"] = section_id
-    sb.run([{"command": "drawing.view.edit", "params": {"view": section_id, "set": {
-        "scale": "1.25:1", "place": {"at": sec_pos}, "label": {"letter": "C"},
-    }}}], "section_scale")
+    sb.run(
+        [
+            {
+                "command": "drawing.view.edit",
+                "params": {
+                    "view": section_id,
+                    "set": {
+                        "scale": "1.25:1",
+                        "place": {"at": sec_pos},
+                        "label": {"letter": "C"},
+                    },
+                },
+            }
+        ],
+        "section_scale",
+    )
 
     bottom_info = view_info(sb, bottom_id, "vinspect_bottom")
     sec_info = view_info(sb, section_id, "vinspect_sec")
-    print("sheet3 bottom", bottom_info.get("boundary_mm"), "sec", sec_info.get("boundary_mm"), sec_info.get("place"))
+    print(
+        "sheet3 bottom",
+        bottom_info.get("boundary_mm"),
+        "sec",
+        sec_info.get("boundary_mm"),
+        sec_info.get("place"),
+    )
     bp = lambda x, y: model_to_paper(bottom_info, [x, y, 0.0])
     sp3 = lambda x, z: model_to_paper(sec_info, [x, 0.0, z])
 
     # Detail E clean raster crop before boundary overlay.
     scratch_png = sb.sheet_root / "scratch_section_600.png"
-    sb.run([{"command": "drawing.export", "params": {
-        "sheet": sb.sheet_id, "format": "png", "path": str(scratch_png), "dpi": 600,
-        "colour": "grey", "paper": "white", "stamp": False,
-    }}], "scratch_export")
+    sb.run(
+        [
+            {
+                "command": "drawing.export",
+                "params": {
+                    "sheet": sb.sheet_id,
+                    "format": "png",
+                    "path": str(scratch_png),
+                    "dpi": 600,
+                    "colour": "grey",
+                    "paper": "white",
+                    "stamp": False,
+                },
+            }
+        ],
+        "scratch_export",
+    )
     sec_center_paper = sp3(detail_model_center[0], detail_model_center[1])
     detail_png = sb.sheet_root / "detail_e_crop.png"
-    crop_circle_detail(sb, scratch_png, sec_center_paper, detail_model_r * 1.25, detail_center, detail_model_r * detail_scale, detail_png)
-    parent_border: list[dict[str, Any]] = [circle_path(sec_center_paper, detail_model_r * 1.25, "thin")]
-    parent_border.append(text_piece([sec_center_paper[0] + detail_model_r * 1.25 + 0.8, sec_center_paper[1] + 7.0], "DETAIL E", cap=1.55, align="left"))
+    crop_circle_detail(
+        sb,
+        scratch_png,
+        sec_center_paper,
+        detail_model_r * 1.25,
+        detail_center,
+        detail_model_r * detail_scale,
+        detail_png,
+    )
+    parent_border: list[dict[str, Any]] = [
+        circle_path(sec_center_paper, detail_model_r * 1.25, "thin")
+    ]
+    parent_border.append(
+        text_piece(
+            [
+                sec_center_paper[0] + detail_model_r * 1.25 + 0.8,
+                sec_center_paper[1] + 7.0,
+            ],
+            "DETAIL E",
+            cap=1.55,
+            align="left",
+        )
+    )
     place_sheet_symbol(sb, "DETAIL_E_BOUNDARY", parent_border, "detail_e_boundary")
-    place_sheet_symbol(sb, "DETAIL_E_BORDER", [circle_path(detail_center, detail_model_r * detail_scale, "visible")], "detail_e_border")
+    place_sheet_symbol(
+        sb,
+        "DETAIL_E_BORDER",
+        [circle_path(detail_center, detail_model_r * detail_scale, "visible")],
+        "detail_e_border",
+    )
 
     # ---- Dimensions ----
     dim_specs: list[tuple[str, dict[str, Any]]] = [
-        ("flange_od", dim_cmd(bottom_id, {"overall": {"body": "injector_faceplate", "direction": "horizontal"}}, line_through_mm=[bottom_pos[0], bottom_pos[1] + 100.0], decimals=1, override_text="Ø186.0")),
-        ("bolt_hole", dim_cmd(bottom_id, {"radial": {"edge": {"body": "injector_faceplate", "index": 17}}}, override_text="12X Ø9.0 THRU", text_to_mm=[236.0, 224.0], decimals=1)),
-        ("orifice", dim_cmd(bottom_id, {"radial": {"edge": {"body": "injector_faceplate", "index": 152}}}, override_text="49X Ø3.2 ±0.02", text_to_mm=[236.0, 197.0], decimals=2)),
-        ("pilot_dia", dim_cmd(bottom_id, {"radial": {"edge": {"body": "injector_faceplate", "index": 5}}}, override_text="Ø180.0 H7/g6 PILOT", text_to_mm=[244.0, 156.0], decimals=1)),
-        ("faceplate_t", dim_cmd(section_id, {"faces": {"a": {"body": "injector_faceplate", "index": 2}, "b": {"body": "injector_faceplate", "index": 4}, "direction": "vertical"}}, line_through_mm=[376.0, sec_pos[1]], decimals=1)),
-        ("upper_pilot_step", dim_cmd(section_id, {"faces": {"a": {"body": "injector_faceplate", "index": 76}, "b": {"body": "injector_faceplate", "index": 4}, "direction": "vertical"}}, line_through_mm=[100.0, sec_pos[1]], decimals=1)),
-        ("lower_pilot_step", dim_cmd(section_id, {"faces": {"a": {"body": "injector_faceplate", "index": 2}, "b": {"body": "injector_faceplate", "index": 78}, "direction": "vertical"}}, line_through_mm=[100.0, sec_pos[1]], decimals=1)),
+        (
+            "flange_od",
+            dim_cmd(
+                bottom_id,
+                {"overall": {"body": "injector_faceplate", "direction": "horizontal"}},
+                line_through_mm=[bottom_pos[0], bottom_pos[1] + 100.0],
+                decimals=1,
+                override_text="Ø186.0",
+            ),
+        ),
+        (
+            "bolt_hole",
+            dim_cmd(
+                bottom_id,
+                {"radial": {"edge": {"body": "injector_faceplate", "index": 17}}},
+                override_text="12X Ø9.0 THRU",
+                text_to_mm=[236.0, 224.0],
+                decimals=1,
+            ),
+        ),
+        (
+            "orifice",
+            dim_cmd(
+                bottom_id,
+                {"radial": {"edge": {"body": "injector_faceplate", "index": 152}}},
+                override_text="49X Ø3.2 ±0.02",
+                text_to_mm=[236.0, 197.0],
+                decimals=2,
+            ),
+        ),
+        (
+            "upper_pilot_dia",
+            dim_cmd(
+                bottom_id,
+                {"radial": {"edge": {"body": "injector_faceplate", "index": 20}}},
+                override_text="Ø180.0 g6 (-0.014/-0.039)",
+                text_to_mm=[248.0, 157.0],
+                decimals=1,
+            ),
+        ),
+        (
+            "pilot_dia",
+            dim_cmd(
+                bottom_id,
+                {"radial": {"edge": {"body": "injector_faceplate", "index": 5}}},
+                override_text="Ø180.0 g6 (-0.014/-0.039)",
+                text_to_mm=[248.0, 131.0],
+                decimals=1,
+            ),
+        ),
+        (
+            "faceplate_t",
+            dim_cmd(
+                section_id,
+                {
+                    "faces": {
+                        "a": {"body": "injector_faceplate", "index": 2},
+                        "b": {"body": "injector_faceplate", "index": 4},
+                        "direction": "vertical",
+                    }
+                },
+                line_through_mm=[376.0, sec_pos[1]],
+                decimals=1,
+            ),
+        ),
+        (
+            "upper_pilot_step",
+            dim_cmd(
+                section_id,
+                {
+                    "faces": {
+                        "a": {"body": "injector_faceplate", "index": 76},
+                        "b": {"body": "injector_faceplate", "index": 4},
+                        "direction": "vertical",
+                    }
+                },
+                line_through_mm=[360.0, sec_pos[1]],
+                decimals=1,
+            ),
+        ),
+        (
+            "lower_pilot_step",
+            dim_cmd(
+                section_id,
+                {
+                    "faces": {
+                        "a": {"body": "injector_faceplate", "index": 2},
+                        "b": {"body": "injector_faceplate", "index": 78},
+                        "direction": "vertical",
+                    }
+                },
+                line_through_mm=[360.0, sec_pos[1]],
+                decimals=1,
+            ),
+        ),
     ]
     dim_results = sb.run([c for _, c in dim_specs], "dimensions")
     for (key, _), r in zip(dim_specs, dim_results):
@@ -1393,16 +1962,46 @@ def build_sheet3() -> None:
         "   (REAMED OR PRECISION GUN-DRILLED/EDM, BURR-FREE SHARP ENTRY/EXIT EDGES PER CFD SPEC).\n"
         "3. PASSIVATE PER AMS 2700.\n"
         "4. FLOW-BENCH VERIFY EFFECTIVE DISCHARGE AREA (Cd A) AFTER MACHINING.\n"
+        "5. GLAND SEAL MATERIALS: UPPER PTFE/FKM (VITON); LOWER METALLIC C-SEAL / FFKM.\n"
         "6. INTERPRET DIMENSIONS AND TOLERANCES PER ASME Y14.5-2018. ALL DIMENSIONS IN MM.\n"
         "7. ALL PATTERN DIMENSIONS CONTROLLING TRUE POSITION FEATURES ARE BASIC PER ASME Y14.5-2018."
     )
-    sb.run([
-        note({"sheet": sb.sheet_id}, [14, 18], notes_text, cap=1.45, align="left"),
-        note({"sheet": sb.sheet_id}, [112, 41], "BOTTOM VIEW (-Z)  SHOWERHEAD FACE  SCALE 1:1", cap=1.55, align="center"),
-        note({"sheet": sb.sheet_id}, [326, 184], "DETAIL E  (SCALE 3:1)", cap=1.7, align="center"),
-        note({"sheet": sb.sheet_id}, [365, 188], "ISOMETRIC REFERENCE", cap=1.35, align="center"),
-        note({"sheet": sb.sheet_id}, [365, 185.3], "SCALE 0.30:1", cap=1.2, align="center"),
-    ], "notes")
+    sb.run(
+        [
+            note(
+                {"sheet": sb.sheet_id}, [14, 27.5], notes_text, cap=1.45, align="left"
+            ),
+            note(
+                {"sheet": sb.sheet_id},
+                [112, 41],
+                "BOTTOM VIEW (-Z)  SHOWERHEAD FACE  SCALE 1:1",
+                cap=1.55,
+                align="center",
+            ),
+            note(
+                {"sheet": sb.sheet_id},
+                [326, 184],
+                "DETAIL E  (SCALE 3:1)",
+                cap=1.7,
+                align="center",
+            ),
+            note(
+                {"sheet": sb.sheet_id},
+                [365, 188],
+                "ISOMETRIC REFERENCE",
+                cap=1.35,
+                align="center",
+            ),
+            note(
+                {"sheet": sb.sheet_id},
+                [365, 185.3],
+                "SCALE 0.30:1",
+                cap=1.2,
+                align="center",
+            ),
+        ],
+        "notes",
+    )
 
     # ---- Bottom view overlays ----
     ov: list[dict[str, Any]] = []
@@ -1412,23 +2011,44 @@ def build_sheet3() -> None:
     # pattern block
     bx = 208.0
     rows = [
-        (130.0, "49X Ø3.2 ±0.02 ORIFICES THRU:", 1.55),
-        (124.0, "1X CENTER ORIFICE", 1.35),
-        (120.4, "8X EQ SPACED ON RING 1 Ø40.0 BCD", 1.30),
-        (116.8, "16X EQ SPACED ON RING 2 Ø72.0 BCD", 1.30),
-        (113.2, "24X EQ SPACED ON RING 3 Ø100.0 BCD", 1.30),
+        (103.0, "49X Ø3.2 ±0.02 ORIFICES THRU:", 1.55),
+        (97.0, "1X CENTER ORIFICE", 1.35),
+        (93.4, "8X EQ SPACED ON RING 1 Ø40.0 BCD", 1.30),
+        (89.8, "16X EQ SPACED ON RING 2 Ø72.0 BCD", 1.30),
+        (86.2, "24X EQ SPACED ON RING 3 Ø100.0 BCD", 1.30),
     ]
-    ov.append(line_stroke([bx, 128.2], [bx + 53.0, 128.2], "thin"))
+    ov.append(line_stroke([bx, 101.2], [bx + 53.0, 101.2], "thin"))
     for y, txt, cap in rows:
         ov.append(text_piece([bx, y], txt, cap=cap, align="left"))
     # single leader from pattern header to outer ring pitch circle right side
-    ov += arrow_line([bx + 0.5, 130.0], bp(50.0, 0.0), 1.3, "thin")
+    ov += arrow_line([bx + 0.5, 103.0], bp(50.0, 0.0), 1.3, "thin")
+    # pilot callout labels
+    ov.append(
+        text_piece([248.0, 150.0], "UPPER PILOT SPIGOT", cap=1.15, align="centre")
+    )
+    ov.append(
+        text_piece([248.0, 124.0], "LOWER PILOT SPIGOT", cap=1.15, align="centre")
+    )
     # BCD callout
-    ov += arrow_line([bx + 0.5, 236.0], bp(81.0 * math.cos(math.radians(-30)), 81.0 * math.sin(math.radians(-30))), 1.3, "thin")
-    ov.append(text_piece([bx, 236.8], "Ø162.0 BCD, 12X EQ SPACED 30°", cap=1.35, align="left"))
+    ov += arrow_line(
+        [bx + 0.5, 236.0],
+        bp(81.0 * math.cos(math.radians(-30)), 81.0 * math.sin(math.radians(-30))),
+        1.3,
+        "thin",
+    )
+    ov.append(
+        text_piece([bx, 236.8], "Ø162.0 BCD, 12X EQ SPACED 30°", cap=1.35, align="left")
+    )
     # chamber interface reference callout
-    ov += arrow_line([bx + 0.5, 102.0], bp(60.0 * math.cos(math.radians(45)), 60.0 * math.sin(math.radians(45))), 1.3, "thin")
-    ov.append(text_piece([bx, 102.8], "Ø120.0 CHAMBER INTERFACE (REF)", cap=1.25, align="left"))
+    ov += arrow_line(
+        [bx + 0.5, 78.7],
+        bp(60.0 * math.cos(math.radians(45)), 60.0 * math.sin(math.radians(45))),
+        1.3,
+        "thin",
+    )
+    ov.append(
+        text_piece([bx, 79.5], "Ø120.0 CHAMBER INTERFACE (REF)", cap=1.25, align="left")
+    )
     place_sheet_symbol(sb, "BOTTOM_VIEW_OVERLAY", ov, "bottom_overlay")
 
     # ---- Section C-C manual annotations ----
@@ -1436,133 +2056,232 @@ def build_sheet3() -> None:
     ox, oy = sp3(50.0, 9.0)
     sm.append(line_stroke([278.0, 237.2], [ox - 1.0, oy + 0.7], "thin"))
     sm += arrow_line([278.0, 237.2], [ox - 1.0, oy + 0.7], 1.2, "thin")
-    sm.append(text_piece([258.0, 238.0], "ORIFICE Ø3.2 THRU x 18.0 LONG;", cap=1.20, align="left"))
-    sm.append(text_piece([258.0, 234.8], "L/D = 5.625 (THICK PLATE)", cap=1.20, align="left"))
+    sm.append(
+        text_piece(
+            [258.0, 238.0], "ORIFICE Ø3.2 THRU x 18.0 LONG;", cap=1.20, align="left"
+        )
+    )
+    sm.append(
+        text_piece([258.0, 234.8], "L/D = 5.625 (THICK PLATE)", cap=1.20, align="left")
+    )
     # O-ring gland location note
     gx, gy = sp3(66.0, 18.0)
     sm.append(line_stroke([gx, gy], [282.0, 278.0], "thin"))
     sm += arrow_line([gx, gy], [gx, gy - 0.8], 1.2, "thin")
-    sm.append(text_piece([282.5, 279.5], "O-RING GLANDS (UPPER & LOWER):", cap=1.25, align="left"))
-    sm.append(text_piece([282.5, 276.3], "CENTERLINE Ø132.0 (R66.0); SAME BOTH FACES", cap=1.10, align="left"))
+    sm.append(
+        text_piece(
+            [282.5, 279.5], "O-RING GLANDS (UPPER & LOWER):", cap=1.25, align="left"
+        )
+    )
+    sm.append(
+        text_piece(
+            [282.5, 276.3],
+            "CENTERLINE Ø132.0 (R66.0); SAME BOTH FACES",
+            cap=1.10,
+            align="left",
+        )
+    )
+    # upper pilot spigot callout is consolidated on the bottom view
     place_sheet_symbol(sb, "SECTION_C_MANUAL", sm, "section_c_manual")
 
     # ---- GD&T ----
-    gdt = sb.run([
-        {"command": "drawing.gdt.datum.add", "params": {
-            "view": section_id, "letters": "A",
-            "controls": {"face": {"face": {"body": "injector_faceplate", "index": 4}, "end": [-100, 11.25]}},
-            "at": [-140, 24],
-        }},
-        {"command": "drawing.gdt.datum.add", "params": {
-            "view": section_id, "letters": "B",
-            "controls": {"face": {"face": {"body": "injector_faceplate", "index": 75}, "end": [112.5, 10.0]}},
-            "at": [110, 22],
-        }},
-    ], "gdt_datums")
+    gdt = sb.run(
+        [
+            {
+                "command": "drawing.gdt.datum.add",
+                "params": {
+                    "view": section_id,
+                    "letters": "A",
+                    "controls": {
+                        "face": {
+                            "face": {"body": "injector_faceplate", "index": 4},
+                            "end": [-100, 11.25],
+                        }
+                    },
+                    "at": [-140, 24],
+                },
+            },
+            {
+                "command": "drawing.gdt.datum.add",
+                "params": {
+                    "view": bottom_id,
+                    "letters": "B",
+                    "controls": {
+                        "face": {
+                            "face": {"body": "injector_faceplate", "index": 75},
+                            "end": [86.93, 23.29],
+                        }
+                    },
+                    "at": [101.5, 21.0],
+                },
+            },
+        ],
+        "gdt_datums",
+    )
     for label, r in zip(("A", "B"), gdt):
         sb.ids[f"datum_{label}"] = r.get("datum", r)
-    gdt_frames = sb.run([
-        {"command": "drawing.gdt.frame.add", "params": {
-            "view": section_id, "characteristic": "flatness",
-            "controls": {"face": {"face": {"body": "injector_faceplate", "index": 4}, "end": [-90, 11.25]}},
-            "tolerance_mm": 0.020, "at": [-215, 22],
-        }},
-        {"command": "drawing.gdt.frame.add", "params": {
-            "view": section_id, "characteristic": "parallelism",
-            "controls": {"face": {"face": {"body": "injector_faceplate", "index": 2}, "end": [-100, -11.25]}},
-            "tolerance_mm": 0.020, "datums": [{"letters": "A"}], "at": [-215, -6],
-        }},
-        {"command": "drawing.gdt.frame.add", "params": {
-            "view": section_id, "characteristic": "flatness",
-            "controls": {"face": {"face": {"body": "injector_faceplate", "index": 2}, "end": [-90, -11.25]}},
-            "tolerance_mm": 0.020, "at": [-215, -26],
-        }},
-        {"command": "drawing.gdt.frame.add", "params": {
-            "view": bottom_id, "characteristic": "perpendicularity",
-            "controls": {"dimension": sb.ids["pilot_dia"]},
-            "tolerance_mm": 0.020, "diameter": True, "datums": [{"letters": "A"}], "at": [104, -3],
-        }},
-        {"command": "drawing.gdt.frame.add", "params": {
-            "view": bottom_id, "characteristic": "perpendicularity",
-            "controls": {"dimension": sb.ids["orifice"]},
-            "tolerance_mm": 0.05, "diameter": True, "datums": [{"letters": "A"}], "at": [99, 39],
-        }},
-        {"command": "drawing.gdt.frame.add", "params": {
-            "view": bottom_id, "characteristic": "position",
-            "controls": {"dimension": sb.ids["orifice"]},
-            "tolerance_mm": 0.10, "diameter": True,
-            "datums": [{"letters": "A"}, {"letters": "B"}], "at": [99, 27],
-        }},
-        {"command": "drawing.gdt.frame.add", "params": {
-            "view": bottom_id, "characteristic": "position",
-            "controls": {"dimension": sb.ids["bolt_hole"]},
-            "tolerance_mm": 0.20, "diameter": True, "material": "maximum",
-            "datums": [{"letters": "A"}, {"letters": "B"}], "at": [99, 66],
-        }},
-    ], "gdt_frames")
+    gdt_frames = sb.run(
+        [
+            {
+                "command": "drawing.gdt.frame.add",
+                "params": {
+                    "view": section_id,
+                    "characteristic": "flatness",
+                    "controls": {
+                        "face": {
+                            "face": {"body": "injector_faceplate", "index": 4},
+                            "end": [-90, 11.25],
+                        }
+                    },
+                    "tolerance_mm": 0.020,
+                    "at": [-215, 22],
+                },
+            },
+            {
+                "command": "drawing.gdt.frame.add",
+                "params": {
+                    "view": section_id,
+                    "characteristic": "parallelism",
+                    "controls": {
+                        "face": {
+                            "face": {"body": "injector_faceplate", "index": 2},
+                            "end": [-100, -11.25],
+                        }
+                    },
+                    "tolerance_mm": 0.020,
+                    "datums": [{"letters": "A"}],
+                    "at": [-215, -6],
+                },
+            },
+            {
+                "command": "drawing.gdt.frame.add",
+                "params": {
+                    "view": section_id,
+                    "characteristic": "flatness",
+                    "controls": {
+                        "face": {
+                            "face": {"body": "injector_faceplate", "index": 2},
+                            "end": [-90, -11.25],
+                        }
+                    },
+                    "tolerance_mm": 0.020,
+                    "at": [-215, -26],
+                },
+            },
+            {
+                "command": "drawing.gdt.frame.add",
+                "params": {
+                    "view": bottom_id,
+                    "characteristic": "perpendicularity",
+                    "controls": {"dimension": sb.ids["upper_pilot_dia"]},
+                    "tolerance_mm": 0.020,
+                    "diameter": True,
+                    "datums": [{"letters": "A"}],
+                    "at": [118, -4],
+                },
+            },
+            {
+                "command": "drawing.gdt.frame.add",
+                "params": {
+                    "view": bottom_id,
+                    "characteristic": "position",
+                    "controls": {"dimension": sb.ids["pilot_dia"]},
+                    "tolerance_mm": 0.025,
+                    "diameter": True,
+                    "datums": [{"letters": "A"}, {"letters": "B"}],
+                    "at": [114, -30],
+                },
+            },
+            {
+                "command": "drawing.gdt.frame.add",
+                "params": {
+                    "view": bottom_id,
+                    "characteristic": "perpendicularity",
+                    "controls": {"dimension": sb.ids["orifice"]},
+                    "tolerance_mm": 0.05,
+                    "diameter": True,
+                    "datums": [{"letters": "A"}],
+                    "at": [122, 36],
+                },
+            },
+            {
+                "command": "drawing.gdt.frame.add",
+                "params": {
+                    "view": bottom_id,
+                    "characteristic": "position",
+                    "controls": {"dimension": sb.ids["orifice"]},
+                    "tolerance_mm": 0.10,
+                    "diameter": True,
+                    "datums": [{"letters": "A"}, {"letters": "B"}],
+                    "at": [122, 24],
+                },
+            },
+            {
+                "command": "drawing.gdt.frame.add",
+                "params": {
+                    "view": bottom_id,
+                    "characteristic": "position",
+                    "controls": {"dimension": sb.ids["bolt_hole"]},
+                    "tolerance_mm": 0.20,
+                    "diameter": True,
+                    "material": "maximum",
+                    "datums": [{"letters": "A"}, {"letters": "B"}],
+                    "at": [122, 66],
+                },
+            },
+        ],
+        "gdt_frames",
+    )
     for idx, r in enumerate(gdt_frames):
         sb.ids[f"gdt_frame_{idx}"] = r.get("frame", r)
 
     # ---- Detail E annotations ----
     def dpt3(x: float, z: float) -> list[float]:
-        return [detail_center[0] + (x - detail_model_center[0]) * detail_scale,
-                detail_center[1] + (z - detail_model_center[1]) * detail_scale]
+        return [
+            detail_center[0] + (x - detail_model_center[0]) * detail_scale,
+            detail_center[1] + (z - detail_model_center[1]) * detail_scale,
+        ]
 
     de: list[dict[str, Any]] = []
-    # chain dimension above top face: plenum wall 4.25 | groove width 3.5 | bolt clearance 8.75
-    chain_y = dpt3(0.0, 19.8)[1]
-    xs = [dpt3(60.0, 0.0)[0], dpt3(64.25, 0.0)[0], dpt3(67.75, 0.0)[0], dpt3(76.5, 0.0)[0]]
-    top_y = dpt3(0.0, 18.0)[1]
-    for xx in xs:
-        de.append(line_stroke([xx, top_y], [xx, chain_y + 0.5], "thin"))
-    de.append(line_stroke([xs[0], chain_y], [xs[3], chain_y], "thin"))
-    for i in range(3):
-        de += arrow_line([xs[i] + 2.0, chain_y], [xs[i], chain_y], 1.0, "thin")
-        de += arrow_line([xs[i + 1] - 2.0, chain_y], [xs[i + 1], chain_y], 1.0, "thin")
-    de.append(text_piece([(xs[0] + xs[1]) / 2.0, chain_y + 1.2], "4.25", cap=0.90, align="centre"))
-    de.append(text_piece([(xs[1] + xs[2]) / 2.0, chain_y + 1.2], "3.5", cap=0.90, align="centre"))
-    de.append(text_piece([(xs[2] + xs[3]) / 2.0, chain_y + 1.2], "8.75", cap=0.90, align="centre"))
-    # phantom plenum reference line x=60
-    de.append(line_stroke([xs[0], dpt3(0.0, 0.0)[1]], [xs[0], chain_y + 1.0], "thin"))
-    # groove depth upper and lower
-    dzx = dpt3(69.3, 0.0)[0]
-    up_top, up_floor = dpt3(0.0, 18.0)[1], dpt3(0.0, 15.8)[1]
-    de.append(line_stroke([dzx, up_top], [dzx, up_floor], "thin"))
-    de += arrow_line([dzx, up_top - 1.2], [dzx, up_top], 0.9, "thin")
-    de += arrow_line([dzx, up_floor + 1.2], [dzx, up_floor], 0.9, "thin")
-    de.append(text_piece([dzx + 1.2, (up_top + up_floor) / 2.0 - 0.4], "2.2", cap=0.90, align="left"))
-    lo_top, lo_floor = dpt3(0.0, 2.2)[1], dpt3(0.0, 0.0)[1]
-    de.append(line_stroke([dzx, lo_top], [dzx, lo_floor], "thin"))
-    de += arrow_line([dzx, lo_top - 1.2], [dzx, lo_top], 0.9, "thin")
-    de += arrow_line([dzx, lo_floor + 1.2], [dzx, lo_floor], 0.9, "thin")
-    de.append(text_piece([dzx + 1.2, (lo_top + lo_floor) / 2.0 - 0.4], "2.2", cap=0.90, align="left"))
-    # right-side legend / callouts
     rx = 369.0
     legend = [
-        (168.0, "GLAND / CLEARANCE DETAIL:", 1.10),
-        (164.2, "WIDTH 3.5 +0.10/-0.00", 1.02),
-        (160.6, "DEPTH 2.2 +0.05/-0.00 (TYP)", 1.00),
-        (157.0, "R0.4 ROOT FILLETS (4X)", 1.02),
-        (153.4, "4.25 WALL TO PLENUM (R60)", 0.98),
-        (149.8, "8.75 WALL TO BOLT HOLE", 0.98),
-        (146.2, "O-RING GROOVES BOTH FACES", 0.98),
-        (142.6, "12X Ø9.0 THRU BOLT HOLE", 0.98),
+        (171.0, "GLAND / CLEARANCE DETAIL:", 1.15),
+        (167.5, "WIDTH 3.5 +0.10/-0.00", 1.05),
+        (164.0, "DEPTH 2.2 +0.05/-0.00 (TYP)", 1.05),
+        (160.5, "R0.4 ROOT FILLETS (4X)", 1.05),
+        (157.0, "4.25 WALL TO PLENUM (R60)", 1.05),
+        (153.5, "8.75 WALL TO BOLT HOLE", 1.05),
+        (150.0, "O-RING GROOVES BOTH FACES", 1.05),
+        (146.5, "12X Ø9.0 THRU BOLT HOLE", 1.05),
     ]
     for y, txt, cap in legend:
         de.append(text_piece([rx, y], txt, cap=cap, align="left"))
-    fil_pt = dpt3(67.63, 15.92)
-    de += arrow_line([rx - 1.0, 158.0], fil_pt, 1.2, "thin")
-    bolt_pt = dpt3(76.5, 9.0)
-    de += arrow_line([rx - 1.0, 143.0], bolt_pt, 1.2, "thin")
-    plenum_pt = dpt3(60.0, 9.0)
-    de += arrow_line([rx - 1.0, 151.0], plenum_pt, 1.2, "thin")
+    # clean leaders ordered top-to-bottom with their callouts
+    de += arrow_line([rx - 1.0, 167.5], dpt3(67.75, 18.0), 1.2, "thin")
+    de += arrow_line([rx - 1.0, 164.0], dpt3(67.75, 16.9), 1.2, "thin")
+    de += arrow_line([rx - 1.0, 160.5], dpt3(67.63, 15.92), 1.2, "thin")
+    de += arrow_line([rx - 1.0, 157.0], dpt3(60.0, 9.0), 1.2, "thin")
+    de += arrow_line([rx - 1.0, 146.5], dpt3(76.5, 9.0), 1.2, "thin")
     place_sheet_symbol(sb, "DETAIL_E_ANNOT", de, "detail_e_annot")
 
     preview = sb.sheet_root / "preview_sheet3.png"
-    sb.run([{"command": "drawing.export", "params": {
-        "sheet": sb.sheet_id, "format": "png", "path": str(preview), "dpi": 150,
-        "colour": "grey", "paper": "white", "stamp": False,
-    }}], "preview_export")
+    sb.run(
+        [
+            {
+                "command": "drawing.export",
+                "params": {
+                    "sheet": sb.sheet_id,
+                    "format": "png",
+                    "path": str(preview),
+                    "dpi": 150,
+                    "colour": "grey",
+                    "paper": "white",
+                    "stamp": False,
+                },
+            }
+        ],
+        "preview_export",
+    )
     print("Sheet3 preview:", preview)
     finalize_sheet(sb, "INJ-101-002")
 

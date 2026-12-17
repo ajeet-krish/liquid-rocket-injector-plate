@@ -1,6 +1,6 @@
 {
   "project": "Liquid Rocket Injector Plate & Manifold",
-  "revision": "B",
+  "revision": "B2",
   "date": "2026-12-17",
   "units": {
     "length": "mm",
@@ -576,30 +576,30 @@
     "format": "ISO A3 landscape, 420 x 297 mm, third-angle projection, ASME Y14.5-2018, general tolerances ISO 2768-mK, document status FOR MFG",
     "sheets": {
       "1": {
-        "file": "drawings/INJ-101-ASSY.pdf",
-        "png": "drawings/INJ-101-ASSY.png",
+        "file": "drawings/INJ-101-ASSY_revB2.pdf",
+        "png": "drawings/INJ-101-ASSY_revB2.png",
         "drawing_number": "INJ-101-ASSY",
         "sheet": "1 OF 3",
         "title": "LIQUID ROCKET INJECTOR ASSEMBLY",
         "mass_g": 8670.445
       },
       "2": {
-        "file": "drawings/INJ-101-001.pdf",
-        "png": "drawings/INJ-101-001.png",
+        "file": "drawings/INJ-101-001_revB2.pdf",
+        "png": "drawings/INJ-101-001_revB2.png",
         "drawing_number": "INJ-101-001",
         "sheet": "2 OF 3",
         "title": "INJECTOR DOME / MANIFOLD",
         "mass_g": 3186.4919
       },
       "3": {
-        "file": "drawings/INJ-101-002.pdf",
-        "png": "drawings/INJ-101-002.png",
+        "file": "drawings/INJ-101-002_revB2.pdf",
+        "png": "drawings/INJ-101-002_revB2.png",
         "drawing_number": "INJ-101-002",
         "sheet": "3 OF 3",
         "title": "SHOWERHEAD FACEPLATE",
         "mass_g": 3654.0093
       }
     },
-    "combined_pdf": "drawings/rocket_injector_drawing_package_revB.pdf"
+    "combined_pdf": "drawings/rocket_injector_drawing_package_revB2.pdf"
   }
 }

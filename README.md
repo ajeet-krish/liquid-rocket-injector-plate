@@ -1,6 +1,6 @@
-# Liquid Rocket Injector Plate & Manifold CAD (Rev B)
+# Liquid Rocket Injector Plate & Manifold CAD (Rev B2)
 
-A parametric multi-body SolidCraft assembly of a liquid rocket injector plate, dome manifold, drop-in baffle, chamber adapter ring, and static seals, released at **Rev B** with targeted Design-for-Manufacturability (DFM) improvements. The project includes rebuilt baseline and thick-plate solid assemblies, baffled and unbaffled CFD fluid domains, STEP and STL exports, matched screenshots, a machine-readable audit, and a standalone three-sheet ASME Y14.5-2018 A3 drawing package.
+A parametric multi-body SolidCraft assembly of a liquid rocket injector plate, dome manifold, drop-in baffle, chamber adapter ring, and static seals, released at **Rev B2** with the verified Rev B solid geometry intact plus targeted drawing, BOM, seal-material, and documentation cleanup. The project includes rebuilt baseline and thick-plate solid assemblies, baffled and unbaffled CFD fluid domains, STEP and STL exports, matched screenshots, a machine-readable audit, and a standalone three-sheet ASME Y14.5-2018 A3 drawing package.
 
 <p align="center">
   <img src="https://img.shields.io/badge/SolidCraft-parametric_CAD-2563eb?style=flat-square" />
@@ -9,19 +9,35 @@ A parametric multi-body SolidCraft assembly of a liquid rocket injector plate, d
   <img src="https://img.shields.io/badge/CFD_FEA-handoff_geometry-f59e0b?style=flat-square" />
 </p>
 
-**Status:** Rev B CAD complete. Baseline and thick-plate solid assemblies are closed and watertight with zero pairwise interference. Four fluid domains (baffled and unbaffled, baseline and thick-plate) are single connected closed bodies. STEP read-back matches the native models. The three-sheet Rev B drawing package is exported and checked. CFD and FEA results are still planned, not completed.
+**Status:** Rev B2 complete. The verified Rev B solid geometry is unchanged: baseline and thick-plate solid assemblies are closed and watertight with zero pairwise interference. Four fluid domains (baffled and unbaffled, baseline and thick-plate) are single connected closed bodies. STEP read-back matches the native models. The three-sheet Rev B2 drawing package is exported and checked. CFD and FEA results are still planned, not completed.
+
+## Revision B2 Cleanup
+
+1. **Seal material callouts**
+   - Upper manifold seal: `PTFE / FKM (VITON)`.
+   - Chamber-side lower seal: `METALLIC C-SEAL / FFKM`.
+   - Updated on Sheet 1 BOM, title block, assembly notes, Sheet 2 and Sheet 3 mating-seal notes, and this README. The CAD `oring_upper` and `oring_lower` bodies retain the Rev B EPDM material assignment so the verified Rev B mass and volume records stay locked; the BOM and README seal callouts reflect the service/test seal materials.
+2. **Baffle plate retention**
+   - Sheet 1 Assembly Note 5 and Sheet 2 Manufacturing Note 4 now specify: `BRAZE OR TACK-WELD BAFFLE PLATE TO Ø116.0 SHOULDER AFTER CNC MACHINING TO REACT FORWARD PROPELLANT DELTA-P (DO NOT RELY ON SLIP FIT ALONE)`.
+   - The CAD model remains the verified Rev B drop-in baffle seated on the internal Ø116.0 shoulder with zero solid interference.
+3. **Drawing release and GD&T cleanup**
+   - All three `.scdwg` files are updated to `Rev B2` and reference `../rocket_injector_thick_plate.sc`; the thick-plate document name is `rocket_injector_thick_plate` so drawing footers and PDF metadata no longer print `rocket_injector_baseline`.
+   - Sheet 1 layout fixes: Section A-A lowered for top-border clearance, inlet-neck extension line anchored to the outer neck-to-dome fillet shoulder, Item 3 balloon pointed into the hatched faceplate body, and BOM/notes checked at 300 DPI.
+   - Sheet 2 single-part fit is the female bore only: `Ø180.0 H7 (+0.040/-0.000)`, with Datum B attached to the dimension line and Perpendicularity `Ø0.025 | A` beneath it. Position `Ø0.1 | A | B` is stacked under the inlet bore `Ø32.0` dimension; layout collisions were cleared around Section B-B, Detail D, Top View, and wall/extension lines.
+   - Sheet 3 single-part fits match the CAD external pilots: upper pilot spigot `Ø180.0 g6 (-0.014/-0.039)` with Datum B and Perpendicularity `Ø0.020 | A`; lower pilot spigot `Ø180.0 g6 (-0.014/-0.039)` with Position/Coaxiality `Ø0.025 | A | B`. Sheet 3 Scale is `AS NOTED`, overlapping callouts are separated, and notes are numbered 1 through 7.
+   - Previous Rev B exports remain in `drawings/`; the Rev B2 PDF/PNG exports and combined Rev B2 package are new files.
 
 ## Revision B DFM Changes
 
 1. **Drop-in baffle plate architecture**
    - The perforated horizontal baffle is a distinct solid body named `baffle_plate`, seated against a machined 2.0 mm wide by 2.0 mm thick internal shoulder inside `injector_dome` (shoulder inner diameter Ø116.0, bottom at Z = 39.0 in the thick-plate model).
-   - The baffle is a line-to-line slip/press fit in the Ø120.0 bore and has zero solid volume overlap with the dome. The fluid domain has a matching ring cut so CFD sees the same shoulder.
+   - The baffle is a line-to-line drop-in fit in the Ø120.0 bore and has zero solid volume overlap with the dome. Rev B2 manufacturing notes require brazing or tack-welding the baffle plate to the Ø116.0 shoulder after CNC machining to react forward propellant delta-P (do not rely on slip fit alone). The fluid domain has a matching ring cut so CFD sees the same shoulder.
 2. **Upper and lower static face-seal glands**
    - The original upper O-ring groove in the top face of `injector_faceplate` was retained, and matching R0.4 root fillets were added at both bottom root edges.
    - A matching lower O-ring groove was cut into the bottom face of `injector_faceplate`, inboard of the 12-bolt circle, with the same 3.5 mm width, 2.2 mm depth, and R0.4 bottom root fillets.
-   - Compressed EPDM seal bodies `oring_upper` and `oring_lower` were added with 3.2 x 1.9 mm rounded cross-sections and 0.15 mm clearance to gland walls, floor, and face. Both are strictly outside `fluid_domain`.
+   - Compressed seal bodies `oring_upper` and `oring_lower` were added with 3.2 x 1.9 mm rounded cross-sections and 0.15 mm clearance to gland walls, floor, and face. Both are strictly outside `fluid_domain`. The CAD bodies keep the Rev B EPDM material assignment for the verified mass record; Rev B2 drawing/BOM/README callouts specify the upper manifold seal as PTFE / FKM (VITON) and the chamber-side lower seal as METALLIC C-SEAL / FFKM.
 3. **Coaxial pilot spigots and flange fastener clearance**
-   - Added 1.5 mm tall, 3.0 mm radial coaxial pilot rabbets at both mating interfaces: `injector_dome` to `injector_faceplate`, and `injector_faceplate` to `chamber_adapter_ring`. Nominal CAD geometry is line-to-line Ø180.0, called out on the drawings as H7/g6.
+   - Added 1.5 mm tall, 3.0 mm radial coaxial pilot rabbets at both mating interfaces: `injector_dome` to `injector_faceplate`, and `injector_faceplate` to `chamber_adapter_ring`. Nominal CAD geometry is line-to-line Ø180.0. Rev B2 single-part drawing callouts are: dome female bore `Ø180.0 H7 (+0.040/-0.000)`; faceplate external pilots `Ø180.0 g6 (-0.014/-0.039)` for both the upper and lower spigots (upper with Datum B and Perpendicularity `Ø0.020 | A`, lower with Position/Coaxiality `Ø0.025 | A | B`).
    - Flange OD expanded from 180.0 mm to 186.0 mm and bolt circle from 156.0 mm to 162.0 mm. The radial clearance from the 12 bolt-hole centers (r = 81.0) to the outer tangency of the R4.0 dome root fillet (r = 72.0) is now 9.0 mm, above the 8.5 mm criterion (0.85 x 10 mm nominal head envelope), so all 12 fastener heads and washers seat on a flat flange land.
 4. **Parametric and fluid-domain preservation**
    - All 22 original named parameters were preserved. New named parameters were added for the Rev B features.
@@ -35,17 +51,17 @@ A parametric multi-body SolidCraft assembly of a liquid rocket injector plate, d
 | **Bottom showerhead view** | **Baffled thick-plate fluid domain** |
 | ![Thick-plate bottom view](screenshots/rocket_injector_thick_plate_bottom.png) | ![Baffled thick-plate fluid](screenshots/injector_baffled_thick_plate_fluid.png) |
 
-## Drawing Package Previews (Rev B, A3, 3 Sheets)
+## Drawing Package Previews (Rev B2, A3, 3 Sheets)
 
 | Sheet 1 of 3: Assembly, INJ-101-ASSY | Sheet 2 of 3: Injector Dome, INJ-101-001 |
 |---|---|
-| ![Sheet 1 assembly drawing](drawings/INJ-101-ASSY.png) | ![Sheet 2 injector dome drawing](drawings/INJ-101-001.png) |
+| ![Sheet 1 assembly drawing](drawings/INJ-101-ASSY_revB2.png) | ![Sheet 2 injector dome drawing](drawings/INJ-101-001_revB2.png) |
 
 | Sheet 3 of 3: Showerhead Faceplate, INJ-101-002 |
 |---|
-| ![Sheet 3 injector faceplate drawing](drawings/INJ-101-002.png) |
+| ![Sheet 3 injector faceplate drawing](drawings/INJ-101-002_revB2.png) |
 
-The three sheets are standalone ISO A3 landscape (420 x 297 mm) drawings using third-angle projection, ASME Y14.5-2018, ISO 2768-mK general tolerances, and Document status `FOR MFG`. The combined package is `drawings/rocket_injector_drawing_package_revB.pdf`.
+The three sheets are standalone ISO A3 landscape (420 x 297 mm) drawings using third-angle projection, ASME Y14.5-2018, ISO 2768-mK general tolerances, and Document status `FOR MFG`. The combined Rev B2 package is `drawings/rocket_injector_drawing_package_revB2.pdf`; previous Rev B exports are retained.
 
 ## Project Summary
 
@@ -57,7 +73,7 @@ The Rev B assembly has six closed bodies:
 | 2 | `baffle_plate` | 1 | 316L stainless steel | Drop-in perforated flow baffle, 12 flow windows, seated on the dome shoulder |
 | 3 | `injector_faceplate` | 1 | 316L stainless steel | Showerhead plate with 49 metering orifices, upper and lower O-ring glands, bolt holes, and upper/lower pilot recesses |
 | 4 | `chamber_adapter_ring` | 1 | 316L stainless steel | Chamber-side adapter ring with coaxial pilot lip, 12 bolt holes, and Ø120 chamber bore |
-| 5 | `oring_upper`, `oring_lower` | 2 | EPDM elastomer | Compressed static face-seal bodies in the upper and lower glands |
+| 5 | `oring_upper`, `oring_lower` | 2 | Upper PTFE / FKM (VITON); lower metallic C-seal / FFKM (CAD body material: EPDM elastomer) | Compressed static face-seal bodies in the upper and lower glands |
 
 The fluid domains are helper bodies, not manufactured parts:
 
@@ -70,7 +86,7 @@ The fluid domains are helper bodies, not manufactured parts:
 
 ## Verified Body Masses and Volumes
 
-Material densities used: 316L stainless steel 8.0 g/cm3, EPDM 1.25 g/cm3, fluid domain 1.141 g/cm3. Masses are computed directly from the CAD bodies.
+Material densities used in the verified CAD records: 316L stainless steel 8.0 g/cm3, EPDM 1.25 g/cm3 for the retained CAD `oring_upper`/`oring_lower` bodies, fluid domain 1.141 g/cm3. Masses are computed directly from the CAD bodies.
 
 ### Baseline (plate thickness 14 mm, orifice diameter 2.8 mm)
 
@@ -191,9 +207,9 @@ All 22 original parameters are preserved. The table shows the Rev B values and t
 - Coaxial pilot lip 1.5 mm high above Z = 0 with pilot diameter Ø180.0 mm.
 - 12 bolt holes Ø9.0 mm on Ø162.0 BCD; R1.5 bottom outer fillet.
 
-### O-Rings
+### Static Face Seals
 
-- Compressed EPDM ring bodies with rounded rectangular cross-section 3.2 mm radial by 1.9 mm axial, R0.4 corner rounds.
+- Compressed ring bodies with rounded rectangular cross-section 3.2 mm radial by 1.9 mm axial, R0.4 corner rounds. The CAD bodies retain the Rev B EPDM material assignment for verified mass; Rev B2 specifies the upper manifold seal as PTFE / FKM (VITON) and the chamber-side lower seal as METALLIC C-SEAL / FFKM.
 - Upper seal spans Z = T - 2.05 to T - 0.15 mm; lower seal spans Z = 0.15 to 2.05 mm.
 - Radial clearance to gland walls 0.15 mm; axial clearance to floor and face 0.15 mm.
 
@@ -240,11 +256,12 @@ exports/injector_unbaffled_thick_plate_fluid.stl
 
 ## Drawing Package
 
-- `drawings/INJ-101-ASSY.pdf` and `.png`: Sheet 1 of 3, assembly, top view, Section A-A, bottom showerhead view, isometric reference, BOM, general assembly notes.
-- `drawings/INJ-101-001.pdf` and `.png`: Sheet 2 of 3, `injector_dome`, top view, Section B-B at 1:1, Detail D at 3:1, isometric reference, GD&T.
-- `drawings/INJ-101-002.pdf` and `.png`: Sheet 3 of 3, `injector_faceplate`, bottom showerhead view at 1:1, Section C-C at 1.25:1, Detail E at 3:1, isometric reference, GD&T.
-- `drawings/rocket_injector_drawing_package_revB.pdf`: combined three-sheet vector PDF.
-- `drawings/*.scdwg`: native SolidCraft drawing files.
+- `drawings/INJ-101-ASSY_revB2.pdf` and `.png`: Sheet 1 of 3, assembly, top view, Section A-A, bottom showerhead view, isometric reference, BOM, general assembly notes.
+- `drawings/INJ-101-001_revB2.pdf` and `.png`: Sheet 2 of 3, `injector_dome`, top view, Section B-B at 1:1, Detail D at 3:1, isometric reference, GD&T.
+- `drawings/INJ-101-002_revB2.pdf` and `.png`: Sheet 3 of 3, `injector_faceplate`, bottom showerhead view at 1:1, Section C-C at 1.25:1, Detail E at 3:1, isometric reference, GD&T, title-block scale `AS NOTED`.
+- `drawings/rocket_injector_drawing_package_revB2.pdf`: combined three-sheet Rev B2 vector PDF.
+- `drawings/*.scdwg`: native SolidCraft drawing files updated to Rev B2, referencing `../rocket_injector_thick_plate.sc`.
+- `drawings/INJ-101-*.pdf`, `drawings/INJ-101-*.png`, and `drawings/rocket_injector_drawing_package_revB.pdf`: previous Rev B exports retained alongside the Rev B2 files.
 - Drawings were generated by `scripts/drawings/build_drawings.py` and checked with SolidCraft `drawing.check` (no findings beyond expected title-block and text overrides).
 
 ## Screenshots
@@ -267,7 +284,7 @@ liquid-rocket-injector-plate/
 ├── README.md
 ├── .gitignore
 ├── rocket_injector_baseline.sc          # Rev B baseline 14 mm solid assembly (6 bodies)
-├── rocket_injector_thick_plate.sc       # Rev B thick-plate 18 mm solid assembly (6 bodies)
+├── rocket_injector_thick_plate.sc       # Rev B thick-plate 18 mm solid assembly (6 bodies), Rev B2 drawing source
 ├── fluid_domain_variants.sc             # Rev B baffled baseline fluid-domain master
 ├── variants/
 │   ├── fluid_baffled_baseline.sc
@@ -303,5 +320,7 @@ liquid-rocket-injector-plate/
 - Units are millimeters throughout. Z is the central axis of revolution.
 - Z = 0 is the combustion-chamber-side face of the injector faceplate; +Z points upstream toward the propellant inlet.
 - `bolt_circle_d` is the Rev B parameter name for the bolt BCD (162.0 mm).
+- Rev B2 drawing and BOM seal callouts: upper PTFE / FKM (VITON), lower METALLIC C-SEAL / FFKM. CAD `oring_upper`/`oring_lower` bodies remain EPDM for verified mass/volume records.
+- Rev B2 baffle retention: braze or tack-weld the baffle plate to the Ø116.0 shoulder after CNC machining to react forward propellant delta-P (do not rely on slip fit alone).
 - The faceplate has a flat bottom face with a lower O-ring gland; the chamber bore interface reference circle Ø120.0 is shown on the Sheet 3 bottom view as a reference only and does not represent a cut in the faceplate.
 - CFD and FEA results are not claimed. This repository contains geometry, verification data, exports, screenshots, and manufacturing drawings only.
