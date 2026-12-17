@@ -1,273 +1,307 @@
-# Liquid Rocket Injector Plate & Manifold CAD
+# Liquid Rocket Injector Plate & Manifold CAD (Rev B)
 
-A parametric multi-part CAD assembly of a liquid rocket injector plate and manifold, modeled in SolidCraft with MCP tools. The design produces four distinct closed solid bodies for STEP export to an internal-flow CFD study of pressure drop and orifice flow distribution, coupled to a structural FEA study of pressure-loaded plate bending and bolted flange stress.
+A parametric multi-body SolidCraft assembly of a liquid rocket injector plate, dome manifold, drop-in baffle, chamber adapter ring, and static seals, released at **Rev B** with targeted Design-for-Manufacturability (DFM) improvements. The project includes rebuilt baseline and thick-plate solid assemblies, baffled and unbaffled CFD fluid domains, STEP and STL exports, matched screenshots, a machine-readable audit, and a standalone three-sheet ASME Y14.5-2018 A3 drawing package.
 
 <p align="center">
   <img src="https://img.shields.io/badge/SolidCraft-parametric_CAD-2563eb?style=flat-square" />
   <img src="https://img.shields.io/badge/STEP-export_ready-16a34a?style=flat-square" />
-  <img src="https://img.shields.io/badge/CFD_FEA-handoff_planned-f59e0b?style=flat-square" />
+  <img src="https://img.shields.io/badge/ASME_Y14.5--2018-3_sheets-7c3aed?style=flat-square" />
+  <img src="https://img.shields.io/badge/CFD_FEA-handoff_geometry-f59e0b?style=flat-square" />
 </p>
 
-**Status:** CAD complete for baseline and thick-plate variants, STEP exports generated for solids and fluid domains, CFD and FEA results are planned and not yet completed.
+**Status:** Rev B CAD complete. Baseline and thick-plate solid assemblies are closed and watertight with zero pairwise interference. Four fluid domains (baffled and unbaffled, baseline and thick-plate) are single connected closed bodies. STEP read-back matches the native models. The three-sheet Rev B drawing package is exported and checked. CFD and FEA results are still planned, not completed.
 
-## Demo
+## Revision B DFM Changes
 
-<table>
-  <tr>
-    <td colspan="2" align="center" style="border: 2px dashed #999; padding: 36px; background: #fafafa;">
-      <strong>PLACEHOLDER: Hero media</strong><br/> Isometric assembly render or turntable animation<br/> <code>assets/animations/turntable.gif</code>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center" style="border: 2px dashed #999; padding: 28px; background: #fafafa;">
-      <strong>PLACEHOLDER</strong><br/> Bottom view of the 49-hole injector face<br/> <code>assets/images/injector_face_bottom.png</code>
-    </td>
-    <td width="50%" align="center" style="border: 2px dashed #999; padding: 28px; background: #fafafa;">
-      <strong>PLACEHOLDER</strong><br/> XZ cross-section of the full stack<br/> <code>assets/images/section_xz.png</code>
-    </td>
-  </tr>
-</table>
+1. **Drop-in baffle plate architecture**
+   - The perforated horizontal baffle is a distinct solid body named `baffle_plate`, seated against a machined 2.0 mm wide by 2.0 mm thick internal shoulder inside `injector_dome` (shoulder inner diameter Ø116.0, bottom at Z = 39.0 in the thick-plate model).
+   - The baffle is a line-to-line slip/press fit in the Ø120.0 bore and has zero solid volume overlap with the dome. The fluid domain has a matching ring cut so CFD sees the same shoulder.
+2. **Upper and lower static face-seal glands**
+   - The original upper O-ring groove in the top face of `injector_faceplate` was retained, and matching R0.4 root fillets were added at both bottom root edges.
+   - A matching lower O-ring groove was cut into the bottom face of `injector_faceplate`, inboard of the 12-bolt circle, with the same 3.5 mm width, 2.2 mm depth, and R0.4 bottom root fillets.
+   - Compressed EPDM seal bodies `oring_upper` and `oring_lower` were added with 3.2 x 1.9 mm rounded cross-sections and 0.15 mm clearance to gland walls, floor, and face. Both are strictly outside `fluid_domain`.
+3. **Coaxial pilot spigots and flange fastener clearance**
+   - Added 1.5 mm tall, 3.0 mm radial coaxial pilot rabbets at both mating interfaces: `injector_dome` to `injector_faceplate`, and `injector_faceplate` to `chamber_adapter_ring`. Nominal CAD geometry is line-to-line Ø180.0, called out on the drawings as H7/g6.
+   - Flange OD expanded from 180.0 mm to 186.0 mm and bolt circle from 156.0 mm to 162.0 mm. The radial clearance from the 12 bolt-hole centers (r = 81.0) to the outer tangency of the R4.0 dome root fillet (r = 72.0) is now 9.0 mm, above the 8.5 mm criterion (0.85 x 10 mm nominal head envelope), so all 12 fastener heads and washers seat on a flat flange land.
+4. **Parametric and fluid-domain preservation**
+   - All 22 original named parameters were preserved. New named parameters were added for the Rev B features.
+   - Both solid variants and all four fluid-domain variants were rebuilt and verified.
+
+## CAD Preview
+
+| Isometric assembly (thick plate) | XZ section (thick plate) |
+|---|---|
+| ![Thick-plate isometric](screenshots/rocket_injector_thick_plate_iso.png) | ![Thick-plate XZ section](screenshots/rocket_injector_thick_plate_section_xz.png) |
+| **Bottom showerhead view** | **Baffled thick-plate fluid domain** |
+| ![Thick-plate bottom view](screenshots/rocket_injector_thick_plate_bottom.png) | ![Baffled thick-plate fluid](screenshots/injector_baffled_thick_plate_fluid.png) |
+
+## Drawing Package Previews (Rev B, A3, 3 Sheets)
+
+| Sheet 1 of 3: Assembly, INJ-101-ASSY | Sheet 2 of 3: Injector Dome, INJ-101-001 |
+|---|---|
+| ![Sheet 1 assembly drawing](drawings/INJ-101-ASSY.png) | ![Sheet 2 injector dome drawing](drawings/INJ-101-001.png) |
+
+| Sheet 3 of 3: Showerhead Faceplate, INJ-101-002 |
+|---|
+| ![Sheet 3 injector faceplate drawing](drawings/INJ-101-002.png) |
+
+The three sheets are standalone ISO A3 landscape (420 x 297 mm) drawings using third-angle projection, ASME Y14.5-2018, ISO 2768-mK general tolerances, and Document status `FOR MFG`. The combined package is `drawings/rocket_injector_drawing_package_revB.pdf`.
 
 ## Project Summary
 
-This project models a liquid rocket injector plate and propellant manifold as a fully parametric multi-part assembly. The injector faceplate meters propellant through 49 precision orifices arranged in three concentric rings plus a central hole, the standard pattern family used to distribute flow evenly into a combustion chamber. Behind the faceplate sits a domed plenum manifold with a single inlet neck, and inside the plenum a perforated flow baffle conditions the propellant before it reaches the orifices. A retaining ring clamps the stack from the combustion side.
+The Rev B assembly has six closed bodies:
 
-The assembly consists of four distinct closed solid bodies: `injector_plate`, `manifold_dome`, `flow_baffle`, and `retaining_ring`. A separate closed `fluid_domain` body is generated in a companion design by boolean extraction, giving CFD work a clean, watertight volume without exporting structural solids.
+| Item | Body | Qty | Material | Role |
+|---|---|---|---|---|
+| 1 | `injector_dome` | 1 | 316L stainless steel | Domed propellant manifold with inlet neck, 12-bolt flange, coaxial pilot lip, and internal 2.0 mm baffle seat shoulder |
+| 2 | `baffle_plate` | 1 | 316L stainless steel | Drop-in perforated flow baffle, 12 flow windows, seated on the dome shoulder |
+| 3 | `injector_faceplate` | 1 | 316L stainless steel | Showerhead plate with 49 metering orifices, upper and lower O-ring glands, bolt holes, and upper/lower pilot recesses |
+| 4 | `chamber_adapter_ring` | 1 | 316L stainless steel | Chamber-side adapter ring with coaxial pilot lip, 12 bolt holes, and Ø120 chamber bore |
+| 5 | `oring_upper`, `oring_lower` | 2 | EPDM elastomer | Compressed static face-seal bodies in the upper and lower glands |
 
-All geometry is driven by 22 named parameters in millimeters, with Z as the central axis of revolution. Z = 0 is the combustion-chamber-facing exit surface of the faceplate, and +Z points upstream toward the propellant feed inlet. Because every feature is parameter driven, the design rebuilds cleanly when plate thickness or orifice diameter changes, which is exactly what the planned studies require: sweep the geometry, re-export STEP, and hand the same part family to both CFD and FEA. Both studies are planned, so no results, material assignments, or manufacturing decisions are claimed in this repository.
+The fluid domains are helper bodies, not manufactured parts:
 
-## CAD Build Breakdown
+| Variant | Body | Description |
+|---|---|---|
+| Baffled baseline | `fluid_domain` | Baseline 14 mm plate, baffled flow path, 12 windows, ledge cut, 49 orifices |
+| Unbaffled baseline | `fluid_domain` | Baseline 14 mm plate, baffle obstruction suppressed |
+| Baffled thick plate | `fluid_domain` | Thick 18 mm plate, baffled flow path |
+| Unbaffled thick plate | `fluid_domain` | Thick 18 mm plate, baffle obstruction suppressed |
 
-The model was built in three scripted batches followed by a parametric rebuild and verification cycle.
+## Verified Body Masses and Volumes
 
-### Batch 1: Design Setup and Base Solids
+Material densities used: 316L stainless steel 8.0 g/cm3, EPDM 1.25 g/cm3, fluid domain 1.141 g/cm3. Masses are computed directly from the CAD bodies.
 
-- Created a new SolidCraft design with the Z axis as the central axis of revolution.
-- Defined all 22 named parameters at their baseline values (table below).
-- Built the four base solids as closed bodies: `injector_plate`, `manifold_dome`, `flow_baffle`, and `retaining_ring`.
+### Baseline (plate thickness 14 mm, orifice diameter 2.8 mm)
 
-### Batch 2: Orifices, Groove, Bolt Holes, and Windows
+| Body | Volume (mm3) | Mass (g) | Bounding box (mm) |
+|---|---:|---:|---|
+| `injector_faceplate` | 353987.653 | 2831.901 | [-93,-93,0] to [93,93,14] |
+| `baffle_plate` | 44484.952 | 355.880 | [-60,-60,30] to [60,60,35] |
+| `chamber_adapter_ring` | 183487.900 | 1467.903 | [-93,-93,-12] to [93,93,1.5] |
+| `injector_dome` | 398311.483 | 3186.492 | [-93,-93,12.5] to [93,93,102] |
+| `oring_upper` | 2464.361 | 3.080 | [-67.6,-67.6,11.95] to [67.6,67.6,13.85] |
+| `oring_lower` | 2464.361 | 3.080 | [-67.6,-67.6,0.15] to [67.6,67.6,2.05] |
+| **Total solids** | **985200.710** | **7848.337** | |
 
-- Cut 49 injector orifices of diameter `orifice_d`: 1 central, 8 at radius 20 mm, 16 at radius 36 mm, and 24 at radius 50 mm.
-- Cut the O-ring groove into the plate upstream face only: centered radius 66 mm, width 3.5 mm, depth 2.2 mm, sharp corners.
-- Drilled 12 coaxial bolt holes of diameter `bolt_hole_d` on the bolt circle, passing through the injector plate, the manifold dome flange, and the retaining ring so all three align.
-- Cut 12 circular flow windows of diameter 16 mm into the flow baffle at radius 38 mm, staggered 15 degrees from the bolt pattern.
+### Thick Plate (plate thickness 18 mm, orifice diameter 3.2 mm)
 
-### Batch 3: Fillets
+| Body | Volume (mm3) | Mass (g) | Bounding box (mm) |
+|---|---:|---:|---|
+| `injector_faceplate` | 456751.159 | 3654.009 | [-93,-93,0] to [93,93,18] |
+| `baffle_plate` | 44484.952 | 355.880 | [-60,-60,34] to [60,60,39] |
+| `chamber_adapter_ring` | 183487.900 | 1467.903 | [-93,-93,-12] to [93,93,1.5] |
+| `injector_dome` | 398311.483 | 3186.492 | [-93,-93,16.5] to [93,93,106] |
+| `oring_upper` | 2464.361 | 3.080 | [-67.6,-67.6,15.95] to [67.6,67.6,17.85] |
+| `oring_lower` | 2464.361 | 3.080 | [-67.6,-67.6,0.15] to [67.6,67.6,2.05] |
+| **Total solids** | **1087964.216** | **8670.445** | |
 
-- R4 at the concave manifold flange to outer dome step at Z = 28 baseline.
-- R4 at the concave outer inlet neck to dome junction.
-- R4.5 at the internal inlet bore to dome ceiling edge.
-- R1.5 on the manifold flange top outer edge.
-- R1.5 on the retaining ring bottom outer edge.
-- Deliberately no fillets on the 49 orifice exits, bolt holes, O-ring groove, or mating-face perimeter edges.
+The thick-plate dry assembly mass, 8670.445 g, is the mass shown in the Sheet 1 title block and BOM. The BOM includes a reference fastener row for 12X SHCS + nuts/washers that is not included in the dry assembly mass.
 
-### Parametric Rebuild
+## Orifice L/D Comparison
 
-- Changed `plate_thickness` from 14 mm to 18 mm and `orifice_d` from 2.8 mm to 3.2 mm, then rebuilt the design.
-- The dome and baffle shift upward by 4 mm with the thicker plate; the retaining ring stays at Z = -12 to 0.
-- Re-measured volumes and bounding boxes for every body to confirm the rebuild (tables below).
+The injector uses 49 through orifices: 1 center, 8 on ring 1 at r = 20.0 mm (Ø40.0 BCD), 16 on ring 2 at r = 36.0 mm (Ø72.0 BCD), and 24 on ring 3 at r = 50.0 mm (Ø100.0 BCD).
 
-### Verification and Export
+| Variant | Plate thickness L (mm) | Orifice diameter D (mm) | L/D | Orifice count |
+|---|---:|---:|---:|---:|
+| `baseline` | 14.0 | 2.8 | 5.000 | 49 |
+| `thick_plate` | 18.0 | 3.2 | 5.625 | 49 |
 
-- Confirmed every body is closed and watertight, then counted features (49 orifices, 12 bolt holes, 12 baffle windows).
-- Recorded per-body volumes and bounding boxes for both variants.
-- Exported STEP files for solids and for the extracted fluid domains, then read the STEP files back and confirmed volumes matched the native models.
+The thick-plate configuration increases L/D by 12.5% relative to baseline while keeping the same orifice pattern and 12-bolt flange.
 
-## Key Capabilities
+## Fluid Domain Results
 
-| Category | Description |
-|----------|-------------|
-| **Parametric CAD** | 22 named parameters drive a 4-body assembly in SolidCraft |
-| **Multi-body Modeling** | 4 distinct closed solids plus a separate closed fluid domain body |
-| **Orifice Pattern** | 49 orifices in 3 concentric rings plus a central hole, radius and count driven by parameters |
-| **Bolted Stack** | 12 coaxial bolt holes aligned across plate, dome flange, and retaining ring |
-| **Flow Conditioning** | Perforated internal baffle with 12 staggered flow windows and a flush central hub |
-| **CFD Handoff** | STEP export of solids and boolean-extracted fluid volumes for pressure drop studies (study planned) |
-| **FEA Handoff** | Pressure-loaded plate bending and bolted flange stress geometry (study planned) |
-| **Parametric Rebuild** | Verified rebuild across plate thickness 14 to 18 mm and orifice diameter 2.8 to 3.2 mm |
+All four fluid domains are single closed, connected shells. Their maximum radial extent is 60.0 mm, which is inside the O-ring groove inner radius of 64.25 mm, so both upper and lower grooves are strictly excluded from `fluid_domain`.
 
-## Product Breakdown and BOM
-
-| # | Body | Qty | Role |
-|---|------|-----|------|
-| 1 | `injector_plate` | 1 | Faceplate with 49 metering orifices, O-ring groove, and bolt holes; spans Z = 0 to plate thickness, Z = 0 is the combustion-side exit surface |
-| 2 | `manifold_dome` | 1 | Propellant plenum dome with inlet neck, dome flange, and coaxial bolt holes |
-| 3 | `flow_baffle` | 1 | Perforated baffle seated inside the plenum, 12 flow windows plus a flush central solid hub |
-| 4 | `retaining_ring` | 1 | Clamp ring spanning Z = -12 to 0 that secures the stack without obstructing the orifices |
-| 5 | `fluid_domain` | 1 | Helper body from the companion design, closed volume for CFD meshing, not a manufactured part |
-
-No materials or manufacturing processes are assigned. Those decisions are deferred until the CFD and FEA studies inform them.
+| CFD variant | Volume (mm3) | Max radius (mm) | Closed | Single shell |
+|---|---:|---:|---|---|
+| Baffled baseline | 694779.747 | 60.0 | Yes | Yes |
+| Unbaffled baseline | 739264.699 | 60.0 | Yes | Yes |
+| Baffled thick plate | 697649.152 | 60.0 | Yes | Yes |
+| Unbaffled thick plate | 742134.104 | 60.0 | Yes | Yes |
 
 ## Named Parameters
 
-| # | Parameter | Baseline Value | Description |
-|---|-----------|----------------|-------------|
-| 1 | `chamber_id` | 120.0 mm | Combustion chamber inner diameter at the injector face |
-| 2 | `flange_od` | 180.0 mm | Flange outer diameter shared by plate, dome, and retaining ring |
-| 3 | `bolt_circle_d` | 156.0 mm | Bolt circle diameter, radius 78 mm |
-| 4 | `bolt_count` | 12 | Number of coaxial bolt holes |
-| 5 | `bolt_hole_d` | 9.0 mm | Bolt hole diameter |
-| 6 | `plate_thickness` | 14.0 mm | Injector plate thickness from Z = 0 to Z = 14 baseline |
-| 7 | `manifold_height` | 45.0 mm | Dome cavity height above the plate upstream face, plate thickness plus this value gives the inner apex at Z = 59 baseline |
-| 8 | `dome_wall` | 8.0 mm | Uniform dome wall thickness, outer wall offset |
-| 9 | `dome_flange_t` | 14.0 mm | Dome flange thickness, flange spans Z = 14 to Z = 28 baseline |
-| 10 | `inlet_id` | 32.0 mm | Inlet neck bore diameter |
-| 11 | `inlet_od` | 48.0 mm | Inlet neck outer diameter |
-| 12 | `inlet_height` | 35.0 mm | Inlet neck top face height above the outer dome apex, top face at Z = 102 baseline |
-| 13 | `orifice_d` | 2.8 mm | Injector orifice diameter |
-| 14 | `ring1_r` | 20.0 mm | Radius of the inner orifice ring |
-| 15 | `ring1_n` | 8 | Orifice count on the inner ring |
-| 16 | `ring2_r` | 36.0 mm | Radius of the middle orifice ring |
-| 17 | `ring2_n` | 16 | Orifice count on the middle ring |
-| 18 | `ring3_r` | 50.0 mm | Radius of the outer orifice ring |
-| 19 | `ring3_n` | 24 | Orifice count on the outer ring |
-| 20 | `baffle_t` | 5.0 mm | Flow baffle thickness |
-| 21 | `baffle_z_offset` | 16.0 mm | Baffle seating offset above the plate upstream face |
-| 22 | `retaining_ring_t` | 12.0 mm | Retaining ring thickness |
+All 22 original parameters are preserved. The table shows the Rev B values and the 11 new DFM parameters.
+
+| # | Parameter | Baseline | Thick plate | Description |
+|---|---|---:|---:|---|
+| 1 | `chamber_id` | 120.0 mm | 120.0 mm | Combustion chamber and cavity inner diameter |
+| 2 | `flange_od` | 186.0 mm | 186.0 mm | Flange outer diameter (expanded from 180.0 in Rev B) |
+| 3 | `bolt_circle_d` | 162.0 mm | 162.0 mm | Bolt circle diameter / bolt BCD (expanded from 156.0 in Rev B) |
+| 4 | `bolt_count` | 12 | 12 | Number of flange bolt holes |
+| 5 | `bolt_hole_d` | 9.0 mm | 9.0 mm | Bolt hole diameter |
+| 6 | `plate_thickness` | 14.0 mm | 18.0 mm | Faceplate thickness |
+| 7 | `manifold_height` | 45.0 mm | 45.0 mm | Internal dome cavity height above flange face |
+| 8 | `dome_wall` | 8.0 mm | 8.0 mm | Nominal dome wall thickness |
+| 9 | `dome_flange_t` | 14.0 mm | 14.0 mm | Dome flange thickness |
+| 10 | `inlet_id` | 32.0 mm | 32.0 mm | Inlet neck bore diameter |
+| 11 | `inlet_od` | 48.0 mm | 48.0 mm | Inlet neck outer diameter |
+| 12 | `inlet_height` | 35.0 mm | 35.0 mm | Inlet neck height above outer dome apex |
+| 13 | `orifice_d` | 2.8 mm | 3.2 mm | Injector orifice diameter |
+| 14 | `ring1_r` | 20.0 mm | 20.0 mm | Ring 1 orifice radius |
+| 15 | `ring1_n` | 8 | 8 | Ring 1 orifice count |
+| 16 | `ring2_r` | 36.0 mm | 36.0 mm | Ring 2 orifice radius |
+| 17 | `ring2_n` | 16 | 16 | Ring 2 orifice count |
+| 18 | `ring3_r` | 50.0 mm | 50.0 mm | Ring 3 orifice radius |
+| 19 | `ring3_n` | 24 | 24 | Ring 3 orifice count |
+| 20 | `baffle_t` | 5.0 mm | 5.0 mm | Baffle plate thickness |
+| 21 | `baffle_z_offset` | 16.0 mm | 16.0 mm | Baffle bottom offset above faceplate top face |
+| 22 | `retaining_ring_t` | 12.0 mm | 12.0 mm | Chamber adapter ring main thickness |
+| 23 | `baffle_ledge_w` | 2.0 mm | 2.0 mm | Internal baffle seat shoulder radial width |
+| 24 | `baffle_ledge_t` | 2.0 mm | 2.0 mm | Internal baffle seat shoulder axial thickness |
+| 25 | `pilot_step_h` | 1.5 mm | 1.5 mm | Coaxial pilot rabbet step height |
+| 26 | `pilot_width` | 3.0 mm | 3.0 mm | Coaxial pilot rabbet radial width |
+| 27 | `seal_groove_r` | 66.0 mm | 66.0 mm | Static face-seal groove center radius |
+| 28 | `seal_groove_w` | 3.5 mm | 3.5 mm | Static face-seal groove width |
+| 29 | `seal_groove_d` | 2.2 mm | 2.2 mm | Static face-seal groove depth |
+| 30 | `seal_fillet_r` | 0.4 mm | 0.4 mm | Groove bottom root fillet radius |
+| 31 | `oring_clear` | 0.15 mm | 0.15 mm | Compressed O-ring clearance to gland walls and floor |
+| 32 | `oring_width` | 3.2 mm | 3.2 mm | Compressed O-ring radial cross-section width |
+| 33 | `oring_height` | 1.9 mm | 1.9 mm | Compressed O-ring axial cross-section height |
 
 ## Geometry and Design Details
 
-### Dome
+### Injector Dome
 
-- Inner cylindrical wall diameter 120 from Z = `plate_thickness` to Z = 35 baseline, then an elliptical inner cap with radial semi-axis 60 and crown 24 mm to the inner apex at Z = 59 baseline.
-- Outer wall diameter 136 up to Z = 35, then an outer elliptical cap with radial semi-axis 68 and crown 32 mm to the outer apex at Z = 67 baseline.
-- The outer wall is a uniform 8 mm offset from the inner wall, matching `dome_wall`.
+- Outer flange OD 186.0 mm, thickness 14.0 mm, top at Z = 32.0 mm in the thick-plate model.
+- Dome wall OD 136.0 mm, elliptical outer cap to Z = 71.0 mm, inlet neck OD 48.0 / ID 32.0 to Z = 106.0 mm.
+- Internal cavity Ø120.0 mm, elliptical inner cap with radial semi-axis 60.0 mm and crown 24.0 mm, apex at 45.0 mm above the flange face.
+- Internal baffle seat shoulder: Ø116.0 mm inner diameter, 2.0 mm radial width, 2.0 mm axial thickness, bottom face at Z = 39.0 mm.
+- Coaxial pilot lip: outer Ø186.0 mm flush with flange OD, pilot diameter Ø180.0 mm, 1.5 mm high below the flange mating face.
+- 12 bolt holes Ø9.0 mm on Ø162.0 BCD; radial clearance from bolt centers r = 81.0 mm to the R4.0 root fillet tangency at r = 72.0 mm is 9.0 mm.
 
-### Inlet Neck
+### Injector Faceplate
 
-- Outer diameter 48 with a diameter 32 bore.
-- Top face sits 35 mm above the outer dome apex, flat face normal to Z, so the top face lands at Z = 102 baseline.
-- The bore opens into the plenum through the dome wall.
+- Main thickness 14.0 mm baseline or 18.0 mm thick plate.
+- 49 through orifices Ø2.8 mm baseline or Ø3.2 mm thick plate.
+- Upper and lower O-ring grooves: centerline radius 66.0 mm, width 3.5 mm, depth 2.2 mm, R0.4 bottom root fillets.
+- Upper and lower outer pilot recesses: 1.5 mm deep, radial 3.0 mm, pilot diameter Ø180.0 mm.
+- Lower O-ring groove opens on the bottom face Z = 0; upper groove opens on the top face Z = plate thickness.
 
-### Flow Baffle
+### Baffle Plate
 
-- Diameter 120, thickness 5, seated at Z = `plate_thickness` + 16, which is Z = 30 to 35 baseline.
-- 12 circular windows of diameter 16 on radius 38, staggered 15 degrees from the bolt pattern.
-- A central diameter 24 solid center remains flush with the baffle face, no raised boss.
+- Ø120.0 mm disc, 5.0 mm thick, located at Z = 34.0 to 39.0 mm in the thick-plate model.
+- 12 circular flow windows Ø16.0 mm at r = 38.0 mm, staggered 15 degrees from the bolt pattern.
+- Seated against the dome shoulder with a line-to-line bore fit and zero overlap.
 
-### Retaining Ring
+### Chamber Adapter Ring
 
-- ID 120, OD 180, thickness 12, spanning Z = -12 to 0.
-- The 49 orifices in the plate remain unobstructed through the ring bore.
+- OD 186.0 mm, ID 120.0 mm, main thickness 12.0 mm from Z = -12.0 to 0.
+- Coaxial pilot lip 1.5 mm high above Z = 0 with pilot diameter Ø180.0 mm.
+- 12 bolt holes Ø9.0 mm on Ø162.0 BCD; R1.5 bottom outer fillet.
 
-### O-Ring Groove
+### O-Rings
 
-- Present only in the injector plate upstream face at Z = `plate_thickness`.
-- Centered radius 66, width 3.5, depth 2.2, sharp corners.
-- No matching groove in the dome and no O-ring solid body is modeled.
+- Compressed EPDM ring bodies with rounded rectangular cross-section 3.2 mm radial by 1.9 mm axial, R0.4 corner rounds.
+- Upper seal spans Z = T - 2.05 to T - 0.15 mm; lower seal spans Z = 0.15 to 2.05 mm.
+- Radial clearance to gland walls 0.15 mm; axial clearance to floor and face 0.15 mm.
 
-### Fillets
+## Verification
 
-- R4 at the concave manifold flange to outer dome step at Z = 28 baseline.
-- R4 at the concave outer inlet neck to dome junction.
-- R4.5 at the internal inlet bore to dome ceiling edge.
-- R1.5 on the manifold flange top outer edge.
-- R1.5 on the retaining ring bottom outer edge.
-- No fillets on the 49 orifice exits, bolt holes, O-ring groove, or mating-face perimeter edges.
+| Check | Baseline | Thick plate |
+|---|---|---|
+| Body count | 6 | 6 |
+| All bodies closed | Yes | Yes |
+| Single shell per body | Yes | Yes |
+| Pairwise solid interference | 0 | 0 |
+| Timeline errors or warnings | 0 | 0 |
+| Total solid volume (mm3) | 985200.710 | 1087964.216 |
+| Dry assembly mass (g) | 7848.337 | 8670.445 |
 
-## Verification and Parametric Rebuild
+- STEP read-back volumes match the native models for both solid assemblies and the representative fluid export set.
+- All four fluid domains are single connected closed shells with volume and bbox recorded in `audit/verification.json`.
+- Both O-ring grooves are strictly excluded from all fluid domains: fluid max radius is 60.0 mm versus groove inner radius 64.25 mm.
+- Baffle seat shoulder and pilot spigots are parameter-driven and were verified by interference checking (0 overlaps).
+- `audit/verification.json` contains the full machine-readable audit, including masses, volumes, bounding boxes, interference counts, fluid variants, STEP read-back results, and drawing release metadata.
 
-### Baseline Variant (plate_thickness 14 mm, orifice_d 2.8 mm)
-
-| Body | Volume (mm3) | Bounding box (mm) |
-|------|--------------|-------------------|
-| `injector_plate` | 338151.73 | [-90,-90,0] to [90,90,14] |
-| `manifold_dome` | 370156.73 | [-90,-90,14] to [90,90,102] |
-| `flow_baffle` | 44484.95 | [-60,-60,30] to [60,60,35] |
-| `retaining_ring` | 160213.09 | [-90,-90,-12] to [90,90,0] |
-| **Total solids** | **913006.50** | |
-| `fluid_domain` (helper) | 413466.88 | [-60,-60,0] to [60,60,102] |
-
-### Thick-Plate Variant (plate_thickness 18 mm, orifice_d 3.2 mm)
-
-| Body | Volume (mm3) | Bounding box (mm) |
-|------|--------------|-------------------|
-| `injector_plate` | 434016.30 | [-90,-90,0] to [90,90,18] |
-| `manifold_dome` | 370156.73 | [-90,-90,18] to [90,90,106] |
-| `flow_baffle` | 44484.95 | [-60,-60,34] to [60,60,39] |
-| `retaining_ring` | 160213.09 | [-90,-90,-12] to [90,90,0] |
-| **Total solids** | **1008871.07** | |
-| `fluid_domain` (helper) | 416336.29 | [-60,-60,0] to [60,60,106] |
-
-### Verification Facts
-
-- All bodies are closed and watertight in both variants.
-- 49 orifices present in both variants: 1 central, 8 at r = 20, 16 at r = 36, 24 at r = 50.
-- 12 bolt holes at r = 78, angles 0 to 330 degrees, coaxial across `injector_plate`, `manifold_dome`, and `retaining_ring`.
-- 12 baffle windows at r = 38, angles 15 to 345 degrees.
-- In the thick variant the dome shifts upward 4 mm, the baffle shifts from Z 30 to 35 to Z 34 to 39, and the retaining ring is unchanged.
-- STEP read-back volumes matched the native models.
-- The thick-plate rebuild emits two non-fatal geometry-pick warnings on the dome fillet features. Closedness, face count, and volume confirm the fillets remain in place.
-
-## CFD and FEA Handoff
-
-Exported files for the two planned studies:
+## STEP and STL Exports
 
 ```
 exports/rocket_injector_baseline_solids.step
 exports/rocket_injector_baseline_fluid.step
 exports/rocket_injector_thick_plate_solids.step
 exports/rocket_injector_thick_plate_fluid.step
+exports/injector_baffled_baseline_solids.step
+exports/injector_baffled_baseline_fluid.step
+exports/injector_baffled_baseline_fluid.stl
+exports/injector_unbaffled_solids.step
+exports/injector_unbaffled_fluid.step
+exports/injector_unbaffled_fluid.stl
+exports/injector_baffled_thick_plate_solids.step
+exports/injector_baffled_thick_plate_fluid.step
+exports/injector_baffled_thick_plate_fluid.stl
+exports/injector_unbaffled_thick_plate_solids.step
+exports/injector_unbaffled_thick_plate_fluid.step
+exports/injector_unbaffled_thick_plate_fluid.stl
 ```
 
-The `exports/` directory also contains existing baffled and unbaffled variant exports (`injector_baffled_baseline_*` and `injector_unbaffled_*` in STEP and STL, plus `fsi_surface_loads_baffled.json`) kept for downstream study variants. These files are geometry only; no CFD or FEA results are claimed for them here.
+`exports/fsi_surface_loads_baffled.json` is retained legacy solver sample data from the earlier baseline configuration; it is not CAD geometry and was not regenerated.
 
-## Media Assets
+## Drawing Package
 
-All entries below are placeholders. Current working screenshots live in `screenshots/` and can replace these placeholders later.
+- `drawings/INJ-101-ASSY.pdf` and `.png`: Sheet 1 of 3, assembly, top view, Section A-A, bottom showerhead view, isometric reference, BOM, general assembly notes.
+- `drawings/INJ-101-001.pdf` and `.png`: Sheet 2 of 3, `injector_dome`, top view, Section B-B at 1:1, Detail D at 3:1, isometric reference, GD&T.
+- `drawings/INJ-101-002.pdf` and `.png`: Sheet 3 of 3, `injector_faceplate`, bottom showerhead view at 1:1, Section C-C at 1.25:1, Detail E at 3:1, isometric reference, GD&T.
+- `drawings/rocket_injector_drawing_package_revB.pdf`: combined three-sheet vector PDF.
+- `drawings/*.scdwg`: native SolidCraft drawing files.
+- Drawings were generated by `scripts/drawings/build_drawings.py` and checked with SolidCraft `drawing.check` (no findings beyond expected title-block and text overrides).
 
-| Category | Planned Asset | Planned Path | Status |
-|----------|---------------|--------------|--------|
-| Screenshot | Isometric assembly | `assets/images/assembly_iso.png` | PLACEHOLDER |
-| Screenshot | Bottom view of 49-hole injector face | `assets/images/injector_face_bottom.png` | PLACEHOLDER |
-| Screenshot | XZ cross-section | `assets/images/section_xz.png` | PLACEHOLDER |
-| Screenshot | Cutaway isometric | `assets/images/cutaway_iso.png` | PLACEHOLDER |
-| Screenshot | Thick-plate comparison | `assets/images/thick_plate_comparison.png` | PLACEHOLDER |
-| Build video | Build process video or GIF | `assets/animations/build_process.gif` | PLACEHOLDER |
-| Build video | Turntable video | `assets/animations/turntable.gif` | PLACEHOLDER |
-| Drawing | Assembly drawing PDF | `drawings/assembly_drawing.pdf` | PLACEHOLDER |
-| Drawing | Cross-section drawing PDF | `drawings/section_drawing.pdf` | PLACEHOLDER |
-| Drawing | Bill of materials or parameter sheet PDF | `drawings/bom_parameters.pdf` | PLACEHOLDER |
+## Screenshots
 
-## Tech Stack
+Matched 1600 x 1200 PNG files in `screenshots/`:
 
-| Tool | Purpose |
-|------|---------|
-| SolidCraft | Parametric multi-body CAD modeling of the 4-solid assembly |
-| SolidCraft MCP tools | Scripted batched feature creation, measurement, and rebuild verification |
-| STEP export | Cross-platform solids and fluid domain handoff files |
-| Fluid domain boolean extraction | Companion design generating the closed `fluid_domain` body |
-| CFD (planned) | Internal-flow pressure drop and orifice flow distribution study |
-| FEA (planned) | Pressure-loaded plate bending and bolted flange stress study |
+- `rocket_injector_baseline_iso.png`, `_bottom.png`, `_section_xz.png`, `_section_xz_iso.png`
+- `rocket_injector_thick_plate_iso.png`, `_bottom.png`, `_section_xz.png`, `_section_xz_iso.png`
+- `injector_baffled_baseline_fluid.png`
+- `injector_unbaffled_fluid.png`
+- `injector_baffled_thick_plate_fluid.png`
+- `injector_unbaffled_thick_plate_fluid.png`
+
+Regenerate them with `scripts/screenshots/render_all.sh`.
 
 ## Project Structure
 
 ```
 liquid-rocket-injector-plate/
-├── README.md                            # This file
-├── .gitignore                           # Ignores .DS_Store
-├── rocket_injector_baseline.sc          # SolidCraft design: baseline 14 mm plate
-├── rocket_injector_thick_plate.sc       # SolidCraft design: 18 mm thick-plate variant
-├── fluid_domain_variants.sc             # Companion design: fluid_domain extraction
+├── README.md
+├── .gitignore
+├── rocket_injector_baseline.sc          # Rev B baseline 14 mm solid assembly (6 bodies)
+├── rocket_injector_thick_plate.sc       # Rev B thick-plate 18 mm solid assembly (6 bodies)
+├── fluid_domain_variants.sc             # Rev B baffled baseline fluid-domain master
+├── variants/
+│   ├── fluid_baffled_baseline.sc
+│   ├── fluid_unbaffled_baseline.sc
+│   ├── fluid_baffled_thick_plate.sc
+│   └── fluid_unbaffled_thick_plate.sc
+├── audit/
+│   └── verification.json
+├── scripts/
+│   ├── drawings/build_drawings.py
+│   └── screenshots/
+│       ├── render_all.sh
+│       ├── show_assembled.json
+│       ├── show_faceplate_only.json
+│       └── show_fluid_only.json
 ├── exports/
-│   ├── rocket_injector_baseline_solids.step
-│   ├── rocket_injector_baseline_fluid.step
-│   ├── rocket_injector_thick_plate_solids.step
-│   ├── rocket_injector_thick_plate_fluid.step
-│   ├── injector_baffled_baseline_solids.step   # Downstream variant exports
-│   ├── injector_baffled_baseline_fluid.step
-│   ├── injector_baffled_baseline_fluid.stl
-│   ├── injector_unbaffled_solids.step
-│   ├── injector_unbaffled_fluid.step
-│   ├── injector_unbaffled_fluid.stl
-│   └── fsi_surface_loads_baffled.json
-└── screenshots/                         # 10 working PNGs: baseline and thick iso, bottom, XZ section, fluid domains
+├── drawings/
+└── screenshots/
 ```
+
+## Tech Stack
+
+| Tool | Purpose |
+|---|---|
+| SolidCraft | Parametric multi-body CAD modeling, interference checks, drawing generation |
+| SolidCraft CLI headless mode | Scripted rebuilds, evaluations, detail crops, STEP/STL exports, snapshots |
+| SolidCraft drawing engine | ASME Y14.5-2018 A3 sheets, GD&T, dimensions, PDF/PNG export |
+| Python and Pillow | Drawing automation, detail-view raster crops, audit generation |
+| STEP / STL | CFD and FEA geometry handoff |
 
 ## Notes
 
 - Units are millimeters throughout. Z is the central axis of revolution.
-- Z = 0 is the combustion-chamber-facing exit surface of the faceplate. +Z points upstream toward the propellant feed inlet.
-- No materials are assigned and no manufacturing processes are specified. That analysis happens after the studies report back.
-- CFD and FEA results are planned, not completed. Nothing in this repository should be read as validated performance data.
+- Z = 0 is the combustion-chamber-side face of the injector faceplate; +Z points upstream toward the propellant inlet.
+- `bolt_circle_d` is the Rev B parameter name for the bolt BCD (162.0 mm).
+- The faceplate has a flat bottom face with a lower O-ring gland; the chamber bore interface reference circle Ø120.0 is shown on the Sheet 3 bottom view as a reference only and does not represent a cut in the faceplate.
+- CFD and FEA results are not claimed. This repository contains geometry, verification data, exports, screenshots, and manufacturing drawings only.

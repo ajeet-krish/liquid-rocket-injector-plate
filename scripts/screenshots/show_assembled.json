@@ -1,0 +1,5 @@
+{
+  "commands": [
+    {"command": "browser.visibility", "params": {"visible": true, "items": ["injector_dome", "baffle_plate", "injector_faceplate", "chamber_adapter_ring", "oring_upper", "oring_lower"]}}
+  ]
+}

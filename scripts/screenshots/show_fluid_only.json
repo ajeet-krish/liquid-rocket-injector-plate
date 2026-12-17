@@ -1,0 +1,5 @@
+{
+  "commands": [
+    {"command": "browser.visibility", "params": {"visible": true, "items": ["fluid_domain"]}}
+  ]
+}
