@@ -11,11 +11,14 @@
   "contact_iterations": 2,
   "contact_pairs_total": 1812,
   "contact_pairs_active": 936,
-  "contact_max_opening_mm": 0.006352141129,
-  "contact_max_penetration_mm": 8.960037688e-06,
-  "cg_iterations": 1723,
+  "contact_max_opening_mm": 0.00635214113,
+  "contact_max_penetration_mm": 8.960037689e-06,
+  "cg_iterations": 1722,
   "cg_converged": true,
-  "solve_time_ms": 13685.79329,
+  "solve_time_ms": 10360.65467,
   "max_displacement_m": 1.825593019e-05,
-  "max_von_mises_pa": 60324250.09
+  "max_von_mises_pa": 60324250.08,
+  "fz_applied_n": 33984.11536,
+  "fz_reaction_n": -33984.1154,
+  "reaction_equilibrium_error_pct": 1.168286939e-07
 }

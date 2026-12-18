@@ -1,0 +1,35 @@
+{
+  "note": "Interior slices of baffle slab only (30.5<z_cad<34.5 mm in baseline); fluid cells must lie within quarter of 12 x \u00d816 mm windows at r=38 mm, angles 15/45/75 deg.",
+  "slices": {
+    "103": {
+      "z_cad_mm": 33.89,
+      "window_cells": 1387,
+      "leak_cells": 0
+    },
+    "104": {
+      "z_cad_mm": 33.24,
+      "window_cells": 1386,
+      "leak_cells": 0
+    },
+    "105": {
+      "z_cad_mm": 32.58,
+      "window_cells": 1387,
+      "leak_cells": 0
+    },
+    "106": {
+      "z_cad_mm": 31.92,
+      "window_cells": 1387,
+      "leak_cells": 0
+    },
+    "107": {
+      "z_cad_mm": 31.26,
+      "window_cells": 1387,
+      "leak_cells": 0
+    },
+    "108": {
+      "z_cad_mm": 30.6,
+      "window_cells": 1387,
+      "leak_cells": 0
+    }
+  }
+}

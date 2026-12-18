@@ -14,14 +14,32 @@ This report documents cold-flow CFD (AK-Vortex) and pressure-vessel static FEA (
 
 ## 2. Numerical Method and Important Solver Notes
 
-- AK-Vortex 3D GPU LBM (D3Q19, Smagorinsky LES, Bouzidi sub-grid walls, inverted STL fluid mask). The solver uses a velocity inlet and zero-gradient outlet in the production configuration; omega_max was capped at 1.90 to retain late-time stability at 10,000 steps. Production runs use a 128-class grid; the baseline 2.8 mm orifice is only about 2.8 cells across, so absolute hydraulic values are coarse-grid results and are not directly comparable to the 256-grid legacy baseline snapshots.
+- AK-Vortex 3D GPU LBM (D3Q19, Bouzidi sub-grid walls, inverted STL fluid mask). Solver remediation in this pass: closed side walls are enforced for internal_flow cases, TRT uses the magic-parameter ghost relaxation omega_minus = 8(2-omega)/(8-omega), a fixed-density anti-bounce-back outlet replaces the zero-gradient/copy outlet, and quarter-sector mirror mode plus a disable-LES switch are implemented. The single-orifice benchmark uses tau = 0.505, TRT, Smagorinsky LES, D = 20 cells across the bore and the fixed-pressure outlet.
+- Quarter-sector geometry: quarter fluid STLs (X >= 0, Y >= 0, exact 90-degree symmetry) were generated from the locked fluid STEP exports; a coarse dx = 0.66 mm quarter baffled-baseline validation completed with zero NaN and a sealed baffle mask (zero leak cells on interior baffle slices). The target dx = 0.30 to 0.35 mm quarter-sector 16-case production matrix and dx = 0.45 mm grid check are generated/scripted but were not completed at this compute budget; the 128-grid matrix below remains the only full 4x4 hydraulic table and is superseded pending that run.
 - The 3D LBM at high Reynolds number in this solver is effectively Reynolds-number independent after tau clamping, so Cd vs Re is expected to be nearly flat. That is a solver property, not a physical conclusion about water injector orifices.
 - CrucibleFEA 3D T10 static solver, PCG with block Jacobi preconditioner, penalty z-normal flange contact solved with an active set. Local gland submodel is linear elastic with prescribed global displacements on non-groove boundaries and pressure on upper and lower groove surfaces.
-- Limitation: the production CFD runs are 10,000-step transient LBM runs on a coarse 128-class grid. Mass balance residuals are reported explicitly in Section 3.4 and are 23% to 36% in-out; flow magnitudes and fine maldistribution differences must be treated as qualitative and are not a substitute for a converged 256-or-finer study.
+- Limitation: the 128-grid production runs are 10,000-step transient LBM runs on a coarse grid with 23% to 36% in-out mass imbalance; the new TRT single-orifice benchmark and quarter-sector coarse validation are reported below, but the target high-resolution quarter-sector production matrix remains pending.
 
 ## 3. CFD Results
 
-### 3.1 Hydraulic Summary Table
+### 3.0 Single-Orifice Cd Benchmark (TRT LBM, fixed-pressure outlet)
+
+Geometry: sharp-edged orifice bore D = 20 fluid cells, reservoir cross-section 2.5D x 2.5D, L/D = 5.0 (D = 2.8 mm) and L/D = 5.625 (D = 3.2 mm); TRT tau = 0.505, Smagorinsky LES on, u_orifice = 0.06 to 0.08 lattice, Re_lb = 709 to 980, fixed-pressure anti-bounce-back outlet, 15,000 steps with averaging from step 10,000.
+
+| Geometry | u_orifice (lattice) | Re_lb | dP_lattice | Cd | in-out mass err (%) | in-mid mass err (%) |
+|---|---:|---:|---:|---:|---:|---:|
+| ld5p0 | 0.0591 | 709.5 | 0.00470 | 0.6096 | 1.78 | 1.23 |
+| ld5p0 | 0.0693 | 831.5 | 0.00635 | 0.6148 | 1.15 | 0.72 |
+| ld5p0 | 0.0796 | 955.2 | 0.00828 | 0.6185 | 0.67 | 0.32 |
+| ld5p625 | 0.0605 | 726.4 | 0.00510 | 0.5993 | 0.23 | 0.69 |
+| ld5p625 | 0.0710 | 852.2 | 0.00688 | 0.6053 | 0.56 | 1.38 |
+| ld5p625 | 0.0816 | 979.5 | 0.00899 | 0.6088 | 1.37 | 2.08 |
+
+- ld5p0: log-log slope of dP vs orifice velocity = 1.904 (gate 1.90 to 2.05); Cd range 0.6096 to 0.6185; worst mass-balance error 1.78% (gate < 0.5%).
+- ld5p625: log-log slope of dP vs orifice velocity = 1.895 (gate 1.90 to 2.05); Cd range 0.5993 to 0.6088; worst mass-balance error 2.08% (gate < 0.5%).
+- Gate status: quadratic scaling is at the edge of the 1.90 to 2.05 gate (L/D 5.0: 1.904; L/D 5.625: 1.895, marginally low); Cd lies in the classic short/unreattached 0.60 to 0.62 band rather than the 0.78 to 0.82 reattached band; mass conservation passes < 0.5% on the L/D 5.625 u=0.06 case (0.23%) but not on all six runs. The benchmark confirms the inertial quadratic regime and low-speed TRT stability, but it does not yet demonstrate the classic reattached Cd at L/D 5 to 5.625; that remains an open validation item.
+
+### 3.1 Hydraulic Summary Table (128-grid matrix, coarse-grid fallback; superseded pending quarter fine matrix)
 
 | Variant | Target dP (MPa) | Actual dP (MPa) | m_dot (kg/s) | Cd overall | Cd orifice | Re orifice | RMS mald. (%) | Max mald. (%) | In-Out mass err (%) | In-Ports err (%) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -117,7 +135,30 @@ The 128-grid production matrix is under-resolved at the 49 orifices. The table b
 
 - Positive separation means the mating faces open at the r=66 mm seal centerline; tilt is peak-to-peak circumferential opening over the ring. The lower flange remains essentially closed in all cases; the upper flange opens slightly under pressure and is the governing gland for flatness.
 - The global peak stress in the baseline proof case is at the central orifice edge; the peak at the dome-to-flange R4 root fillet is lower. The R0.4 gland fillets are resolved only in the local submodel; their stress is reported separately and governs the minimum safety factor.
-- The operating FEA cases used a baffle delta-P of the value recorded in the run summary; the operating faceplate net pressure is 1.0 MPa.
+- The operating FEA cases used a forward baffle pressure drop of 80 kPa (the preliminary 256-grid estimate; the new quarter-sector CFD did not produce a converged replacement value), giving 4.58 MPa above the baffle, 4.5 MPa below the baffle and above the faceplate, and 3.5 MPa downstream; the faceplate net pressure is 1.0 MPa.
+
+### 4.1b Reaction Equilibrium and Local Fillet Mesh Convergence
+
+| Variant | Load | Fz applied (N) | Fz reaction (N) | Equilibrium error (%) |
+|---|---|---:|---:|---:|
+| Baseline | Operating | 33893.5 | -33893.5 | 0.0000 |
+| Baseline | Proof | -12916.2 | 12916.2 | 0.0000 |
+| Thick Plate | Operating | 33984.1 | -33984.1 | 0.0000 |
+| Thick Plate | Proof | -12375.6 | 12375.6 | 0.0000 |
+
+- Global z reaction equilibrium was evaluated from K_base*u - f_applied summed over the 12 fixed bolt-hole walls for all four global cases; all four close to machine precision (0.0000% reported).
+- R0.4 mm gland fillet submodel mesh convergence (peak von Mises, MPa; upper/lower tori):
+
+| Variant (proof) | Mesh | T10 elements | Upper fillet (MPa) | Lower fillet (MPa) | Upper-fillet SF |
+|---|---|---:|---:|---:|---:|
+| Baseline | coarse | 3712 | 138.1 | 132.6 | 1.48 |
+| Baseline | medium | 7463 | 178.7 | 173.4 | 1.15 |
+| Baseline | fine | 17943 | 208.6 | 221.8 | 0.98 |
+| Thick Plate | coarse | 3705 | 93.1 | 76.5 | 2.20 |
+| Thick Plate | medium | 7564 | 118.0 | 113.4 | 1.74 |
+| Thick Plate | fine | 18102 | 149.3 | 134.4 | 1.37 |
+
+- The local R0.4 fillet stress is still rising with refinement: baseline upper fillet 138.1 -> 178.7 -> 208.6 MPa (production mesh 231.8 MPa) and thick plate 93.1 -> 118.0 -> 149.3 MPa (production mesh 159.9 MPa). Baseline proof minimum fillet SF is therefore 0.88 to 0.98 (at or below the 205 MPa yield threshold across meshes), while thick plate remains positive at SF 1.28 to 1.37. The trend confirms the baseline fillet risk direction but is not fully asymptotic; an even finer local study is recommended before final proof qualification.
 
 ### 4.2 Roark Clamped Circular Plate Cross-Check
 
@@ -131,6 +172,7 @@ The faceplate inner plate was cross-checked against Roark's clamped circular pla
 | Thick Plate | Proof | 6.0 | 0.0118 | 0.0481 | 0.0446 | 3.79 | 50.0 | 76.8 | 1.54 |
 
 - The FEA center deflection lies between the clamped and simply supported Roark bounds, consistent with the real frictionless flange contact and the 49 perforations. The FEA inner-plate peak stress exceeds the solid clamped-plate edge stress because of orifice-edge stress concentration and mesh-scale effects; the local submodel addresses the R0.4 gland fillets separately.
+- Mindlin-Reissner shear note: the thick plate has a/t = 60/18 = 3.33, where transverse shear adds w_shear = p*a^2/(4*kappa*G*t) with kappa = 5/6 and G = 74.2 GPa (0.00623 mm baseline vs 0.00485 mm thick at 6 MPa). Adding that shear term to the clamped bending term gives a thick/baseline deflection ratio near 0.532, matching the FEA ratio 0.534; thin-plate bending alone gives (14/18)^3 = 0.471, so Mindlin-Reissner shear explains the difference.
 
 ## 5. Plots and Visuals
 
@@ -150,9 +192,9 @@ The faceplate inner plate was cross-checked against Roark's clamped circular pla
 
 ## 6. Conclusions and Engineering Judgment
 
-- The 128-grid production runs give essentially identical maldistribution for baffled and unbaffled (18.22% vs 18.19% RMS) because the orifices are under-resolved; they cannot prove the baffle benefit and have large mass-balance errors. The legacy 256-grid baseline is more credible: it shows the baffle raising central orifice flow from 95.2% to 102.4% of mean, but its RMS maldistribution is 2.57% unbaffled vs 2.97% baffled, so even that coarse result does not show overall uniformity below the 2% to 3% goal.
+- The 128-grid matrix gives essentially identical maldistribution for baffled and unbaffled (18.22% vs 18.19% RMS) because the orifices are under-resolved; it cannot prove the baffle benefit and has large mass-balance errors. The new TRT single-orifice benchmark (Section 3.0) supports quadratic inertial scaling near the 1.90 gate and gives Cd 0.60 to 0.62, not the 0.78 to 0.82 reattached range. The legacy 256-grid baseline raises center orifice flow from 95.2% to 102.4% with the baffle, but RMS maldistribution is 2.57% unbaffled vs 2.97% baffled, so the 2% to 3% global uniformity goal is still not proven. The target quarter-sector fine-grid matrix remains to be run at this compute budget.
 - The thick plate (L/D = 5.625, D = 3.2 mm) reduces faceplate center deflection from 0.0835 mm to 0.0446 mm under proof load and reduces the global proof peak stress from 139.7 MPa to 102.1 MPa.
-- Under proof pressure, the R0.4 gland fillets are the governing structural feature: baseline minimum safety factor 0.88 (fillet peak 231.8 MPa) is below yield, while the thick plate improves to 1.28 (fillet peak 159.9 MPa). If the R0.4 fillet is not rounded or is manufactured sharp, the baseline gland should be reviewed before proof testing.
+- Under proof pressure, the R0.4 gland fillets are the governing structural feature: baseline minimum safety factor 0.88 (fillet peak 231.8 MPa; SF 0.88 to 0.98 across convergence meshes) is at or below yield, while the thick plate improves to 1.28 (fillet peak 159.9 MPa). If the R0.4 fillet is not rounded or is manufactured sharp, the baseline gland should be reviewed before proof testing.
 - Flange flatness at the Ø132 mm gland is excellent: upper flange opening at r=66 mm is 0.0135 mm baseline and 0.0103 mm thick under proof, with circumferential tilt below 0.001 mm peak-to-peak.
 - The CFD results are intended as a consistent comparative study of the two manifold concepts and two faceplate L/D designs. They are not a substitute for a fully converged fine-grid LES or flow-bench calibration. The main quantitative caveats are the LBM-LES Reynolds independence, the 128-grid orifice resolution of only about 2.8 cells per diameter, the resolution sensitivity in Section 3.5, and the transient mass-balance residual documented in Section 3.4.
 
@@ -168,4 +210,6 @@ The faceplate inner plate was cross-checked against Roark's clamped circular pla
 - `analysis/scripts/make_figures.py`: generates all plots under `analysis/figures/`.
 - `analysis/scripts/validate_results.py`: automated completeness and sanity checks.
 - `analysis/results/fea_summary.json`, `analysis/results/roark_crosscheck.json`: aggregated result tables.
+- New single-orifice cases: `AK-Vortex/cases/single_orifice_short_*.json`, `AK-Vortex/cad/single_orifice_short_*.stl`; quarter STLs in `analysis/cfd/quarter_stl/`, fine/coarse quarter cases in `analysis/cfd/quarter_cases/`; runner `analysis/scripts/run_quarter_fine.py`.
+- `analysis/scripts/run_single_orifice_bench.py`, `gen_quarter_stl.py`, `gen_quarter_cases.py`, `run_submodel_convergence.py`; results in `analysis/results/single_orifice_benchmark.json`, `quarter_mask_qa.json`, `local_mesh_convergence.json`.
 

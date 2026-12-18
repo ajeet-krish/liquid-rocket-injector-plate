@@ -1,0 +1,16 @@
+/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/analysis/cfd/quarter_cases/quarter_unbaffled_baseline_fine_dp200_u0.007826.json {'nx': 385, 'ny': 182, 'nz': 182, 'lx': 0.127, 'ly': 0.06, 'lz': 0.06}
+/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/analysis/cfd/quarter_cases/quarter_unbaffled_baseline_fine_dp500_u0.012374.json {'nx': 385, 'ny': 182, 'nz': 182, 'lx': 0.127, 'ly': 0.06, 'lz': 0.06}
+/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/analysis/cfd/quarter_cases/quarter_unbaffled_baseline_fine_dp1000_u0.017500.json {'nx': 385, 'ny': 182, 'nz': 182, 'lx': 0.127, 'ly': 0.06, 'lz': 0.06}
+/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/analysis/cfd/quarter_cases/quarter_unbaffled_baseline_fine_dp1500_u0.021433.json {'nx': 385, 'ny': 182, 'nz': 182, 'lx': 0.127, 'ly': 0.06, 'lz': 0.06}
+/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/analysis/cfd/quarter_cases/quarter_baffled_baseline_fine_dp200_u0.008050.json {'nx': 385, 'ny': 182, 'nz': 182, 'lx': 0.127, 'ly': 0.06, 'lz': 0.06}
+/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/analysis/cfd/quarter_cases/quarter_baffled_baseline_fine_dp500_u0.012728.json {'nx': 385, 'ny': 182, 'nz': 182, 'lx': 0.127, 'ly': 0.06, 'lz': 0.06}
+/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/analysis/cfd/quarter_cases/quarter_baffled_baseline_fine_dp1000_u0.018000.json {'nx': 385, 'ny': 182, 'nz': 182, 'lx': 0.127, 'ly': 0.06, 'lz': 0.06}
+/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/analysis/cfd/quarter_cases/quarter_baffled_baseline_fine_dp1500_u0.022045.json {'nx': 385, 'ny': 182, 'nz': 182, 'lx': 0.127, 'ly': 0.06, 'lz': 0.06}
+/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/analysis/cfd/quarter_cases/quarter_unbaffled_thick_plate_fine_dp200_u0.009168.json {'nx': 397, 'ny': 182, 'nz': 182, 'lx': 0.131, 'ly': 0.06, 'lz': 0.06}
+/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/analysis/cfd/quarter_cases/quarter_unbaffled_thick_plate_fine_dp500_u0.014496.json {'nx': 397, 'ny': 182, 'nz': 182, 'lx': 0.131, 'ly': 0.06, 'lz': 0.06}
+/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/analysis/cfd/quarter_cases/quarter_unbaffled_thick_plate_fine_dp1000_u0.020500.json {'nx': 397, 'ny': 182, 'nz': 182, 'lx': 0.131, 'ly': 0.06, 'lz': 0.06}
+/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/analysis/cfd/quarter_cases/quarter_unbaffled_thick_plate_fine_dp1500_u0.025107.json {'nx': 397, 'ny': 182, 'nz': 182, 'lx': 0.131, 'ly': 0.06, 'lz': 0.06}
+/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/analysis/cfd/quarter_cases/quarter_baffled_thick_plate_fine_dp200_u0.009391.json {'nx': 397, 'ny': 182, 'nz': 182, 'lx': 0.131, 'ly': 0.06, 'lz': 0.06}
+/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/analysis/cfd/quarter_cases/quarter_baffled_thick_plate_fine_dp500_u0.014849.json {'nx': 397, 'ny': 182, 'nz': 182, 'lx': 0.131, 'ly': 0.06, 'lz': 0.06}
+/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/analysis/cfd/quarter_cases/quarter_baffled_thick_plate_fine_dp1000_u0.021000.json {'nx': 397, 'ny': 182, 'nz': 182, 'lx': 0.131, 'ly': 0.06, 'lz': 0.06}
+/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/analysis/cfd/quarter_cases/quarter_baffled_thick_plate_fine_dp1500_u0.025720.json {'nx': 397, 'ny': 182, 'nz': 182, 'lx': 0.131, 'ly': 0.06, 'lz': 0.06}

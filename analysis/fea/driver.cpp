@@ -243,6 +243,25 @@ int main(int argc, char** argv) {
         max_pen = std::max(max_pen, -opening);
     }
 
+    // Global z reaction equilibrium: compare sum of bolt-hole z reactions to applied z load.
+    double fz_applied = 0.0;
+    for (const auto& bc : m.neumann) {
+        if (bc.dof == 2) fz_applied += bc.value;
+    }
+    auto f_app_vec = fea::build_rhs(m);
+    auto K_coo0 = fea::assemble(m);
+    auto K0 = K_coo0.to_csr();
+    double fz_reaction = 0.0;
+    for (int fn : fixed_nodes) {
+        int dof = m.dof_index(fn, 2);
+        double ku = 0.0;
+        for (int k = K0.row_ptr[dof]; k < K0.row_ptr[dof + 1]; ++k) {
+            ku += K0.values[k] * u[K0.col_ind[k]];
+        }
+        fz_reaction += (ku - f_app_vec[dof]);
+    }
+    double eq_err_pct = std::abs(fz_reaction + fz_applied) / std::max(std::abs(fz_applied), 1.0) * 100.0;
+
     // ---- write outputs ----
     fs::create_directories(out_dir);
     {
@@ -295,9 +314,14 @@ int main(int argc, char** argv) {
         j << "  \"cg_converged\": " << (res.cg_converged ? "true" : "false") << ",\n";
         j << "  \"solve_time_ms\": " << res.solve_time_ms << ",\n";
         j << "  \"max_displacement_m\": " << max_disp << ",\n";
-        j << "  \"max_von_mises_pa\": " << max_vm << "\n";
+        j << "  \"max_von_mises_pa\": " << max_vm << ",\n";
+        j << "  \"fz_applied_n\": " << fz_applied << ",\n";
+        j << "  \"fz_reaction_n\": " << fz_reaction << ",\n";
+        j << "  \"reaction_equilibrium_error_pct\": " << eq_err_pct << "\n";
         j << "}\n";
     }
+    std::cout << "Reaction equilibrium: Fz_applied=" << fz_applied
+              << " N, Fz_reaction=" << fz_reaction << " N, err=" << eq_err_pct << "%\n";
     std::cout << "Done: max_disp=" << max_disp << " m, max_vm=" << max_vm / 1e6
               << " MPa, cg_iters=" << res.cg_iterations
               << " conv=" << res.cg_converged << " solve_ms=" << res.solve_time_ms << "\n";

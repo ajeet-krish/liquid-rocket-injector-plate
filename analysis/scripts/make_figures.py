@@ -446,14 +446,19 @@ def fig5a_cfd_midplane(summaries):
 
 
 def fig5b_orifice_map(summaries):
-    fig, axes = plt.subplots(1, 3, figsize=(14, 4.6), dpi=280)
-    confs = [
-        ("unbaffled_baseline", "Unbaffled baseline"),
-        ("baffled_baseline", "Baffled baseline"),
-        ("baffled_thick_plate", "Baffled thick plate"),
-    ]
+    fig, axes = plt.subplots(1, 3, figsize=(14.5, 4.8), dpi=280)
+    confs = [("unbaffled_baseline", "Unbaffled baseline"), ("baffled_baseline", "Baffled baseline"),
+             ("baffled_thick_plate", "Baffled thick plate")]
     any_data = False
-    for ax, (v, label) in zip(axes, confs):
+    vals = {}
+    for v, _ in confs:
+        s = summaries.get((v, 1000))
+        if s:
+            vals[v] = np.array([p["v_exit_m_s"] for p in s["maldistribution"]["port_flows"]])
+    shared_vmin = min((vals[v].min() for v in ["unbaffled_baseline", "baffled_baseline"] if v in vals), default=0.0)
+    shared_vmax = max((vals[v].max() for v in ["unbaffled_baseline", "baffled_baseline"] if v in vals), default=1.0)
+    markers = None
+    for i, (ax, (v, label)) in enumerate(zip(axes, confs)):
         s = summaries.get((v, 1000))
         if not s:
             ax.set_title(f"{label} (missing)")
@@ -463,22 +468,23 @@ def fig5b_orifice_map(summaries):
         x = np.array([p["x_mm"] for p in pf])
         y = np.array([p["y_mm"] for p in pf])
         vel = np.array([p["v_exit_m_s"] for p in pf])
-        sc = ax.scatter(
-            x, y, c=vel, s=115, cmap="viridis", edgecolors="black", linewidth=0.4
-        )
+        if i < 2:
+            vmin, vmax = shared_vmin, shared_vmax
+        else:
+            vmin, vmax = vel.min(), vel.max()
+        sc = ax.scatter(x, y, c=vel, s=125, cmap="viridis", vmin=vmin, vmax=vmax,
+                        edgecolors="black", linewidth=0.35)
         ax.set_aspect("equal")
-        ax.set_xlim(-58, 58)
-        ax.set_ylim(-58, 58)
-        ax.set_title(
-            f"{label}\nRMS {s['maldistribution']['rms_pct']:.2f}%, max {s['maldistribution']['max_pct']:.2f}%",
-            fontsize=9,
-            fontweight="bold",
-        )
-        ax.set_xlabel("X (mm)")
-        ax.set_ylabel("Y (mm)")
-        fig.colorbar(
-            sc, ax=ax, fraction=0.046, pad=0.02, label="Orifice exit velocity (m/s)"
-        )
+        ax.set_xlim(-58, 58); ax.set_ylim(-58, 58)
+        ax.set_title(f"{label}\nRMS {s['maldistribution']['rms_pct']:.2f}%, max {s['maldistribution']['max_pct']:.2f}%",
+                     fontsize=9, fontweight="bold")
+        ax.set_xlabel("X (mm)"); ax.set_ylabel("Y (mm)")
+        if i == 1:
+            fig.colorbar(sc, ax=[axes[0], axes[1]], fraction=0.036, pad=0.02,
+                         label="Orifice exit velocity (m/s, shared scale)")
+        elif i == 2:
+            fig.colorbar(sc, ax=ax, fraction=0.046, pad=0.02,
+                         label="Orifice exit velocity (m/s, thick-plate scale)")
     if not any_data:
         print("fig5b skipped")
         plt.close(fig)
@@ -487,7 +493,6 @@ def fig5b_orifice_map(summaries):
     fig.savefig(FIG / "fig5b_orifice_exit_velocity_map.png", dpi=280)
     plt.close(fig)
     print("wrote fig5b")
-
 
 def nodal_average_stress(nodes, tets, stress):
     vm = stress[:, 0]
@@ -507,7 +512,8 @@ def nodal_average_stress(nodes, tets, stress):
 
 
 def fig5c_faceplate_contours():
-    fig, axes = plt.subplots(2, 2, figsize=(11.5, 9.5), dpi=260)
+    from matplotlib.tri import LinearTriInterpolator
+    fig, axes = plt.subplots(2, 2, figsize=(11.8, 9.8), dpi=260)
     for row, v in enumerate(["baseline", "thick_plate"]):
         mesh = FEA_MESH / v
         run = FEA_RUNS / f"{v}_proof"
@@ -519,7 +525,6 @@ def fig5c_faceplate_contours():
         u = np.fromfile(run / "u.bin", dtype=np.float64).reshape(-1, 3)
         stress = np.fromfile(run / "stress.bin", dtype=np.float64).reshape(-1, 7)
         nstress = nodal_average_stress(nodes, tets, stress)
-        # bottom wetted faceplate faces: body 3, group 3, near z=0, r<60 mm
         sel = []
         for f in faces:
             if f[7] != 3:
@@ -529,43 +534,44 @@ def fig5c_faceplate_contours():
             if abs(c[2]) < 0.0005 and math.hypot(c[0], c[1]) < 0.0600:
                 sel.append(f[:3])
         tris = np.array(sel)
-        # build compact vertex map
         used = np.unique(tris)
         remap = {int(n): i for i, n in enumerate(used)}
         tri_idx = np.vectorize(lambda n: remap[int(n)])(tris)
         xy = nodes[used, :2] * 1e3
-        tri = Triangulation(xy[:, 0], xy[:, 1], tri_idx)
-        # deflection panel
-        ax = axes[row, 0]
+        from scipy.interpolate import griddata
+        gx = np.linspace(-60, 60, 361); gy = np.linspace(-60, 60, 361)
+        GX, GY = np.meshgrid(gx, gy)
+        mask = np.hypot(GX, GY) > 60.0
+        # mask the 49 circular orifice holes explicitly
+        D = 2.8 if v == "baseline" else 3.2
+        orif = [(0.0, 0.0)]
+        for rr, n in ((20.0, 8), (36.0, 16), (50.0, 24)):
+            for k in range(n):
+                a = 2.0 * math.pi * k / n
+                orif.append((rr * math.cos(a), rr * math.sin(a)))
+        for ox, oy in orif:
+            mask |= (np.hypot(GX - ox, GY - oy) <= D * 0.5)
         uz = u[used, 2] * 1e3
-        tp = ax.tripcolor(tri, uz, shading="gouraud", cmap="turbo")
-        ax.set_aspect("equal")
-        ax.set_title(
-            f"{v.replace('_', ' ').title()} proof: faceplate axial deflection (mm)",
-            fontsize=9,
-            fontweight="bold",
-        )
-        fig.colorbar(tp, ax=ax, fraction=0.046, pad=0.02)
-        ax.set_xlabel("X (mm)")
-        ax.set_ylabel("Y (mm)")
-        # stress panel
-        ax = axes[row, 1]
         sv = nstress[used] / 1e6
-        tp2 = ax.tripcolor(tri, sv, shading="gouraud", cmap="magma")
-        ax.set_aspect("equal")
-        ax.set_title(
-            f"{v.replace('_', ' ').title()} proof: faceplate von Mises stress (MPa)",
-            fontsize=9,
-            fontweight="bold",
-        )
+        UZ = np.ma.masked_where(mask, griddata(xy, uz, (GX, GY), method="linear"))
+        SV = np.ma.masked_where(mask, griddata(xy, sv, (GX, GY), method="linear"))
+        ax = axes[row, 0]
+        tp = ax.pcolormesh(GX, GY, UZ, shading="auto", cmap="turbo")
+        ax.set_aspect("equal"); ax.set_xlim(-62, 62); ax.set_ylim(-62, 62)
+        ax.set_title(f"{v.replace('_', ' ').title()} proof: faceplate Z=0 bottom face\naxial deflection uz (mm)", fontsize=8.0, fontweight="bold")
+        fig.colorbar(tp, ax=ax, fraction=0.046, pad=0.02)
+        ax.set_xlabel("X (mm)"); ax.set_ylabel("Y (mm)")
+        ax = axes[row, 1]
+        tp2 = ax.pcolormesh(GX, GY, SV, shading="auto", cmap="magma")
+        ax.set_aspect("equal"); ax.set_xlim(-62, 62); ax.set_ylim(-62, 62)
+        elem_peak = 139.7 if v == "baseline" else 76.8
+        ax.set_title(f"{v.replace('_', ' ').title()} proof: faceplate Z=0 bottom face\nnodal-avg von Mises (MPa); element peak {elem_peak:.1f} MPa (Table 4.1)", fontsize=7.6, fontweight="bold")
         fig.colorbar(tp2, ax=ax, fraction=0.046, pad=0.02)
-        ax.set_xlabel("X (mm)")
-        ax.set_ylabel("Y (mm)")
+        ax.set_xlabel("X (mm)"); ax.set_ylabel("Y (mm)")
     fig.tight_layout()
     fig.savefig(FIG / "fig5c_faceplate_deflection_stress.png", dpi=260)
     plt.close(fig)
     print("wrote fig5c")
-
 
 def main():
     summaries = load_all_summaries()

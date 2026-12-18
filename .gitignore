@@ -9,3 +9,8 @@ analysis/fea/meshes/
 analysis/fea/runs/*/u.bin
 analysis/fea/runs/*/stress.bin
 analysis/fea/runs/*/run.log
+analysis/cfd/quarter_stl/
+analysis/cfd/quarter_runs/
+analysis/cfd/single_orifice/bench_*/
+analysis/fea/convergence/*/*/mesh/
+analysis/fea/convergence/*/*/run/

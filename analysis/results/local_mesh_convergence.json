@@ -1,0 +1,48 @@
+{
+  "baseline": {
+    "coarse": {
+      "tets": 3712,
+      "nodes": 7453,
+      "upper_fillet_mpa": 138.06975648378332,
+      "lower_fillet_mpa": 132.5731840855774,
+      "upper_sf": 1.484756728922585
+    },
+    "medium": {
+      "tets": 7463,
+      "nodes": 14693,
+      "upper_fillet_mpa": 178.72656740783768,
+      "lower_fillet_mpa": 173.432792709966,
+      "upper_sf": 1.1470035091772828
+    },
+    "fine": {
+      "tets": 17943,
+      "nodes": 34620,
+      "upper_fillet_mpa": 208.63957501653732,
+      "lower_fillet_mpa": 221.80134930210733,
+      "upper_sf": 0.9825556823711473
+    }
+  },
+  "thick_plate": {
+    "coarse": {
+      "tets": 3705,
+      "nodes": 7462,
+      "upper_fillet_mpa": 93.06324271071684,
+      "lower_fillet_mpa": 76.49223620636408,
+      "upper_sf": 2.2028031049512626
+    },
+    "medium": {
+      "tets": 7564,
+      "nodes": 14879,
+      "upper_fillet_mpa": 117.98382248274224,
+      "lower_fillet_mpa": 113.4439447340708,
+      "upper_sf": 1.737526346291974
+    },
+    "fine": {
+      "tets": 18102,
+      "nodes": 34871,
+      "upper_fillet_mpa": 149.30594989123267,
+      "lower_fillet_mpa": 134.3856880068435,
+      "upper_sf": 1.3730196294879051
+    }
+  }
+}

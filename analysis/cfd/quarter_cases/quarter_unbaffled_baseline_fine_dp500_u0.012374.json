@@ -1,0 +1,77 @@
+{
+  "id": "quarter_unbaffled_baseline_fine_dp500_u0.012374",
+  "name": "Quarter-sector manifold unbaffled_baseline fine_dp500",
+  "dimension": "D3",
+  "backend": "GpuLbm",
+  "grid": {
+    "nx": 385,
+    "ny": 182,
+    "nz": 182,
+    "lx": 0.127,
+    "ly": 0.06,
+    "lz": 0.06
+  },
+  "fluid": {
+    "reynolds": 60000.0,
+    "mach": 0.03,
+    "gamma": 1.4,
+    "t_ref": 293.15,
+    "u_inflow": 0.012374368670764583
+  },
+  "geometry": [
+    {
+      "id": "geo-quarter_unbaffled_baseline_fine_dp500_u0.012374",
+      "name": "Quarter fluid domain",
+      "visible": true,
+      "kind": {
+        "MeshFile": {
+          "path": "analysis/cfd/quarter_stl/quarter_unbaffled_baseline_fluid.stl",
+          "format": "Stl",
+          "invert_mask": true,
+          "scale": 0.001,
+          "rotate_z_to_x": true,
+          "offset": [
+            0.102,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  ],
+  "boundaries": [
+    {
+      "id": "bc-inlet",
+      "name": "Inlet",
+      "target_patch": "west",
+      "kind": {
+        "VelocityInlet": {
+          "velocity": [
+            0.012374368670764583,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-outlet",
+      "name": "Outlet",
+      "target_patch": "east",
+      "kind": {
+        "PressureOutlet": {
+          "p_gauge": 0.0
+        }
+      }
+    }
+  ],
+  "wall_treatment": "NoSlip",
+  "inlet_profile": "Uniform",
+  "internal_flow": true,
+  "initial_rest": true,
+  "quarter_symmetry": true,
+  "min_tau": 0.505,
+  "omega_max": 1.995,
+  "trt": true,
+  "disable_les": false
+}
