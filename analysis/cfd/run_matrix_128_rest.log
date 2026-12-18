@@ -1,0 +1,28 @@
+[run ] prod_baffled_thick_plate_128_dp500 0.012202463256253784
+[run ] prod_baffled_baseline_128_dp500 0.010375312215475028
+[run ] prod_unbaffled_thick_plate_128_dp1500 0.020831478699275267
+[run ] prod_unbaffled_thick_plate_128_dp500 0.012027059834644532
+[run ] prod_unbaffled_baseline_128_dp1500 0.017672791519255
+[run ] prod_baffled_baseline_128_dp1500 0.017970567901592755
+[run ] prod_unbaffled_baseline_128_dp500 0.010203390940974012
+[run ] prod_baffled_thick_plate_128_dp1500 0.021135286337323915
+Traceback (most recent call last):
+  File "/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/analysis/scripts/run_cfd_128_rest.py", line 35, in <module>
+    if __name__=='__main__': main()
+  File "/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/analysis/scripts/run_cfd_128_rest.py", line 33, in main
+    list(ex.map(lambda a: run_one(*a), jobs))
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/_base.py", line 608, in result_iterator
+    yield fs.pop().result()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/_base.py", line 445, in result
+    return self.__get_result()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/_base.py", line 390, in __get_result
+    raise self._exception
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/thread.py", line 52, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/analysis/scripts/run_cfd_128_rest.py", line 33, in <lambda>
+    list(ex.map(lambda a: run_one(*a), jobs))
+  File "/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/analysis/scripts/run_cfd_128_rest.py", line 22, in run_one
+    subprocess.run([str(VORTEX),'run',str(cp),'--steps','10000','--gpu','--out',str(rd)],cwd=str(ROOT),stdout=lf,stderr=subprocess.STDOUT,check=True)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/Users/ajeet/Projects/aerodynamics/AK-Vortex/target/release/vortex', 'run', '/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/analysis/cfd/cases/prod_baffled_baseline_128_dp500.json', '--steps', '10000', '--gpu', '--out', '/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/analysis/cfd/runs/prod_baffled_baseline_128_dp500']' died with <Signals.SIGTERM: 15>.

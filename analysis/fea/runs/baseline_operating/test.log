@@ -1,0 +1,34 @@
+Loaded assembly mesh: 48148 nodes, 25148 T10 elements, 144444 DOFs
+bbox m: [-0.093,0.093] x [-0.0929992,0.0929963] x [-0.012,0.102]
+load case operating baffle_dp_pa=80000 T=0.014 baffle_z=[0.03,0.035]
+Applying pressure groups: p_upper=4.58 MPa p_plenum=4.5 MPa p_down=3.5 MPa
+--- contact iteration 1 active pairs 1812/1812 ---
+Assembling global stiffness matrix...
+  COO entries: 22640448
+  CSR non-zeros: 10205358
+  CG iterations: 1737 (converged)
+  Preconditioner: Block Jacobi
+Computing stresses...
+  Max displacement: 1.6608e-05 m
+  Max von Mises stress: 3.6348e+07 Pa
+  Solve time: 16134.1 ms
+  contact update: active=1781 changed=31 max_open(mm)=0.0 max_pen(mm)=0.0
+Done: max_disp=0.0 m, max_vm=36.3 MPa, cg_iters=1737 conv=1 solve_ms=16134.1
+       16.53 real        28.44 user         2.25 sys
+           690716672  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              321038  page reclaims
+                  88  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 106  voluntary context switches
+              192849  involuntary context switches
+        240211755539  instructions retired
+         99118525862  cycles elapsed
+          1893648544  peak memory footprint

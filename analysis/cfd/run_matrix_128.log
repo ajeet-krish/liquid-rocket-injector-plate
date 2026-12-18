@@ -1,0 +1,20 @@
+[run ] prod_unbaffled_baseline_128_dp1000 u=0.01637 omega=1.9
+[run ] prod_baffled_baseline_128_dp1000 u=0.01707 omega=1.9
+[run ] prod_unbaffled_thick_plate_128_dp1000 u=0.01904 omega=1.9
+[run ] prod_baffled_thick_plate_128_dp1000 u=0.01985 omega=1.9
+[done] prod_unbaffled_baseline_128_dp1000
+unbaffled_baseline step=10000 dp=1.2870 MPa m=1.1758 kg/s Cd=0.0769 Cd_orif=0.0771 rms=18.22% max=34.28% mass_err(in-out)=31.00% mass_err(in-ports)=10.25%
+[cal ] unbaffled_baseline dp1000=1.2870 corr=0.881
+[done] prod_baffled_thick_plate_128_dp1000
+[run ] prod_unbaffled_baseline_128_dp200 u=0.00645 omega=1.9
+baffled_thick_plate step=10000 dp=1.3231 MPa m=2.0707 kg/s Cd=0.1022 Cd_orif=0.1028 rms=11.78% max=29.89% mass_err(in-out)=29.00% mass_err(in-ports)=9.66%
+[cal ] baffled_thick_plate dp1000=1.3231 corr=0.869
+[run ] prod_baffled_thick_plate_128_dp200 u=0.00772 omega=1.9
+[done] prod_unbaffled_thick_plate_128_dp1000
+unbaffled_thick_plate step=10000 dp=1.2531 MPa m=2.0307 kg/s Cd=0.1030 Cd_orif=0.1035 rms=11.76% max=29.86% mass_err(in-out)=25.11% mass_err(in-ports)=6.39%
+[cal ] unbaffled_thick_plate dp1000=1.2531 corr=0.893
+[run ] prod_unbaffled_thick_plate_128_dp200 u=0.00761 omega=1.9
+[done] prod_baffled_baseline_128_dp1000
+baffled_baseline step=10000 dp=1.3534 MPa m=1.1956 kg/s Cd=0.0762 Cd_orif=0.0765 rms=18.19% max=34.25% mass_err(in-out)=35.20% mass_err(in-ports)=13.69%
+[cal ] baffled_baseline dp1000=1.3534 corr=0.860
+[run ] prod_baffled_baseline_128_dp200 u=0.00656 omega=1.9

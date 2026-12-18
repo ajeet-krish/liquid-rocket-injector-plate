@@ -1,0 +1,14 @@
+{
+  "local_dir": "analysis/fea/meshes/baseline_groove_local",
+  "global_run": "analysis/fea/runs/baseline_proof",
+  "load_case": "proof",
+  "nodes": 88815,
+  "tets": 46604,
+  "dofs": 266445,
+  "dirichlet_nodes": 3612,
+  "cg_iterations": 368,
+  "cg_converged": true,
+  "solve_time_ms": 9295.205875,
+  "max_displacement_m": 2.046079643e-05,
+  "max_von_mises_pa": 4303701562
+}

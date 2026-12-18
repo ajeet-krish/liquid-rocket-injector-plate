@@ -1,0 +1,70 @@
+{
+  "baseline": {
+    "operating": {
+      "center_deflection_mm": -0.01407163443476124,
+      "peak_overall_mpa": 59.51685811575222,
+      "peak_faceplate_inner_mpa": 27.807375564244875,
+      "peak_dome_r4_fillet_mpa": 59.51685811575222,
+      "peak_adapter_mpa": 23.703673259065457,
+      "peak_baffle_mpa": 18.453946065736872,
+      "local_upper_gland_fillet_mpa": 45.68490082522711,
+      "local_lower_gland_fillet_mpa": 31.99492241012762,
+      "global_min_safety_factor": 3.444402249885281,
+      "min_safety_factor_incl_local_fillets": 3.444402249885281,
+      "flange_upper_separation_mm": 0.004862299239318224,
+      "flange_upper_tilt_ptp_mm": 0.00020325318922756529,
+      "flange_lower_separation_mm": -1.2625570191093118e-06,
+      "flange_lower_tilt_ptp_mm": 1.883445490748444e-07
+    },
+    "proof": {
+      "center_deflection_mm": -0.08349678647680728,
+      "peak_overall_mpa": 139.74838680675145,
+      "peak_faceplate_inner_mpa": 139.74838680675145,
+      "peak_dome_r4_fillet_mpa": 76.235706308257,
+      "peak_adapter_mpa": 98.80942445222878,
+      "peak_baffle_mpa": 13.193727172691746,
+      "local_upper_gland_fillet_mpa": 231.803193855773,
+      "local_lower_gland_fillet_mpa": 219.92051527697865,
+      "global_min_safety_factor": 1.4669221211367582,
+      "min_safety_factor_incl_local_fillets": 0.8843709035672311,
+      "flange_upper_separation_mm": 0.013498589705235731,
+      "flange_upper_tilt_ptp_mm": 0.0006185099228783769,
+      "flange_lower_separation_mm": 8.230292243862295e-05,
+      "flange_lower_tilt_ptp_mm": 6.196669533347703e-05
+    }
+  },
+  "thick_plate": {
+    "operating": {
+      "center_deflection_mm": -0.007617546754808484,
+      "peak_overall_mpa": 60.32425008525364,
+      "peak_faceplate_inner_mpa": 17.096328840150015,
+      "peak_dome_r4_fillet_mpa": 60.32425008525364,
+      "peak_adapter_mpa": 17.98101294227191,
+      "peak_baffle_mpa": 18.53852571703788,
+      "local_upper_gland_fillet_mpa": 33.723871693968974,
+      "local_lower_gland_fillet_mpa": 19.302630025027973,
+      "global_min_safety_factor": 3.398301673212388,
+      "min_safety_factor_incl_local_fillets": 3.398301673212388,
+      "flange_upper_separation_mm": 0.004331908170547147,
+      "flange_upper_tilt_ptp_mm": 0.00019069057356380052,
+      "flange_lower_separation_mm": -8.92933669655584e-07,
+      "flange_lower_tilt_ptp_mm": 7.268381535870929e-08
+    },
+    "proof": {
+      "center_deflection_mm": -0.04462070666206285,
+      "peak_overall_mpa": 102.07668988906897,
+      "peak_faceplate_inner_mpa": 76.76844624295953,
+      "peak_dome_r4_fillet_mpa": 77.59388006684271,
+      "peak_adapter_mpa": 64.26008061737137,
+      "peak_baffle_mpa": 13.352664297188369,
+      "local_upper_gland_fillet_mpa": 159.869789504518,
+      "local_lower_gland_fillet_mpa": 139.72047270264105,
+      "global_min_safety_factor": 2.008293962341276,
+      "min_safety_factor_incl_local_fillets": 1.2822935504910176,
+      "flange_upper_separation_mm": 0.010315255227910018,
+      "flange_upper_tilt_ptp_mm": 0.0004019603736122175,
+      "flange_lower_separation_mm": -5.078135808520106e-06,
+      "flange_lower_tilt_ptp_mm": 3.42644349408647e-07
+    }
+  }
+}

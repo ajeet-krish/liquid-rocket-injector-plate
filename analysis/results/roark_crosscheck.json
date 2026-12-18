@@ -1,0 +1,36 @@
+{
+  "baseline": {
+    "operating": {
+      "p_pa": 1000000.0,
+      "w_center_clamped_mm": 0.004175478481548057,
+      "w_center_simply_supported_mm": 0.017023104578619004,
+      "sigma_edge_clamped_mpa": 13.77551020408163,
+      "sigma_center_clamped_mpa": 8.954081632653061
+    },
+    "proof": {
+      "p_pa": 6000000.0,
+      "w_center_clamped_mm": 0.025052870889288353,
+      "w_center_simply_supported_mm": 0.10213862747171404,
+      "sigma_edge_clamped_mpa": 82.65306122448979,
+      "sigma_center_clamped_mpa": 53.724489795918366
+    },
+    "porosity": 0.026677777777777776
+  },
+  "thick_plate": {
+    "operating": {
+      "p_pa": 1000000.0,
+      "w_center_clamped_mm": 0.001964594127806563,
+      "w_center_simply_supported_mm": 0.008009499136442142,
+      "sigma_edge_clamped_mpa": 8.333333333333334,
+      "sigma_center_clamped_mpa": 5.416666666666668
+    },
+    "proof": {
+      "p_pa": 6000000.0,
+      "w_center_clamped_mm": 0.01178756476683938,
+      "w_center_simply_supported_mm": 0.04805699481865285,
+      "sigma_edge_clamped_mpa": 50.00000000000001,
+      "sigma_center_clamped_mpa": 32.500000000000014
+    },
+    "porosity": 0.03484444444444445
+  }
+}

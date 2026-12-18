@@ -1,0 +1,30 @@
+{
+  "baseline_proof": {
+    "coarse_3712_tets": {
+      "upper_mpa": 138.1,
+      "lower_mpa": 132.6
+    },
+    "production_mid_46604_tets": {
+      "upper_mpa": 231.8,
+      "lower_mpa": 219.9
+    },
+    "fine_17943_tets": {
+      "upper_mpa": 208.6,
+      "lower_mpa": 221.8
+    },
+    "note": "two independent local refinements bracket upper fillet peak 209 to 232 MPa (SF 0.88 to 0.98); baseline proof is marginal at/near yield at the R0.4 upper gland fillet."
+  },
+  "thick_plate_proof": {
+    "production_mid_47115_tets": {
+      "upper_mpa": 159.9,
+      "lower_mpa": 139.7,
+      "sf_upper": 1.28
+    },
+    "fine_18102_tets": {
+      "upper_mpa": 149.3,
+      "lower_mpa": 134.4,
+      "sf_upper": 1.37
+    },
+    "note": "thick plate gland fillet peak 149 to 160 MPa (SF 1.28 to 1.37)."
+  }
+}

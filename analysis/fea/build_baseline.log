@@ -1,0 +1,1665 @@
+Info    :  - Label 'Shapes/rocket_injector_baseline_solids/=>[0:1:1:2]/COMPOUND' (3D)
+Info    :  - Label 'Shapes/rocket_injector_baseline_solids/=>[0:1:1:3]/SOLID' (3D)
+Info    :  - Color (0.705882, 0.721569, 0.741176) (3D & Surfaces)
+Info    :  - Label 'Shapes/rocket_injector_baseline_solids/=>[0:1:1:4]/SOLID' (3D)
+Info    :  - Color (0.705882, 0.721569, 0.741176) (3D & Surfaces)
+Info    :  - Label 'Shapes/COMPOUND' (3D)
+Info    :  - Color (0.705882, 0.721569, 0.741176) (3D & Surfaces)
+Info    :  - Label 'Shapes/COMPOUND' (3D)
+Info    :  - Color (0.705882, 0.721569, 0.741176) (3D & Surfaces)
+Info    :  - Label 'Shapes/COMPOUND' (3D)
+Info    :  - Color (0.145098, 0.156863, 0.172549) (3D & Surfaces)
+Info    :  - Label 'Shapes/COMPOUND' (3D)
+Info    :  - Color (0.145098, 0.156863, 0.172549) (3D & Surfaces)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (2D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/COMPOUND' (1D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (2D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    :  - Label 'Shapes/SOLID' (1D)
+Info    : Meshing 1D...
+Info    : [  0%] Meshing curve 1 (Circle)
+Info    : [ 10%] Meshing curve 2 (BSpline)
+Info    : [ 10%] Meshing curve 3 (Circle)
+Info    : [ 10%] Meshing curve 4 (Line)
+Info    : [ 10%] Meshing curve 5 (Circle)
+Info    : [ 10%] Meshing curve 6 (Circle)
+Info    : [ 10%] Meshing curve 7 (Circle)
+Info    : [ 10%] Meshing curve 8 (Circle)
+Info    : [ 10%] Meshing curve 9 (Circle)
+Info    : [ 10%] Meshing curve 10 (Circle)
+Info    : [ 10%] Meshing curve 11 (Circle)
+Info    : [ 10%] Meshing curve 12 (Circle)
+Info    : [ 10%] Meshing curve 13 (Circle)
+Info    : [ 10%] Meshing curve 14 (Circle)
+Info    : [ 10%] Meshing curve 15 (Circle)
+Info    : [ 10%] Meshing curve 16 (Circle)
+Info    : [ 10%] Meshing curve 17 (Circle)
+Info    : [ 10%] Meshing curve 18 (Circle)
+Info    : [ 10%] Meshing curve 19 (Line)
+Info    : [ 10%] Meshing curve 20 (Circle)
+Info    : [ 10%] Meshing curve 21 (Line)
+Info    : [ 10%] Meshing curve 22 (Circle)
+Info    : [ 10%] Meshing curve 23 (Line)
+Info    : [ 10%] Meshing curve 24 (Circle)
+Info    : [ 10%] Meshing curve 25 (Line)
+Info    : [ 10%] Meshing curve 26 (Circle)
+Info    : [ 10%] Meshing curve 27 (Line)
+Info    : [ 10%] Meshing curve 28 (Circle)
+Info    : [ 10%] Meshing curve 29 (Line)
+Info    : [ 10%] Meshing curve 30 (Circle)
+Info    : [ 10%] Meshing curve 31 (Line)
+Info    : [ 10%] Meshing curve 32 (Circle)
+Info    : [ 10%] Meshing curve 33 (Line)
+Info    : [ 20%] Meshing curve 34 (Circle)
+Info    : [ 20%] Meshing curve 35 (Line)
+Info    : [ 20%] Meshing curve 36 (Circle)
+Info    : [ 20%] Meshing curve 37 (Line)
+Info    : [ 20%] Meshing curve 38 (Circle)
+Info    : [ 20%] Meshing curve 39 (Line)
+Info    : [ 20%] Meshing curve 40 (Circle)
+Info    : [ 20%] Meshing curve 41 (Line)
+Info    : [ 20%] Meshing curve 42 (Circle)
+Info    : [ 20%] Meshing curve 43 (Circle)
+Info    : [ 20%] Meshing curve 44 (Circle)
+Info    : [ 20%] Meshing curve 45 (Circle)
+Info    : [ 20%] Meshing curve 46 (Circle)
+Info    : [ 20%] Meshing curve 47 (Circle)
+Info    : [ 20%] Meshing curve 48 (Circle)
+Info    : [ 20%] Meshing curve 49 (Line)
+Info    : [ 20%] Meshing curve 50 (Line)
+Info    : [ 20%] Meshing curve 51 (Circle)
+Info    : [ 20%] Meshing curve 52 (BSpline)
+Info    : [ 20%] Meshing curve 53 (Circle)
+Info    : [ 20%] Meshing curve 54 (Line)
+Info    : [ 20%] Meshing curve 55 (Circle)
+Info    : [ 20%] Meshing curve 56 (Circle)
+Info    : [ 20%] Meshing curve 57 (Circle)
+Info    : [ 20%] Meshing curve 58 (Circle)
+Info    : [ 20%] Meshing curve 59 (Circle)
+Info    : [ 20%] Meshing curve 60 (Circle)
+Info    : [ 20%] Meshing curve 61 (Circle)
+Info    : [ 20%] Meshing curve 62 (Circle)
+Info    : [ 20%] Meshing curve 63 (Circle)
+Info    : [ 20%] Meshing curve 64 (Circle)
+Info    : [ 20%] Meshing curve 65 (Circle)
+Info    : [ 20%] Meshing curve 66 (Circle)
+Info    : [ 30%] Meshing curve 67 (Circle)
+Info    : [ 30%] Meshing curve 68 (Circle)
+Info    : [ 30%] Meshing curve 69 (BSpline)
+Info    : [ 30%] Meshing curve 70 (Circle)
+Info    : [ 30%] Meshing curve 71 (Line)
+Info    : [ 30%] Meshing curve 72 (Circle)
+Info    : [ 30%] Meshing curve 73 (BSpline)
+Info    : [ 30%] Meshing curve 74 (BSpline)
+Info    : [ 30%] Meshing curve 75 (BSpline)
+Info    : [ 30%] Meshing curve 76 (BSpline)
+Info    : [ 30%] Meshing curve 77 (Line)
+Info    : [ 30%] Meshing curve 78 (Circle)
+Info    : [ 30%] Meshing curve 79 (Line)
+Info    : [ 30%] Meshing curve 80 (Circle)
+Info    : [ 30%] Meshing curve 81 (BSpline)
+Info    : [ 30%] Meshing curve 82 (BSpline)
+Info    : [ 30%] Meshing curve 83 (BSpline)
+Info    : [ 30%] Meshing curve 84 (BSpline)
+Info    : [ 30%] Meshing curve 85 (BSpline)
+Info    : [ 30%] Meshing curve 86 (Line)
+Info    : [ 30%] Meshing curve 87 (Circle)
+Info    : [ 30%] Meshing curve 88 (Circle)
+Info    : [ 30%] Meshing curve 89 (Line)
+Info    : [ 30%] Meshing curve 90 (BSpline)
+Info    : [ 30%] Meshing curve 91 (Line)
+Info    : [ 30%] Meshing curve 92 (Circle)
+Info    : [ 30%] Meshing curve 93 (Line)
+Info    : [ 30%] Meshing curve 94 (Circle)
+Info    : [ 30%] Meshing curve 95 (Line)
+Info    : [ 30%] Meshing curve 96 (Circle)
+Info    : [ 30%] Meshing curve 97 (Line)
+Info    : [ 30%] Meshing curve 98 (Circle)
+Info    : [ 30%] Meshing curve 99 (Line)
+Info    : [ 40%] Meshing curve 100 (Circle)
+Info    : [ 40%] Meshing curve 101 (Line)
+Info    : [ 40%] Meshing curve 102 (Circle)
+Info    : [ 40%] Meshing curve 103 (Line)
+Info    : [ 40%] Meshing curve 104 (Circle)
+Info    : [ 40%] Meshing curve 105 (Line)
+Info    : [ 40%] Meshing curve 106 (Circle)
+Info    : [ 40%] Meshing curve 107 (Line)
+Info    : [ 40%] Meshing curve 108 (Circle)
+Info    : [ 40%] Meshing curve 109 (Line)
+Info    : [ 40%] Meshing curve 110 (Circle)
+Info    : [ 40%] Meshing curve 111 (Line)
+Info    : [ 40%] Meshing curve 112 (Circle)
+Info    : [ 40%] Meshing curve 113 (Circle)
+Info    : [ 40%] Meshing curve 114 (Circle)
+Info    : [ 40%] Meshing curve 115 (Line)
+Info    : [ 40%] Meshing curve 116 (Circle)
+Info    : [ 40%] Meshing curve 117 (Circle)
+Info    : [ 40%] Meshing curve 118 (Circle)
+Info    : [ 40%] Meshing curve 119 (Circle)
+Info    : [ 40%] Meshing curve 120 (Circle)
+Info    : [ 40%] Meshing curve 121 (Circle)
+Info    : [ 40%] Meshing curve 122 (Line)
+Info    : [ 40%] Meshing curve 123 (Line)
+Info    : [ 40%] Meshing curve 124 (Circle)
+Info    : [ 40%] Meshing curve 125 (Circle)
+Info    : [ 40%] Meshing curve 126 (Circle)
+Info    : [ 40%] Meshing curve 127 (Circle)
+Info    : [ 40%] Meshing curve 128 (Circle)
+Info    : [ 40%] Meshing curve 129 (Circle)
+Info    : [ 40%] Meshing curve 130 (Circle)
+Info    : [ 40%] Meshing curve 131 (Circle)
+Info    : [ 50%] Meshing curve 132 (Circle)
+Info    : [ 50%] Meshing curve 133 (Circle)
+Info    : [ 50%] Meshing curve 134 (Circle)
+Info    : [ 50%] Meshing curve 135 (Circle)
+Info    : [ 50%] Meshing curve 136 (Circle)
+Info    : [ 50%] Meshing curve 137 (Circle)
+Info    : [ 50%] Meshing curve 138 (Circle)
+Info    : [ 50%] Meshing curve 139 (Circle)
+Info    : [ 50%] Meshing curve 140 (Circle)
+Info    : [ 50%] Meshing curve 141 (Circle)
+Info    : [ 50%] Meshing curve 142 (Circle)
+Info    : [ 50%] Meshing curve 143 (Circle)
+Info    : [ 50%] Meshing curve 144 (Circle)
+Info    : [ 50%] Meshing curve 145 (Circle)
+Info    : [ 50%] Meshing curve 146 (Circle)
+Info    : [ 50%] Meshing curve 147 (Circle)
+Info    : [ 50%] Meshing curve 148 (Line)
+Info    : [ 50%] Meshing curve 149 (Line)
+Info    : [ 50%] Meshing curve 150 (Line)
+Info    : [ 50%] Meshing curve 151 (Line)
+Info    : [ 50%] Meshing curve 152 (Line)
+Info    : [ 50%] Meshing curve 153 (Line)
+Info    : [ 50%] Meshing curve 154 (Line)
+Info    : [ 50%] Meshing curve 155 (Line)
+Info    : [ 50%] Meshing curve 156 (Line)
+Info    : [ 50%] Meshing curve 157 (Line)
+Info    : [ 50%] Meshing curve 158 (Line)
+Info    : [ 50%] Meshing curve 159 (Line)
+Info    : [ 50%] Meshing curve 160 (TrimmedCurve)
+Info    : [ 50%] Meshing curve 161 (Circle)
+Info    : [ 50%] Meshing curve 162 (Circle)
+Info    : [ 50%] Meshing curve 163 (TrimmedCurve)
+Info    : [ 50%] Meshing curve 164 (Circle)
+Info    : [ 60%] Meshing curve 165 (Circle)
+Info    : [ 60%] Meshing curve 166 (Circle)
+Info    : [ 60%] Meshing curve 167 (Circle)
+Info    : [ 60%] Meshing curve 168 (Circle)
+Info    : [ 60%] Meshing curve 169 (Circle)
+Info    : [ 60%] Meshing curve 170 (Circle)
+Info    : [ 60%] Meshing curve 171 (Circle)
+Info    : [ 60%] Meshing curve 172 (Circle)
+Info    : [ 60%] Meshing curve 173 (Circle)
+Info    : [ 60%] Meshing curve 174 (Circle)
+Info    : [ 60%] Meshing curve 175 (Circle)
+Info    : [ 60%] Meshing curve 176 (Circle)
+Info    : [ 60%] Meshing curve 177 (Circle)
+Info    : [ 60%] Meshing curve 178 (Circle)
+Info    : [ 60%] Meshing curve 179 (Circle)
+Info    : [ 60%] Meshing curve 180 (Circle)
+Info    : [ 60%] Meshing curve 181 (Circle)
+Info    : [ 60%] Meshing curve 182 (Circle)
+Info    : [ 60%] Meshing curve 183 (Circle)
+Info    : [ 60%] Meshing curve 184 (Circle)
+Info    : [ 60%] Meshing curve 185 (Circle)
+Info    : [ 60%] Meshing curve 186 (Circle)
+Info    : [ 60%] Meshing curve 187 (Circle)
+Info    : [ 60%] Meshing curve 188 (Circle)
+Info    : [ 60%] Meshing curve 189 (Circle)
+Info    : [ 60%] Meshing curve 190 (Circle)
+Info    : [ 60%] Meshing curve 191 (Circle)
+Info    : [ 60%] Meshing curve 192 (Circle)
+Info    : [ 60%] Meshing curve 193 (Circle)
+Info    : [ 60%] Meshing curve 194 (Circle)
+Info    : [ 60%] Meshing curve 195 (Circle)
+Info    : [ 60%] Meshing curve 196 (Circle)
+Info    : [ 60%] Meshing curve 197 (Circle)
+Info    : [ 70%] Meshing curve 198 (Circle)
+Info    : [ 70%] Meshing curve 199 (Circle)
+Info    : [ 70%] Meshing curve 200 (Circle)
+Info    : [ 70%] Meshing curve 201 (Circle)
+Info    : [ 70%] Meshing curve 202 (Circle)
+Info    : [ 70%] Meshing curve 203 (Circle)
+Info    : [ 70%] Meshing curve 204 (Circle)
+Info    : [ 70%] Meshing curve 205 (Circle)
+Info    : [ 70%] Meshing curve 206 (Circle)
+Info    : [ 70%] Meshing curve 207 (Circle)
+Info    : [ 70%] Meshing curve 208 (Circle)
+Info    : [ 70%] Meshing curve 209 (Circle)
+Info    : [ 70%] Meshing curve 210 (Circle)
+Info    : [ 70%] Meshing curve 211 (Circle)
+Info    : [ 70%] Meshing curve 212 (Circle)
+Info    : [ 70%] Meshing curve 213 (TrimmedCurve)
+Info    : [ 70%] Meshing curve 214 (Circle)
+Info    : [ 70%] Meshing curve 215 (Circle)
+Info    : [ 70%] Meshing curve 216 (Circle)
+Info    : [ 70%] Meshing curve 217 (Circle)
+Info    : [ 70%] Meshing curve 218 (Circle)
+Info    : [ 70%] Meshing curve 219 (Circle)
+Info    : [ 70%] Meshing curve 220 (Circle)
+Info    : [ 70%] Meshing curve 221 (Circle)
+Info    : [ 70%] Meshing curve 222 (Circle)
+Info    : [ 70%] Meshing curve 223 (Circle)
+Info    : [ 70%] Meshing curve 224 (Circle)
+Info    : [ 70%] Meshing curve 225 (Circle)
+Info    : [ 70%] Meshing curve 226 (Circle)
+Info    : [ 70%] Meshing curve 227 (Circle)
+Info    : [ 70%] Meshing curve 228 (Circle)
+Info    : [ 70%] Meshing curve 229 (Circle)
+Info    : [ 80%] Meshing curve 230 (Circle)
+Info    : [ 80%] Meshing curve 231 (Circle)
+Info    : [ 80%] Meshing curve 232 (Circle)
+Info    : [ 80%] Meshing curve 233 (Circle)
+Info    : [ 80%] Meshing curve 234 (Circle)
+Info    : [ 80%] Meshing curve 235 (Circle)
+Info    : [ 80%] Meshing curve 236 (Circle)
+Info    : [ 80%] Meshing curve 237 (Circle)
+Info    : [ 80%] Meshing curve 238 (Circle)
+Info    : [ 80%] Meshing curve 239 (Circle)
+Info    : [ 80%] Meshing curve 240 (Circle)
+Info    : [ 80%] Meshing curve 241 (Circle)
+Info    : [ 80%] Meshing curve 242 (Circle)
+Info    : [ 80%] Meshing curve 243 (Circle)
+Info    : [ 80%] Meshing curve 244 (Circle)
+Info    : [ 80%] Meshing curve 245 (Circle)
+Info    : [ 80%] Meshing curve 246 (Circle)
+Info    : [ 80%] Meshing curve 247 (Circle)
+Info    : [ 80%] Meshing curve 248 (Circle)
+Info    : [ 80%] Meshing curve 249 (Circle)
+Info    : [ 80%] Meshing curve 250 (Circle)
+Info    : [ 80%] Meshing curve 251 (Circle)
+Info    : [ 80%] Meshing curve 252 (Circle)
+Info    : [ 80%] Meshing curve 253 (Circle)
+Info    : [ 80%] Meshing curve 254 (Circle)
+Info    : [ 80%] Meshing curve 255 (Circle)
+Info    : [ 80%] Meshing curve 256 (Circle)
+Info    : [ 80%] Meshing curve 257 (Circle)
+Info    : [ 80%] Meshing curve 258 (Circle)
+Info    : [ 80%] Meshing curve 259 (Circle)
+Info    : [ 80%] Meshing curve 260 (Circle)
+Info    : [ 80%] Meshing curve 261 (Circle)
+Info    : [ 80%] Meshing curve 262 (Circle)
+Info    : [ 90%] Meshing curve 263 (Circle)
+Info    : [ 90%] Meshing curve 264 (TrimmedCurve)
+Info    : [ 90%] Meshing curve 265 (Circle)
+Info    : [ 90%] Meshing curve 266 (TrimmedCurve)
+Info    : [ 90%] Meshing curve 267 (Line)
+Info    : [ 90%] Meshing curve 268 (TrimmedCurve)
+Info    : [ 90%] Meshing curve 269 (TrimmedCurve)
+Info    : [ 90%] Meshing curve 270 (TrimmedCurve)
+Info    : [ 90%] Meshing curve 271 (TrimmedCurve)
+Info    : [ 90%] Meshing curve 272 (TrimmedCurve)
+Info    : [ 90%] Meshing curve 273 (TrimmedCurve)
+Info    : [ 90%] Meshing curve 274 (TrimmedCurve)
+Info    : [ 90%] Meshing curve 275 (TrimmedCurve)
+Info    : [ 90%] Meshing curve 276 (TrimmedCurve)
+Info    : [ 90%] Meshing curve 277 (TrimmedCurve)
+Info    : [ 90%] Meshing curve 278 (TrimmedCurve)
+Info    : [ 90%] Meshing curve 279 (TrimmedCurve)
+Info    : [ 90%] Meshing curve 280 (TrimmedCurve)
+Info    : [ 90%] Meshing curve 281 (TrimmedCurve)
+Info    : [ 90%] Meshing curve 282 (TrimmedCurve)
+Info    : [ 90%] Meshing curve 283 (TrimmedCurve)
+Info    : [ 90%] Meshing curve 284 (TrimmedCurve)
+Info    : [ 90%] Meshing curve 285 (TrimmedCurve)
+Info    : [ 90%] Meshing curve 286 (TrimmedCurve)
+Info    : [ 90%] Meshing curve 287 (TrimmedCurve)
+Info    : [ 90%] Meshing curve 288 (TrimmedCurve)
+Info    : [ 90%] Meshing curve 289 (TrimmedCurve)
+Info    : [ 90%] Meshing curve 290 (TrimmedCurve)
+Info    : [ 90%] Meshing curve 291 (TrimmedCurve)
+Info    : [ 90%] Meshing curve 292 (TrimmedCurve)
+Info    : [ 90%] Meshing curve 293 (TrimmedCurve)
+Info    : [ 90%] Meshing curve 294 (TrimmedCurve)
+Info    : [ 90%] Meshing curve 295 (TrimmedCurve)
+Info    : [100%] Meshing curve 296 (TrimmedCurve)
+Info    : [100%] Meshing curve 297 (TrimmedCurve)
+Info    : [100%] Meshing curve 298 (TrimmedCurve)
+Info    : [100%] Meshing curve 299 (TrimmedCurve)
+Info    : [100%] Meshing curve 300 (TrimmedCurve)
+Info    : [100%] Meshing curve 301 (TrimmedCurve)
+Info    : [100%] Meshing curve 302 (TrimmedCurve)
+Info    : [100%] Meshing curve 303 (TrimmedCurve)
+Info    : [100%] Meshing curve 304 (TrimmedCurve)
+Info    : [100%] Meshing curve 305 (TrimmedCurve)
+Info    : [100%] Meshing curve 306 (TrimmedCurve)
+Info    : [100%] Meshing curve 307 (TrimmedCurve)
+Info    : [100%] Meshing curve 308 (TrimmedCurve)
+Info    : [100%] Meshing curve 309 (TrimmedCurve)
+Info    : [100%] Meshing curve 310 (TrimmedCurve)
+Info    : [100%] Meshing curve 311 (TrimmedCurve)
+Info    : [100%] Meshing curve 312 (TrimmedCurve)
+Info    : [100%] Meshing curve 313 (TrimmedCurve)
+Info    : [100%] Meshing curve 314 (TrimmedCurve)
+Info    : [100%] Meshing curve 315 (TrimmedCurve)
+Info    : [100%] Meshing curve 316 (Line)
+Info    : [100%] Meshing curve 317 (Line)
+Info    : [100%] Meshing curve 318 (Line)
+Info    : [100%] Meshing curve 319 (Line)
+Info    : [100%] Meshing curve 320 (Line)
+Info    : [100%] Meshing curve 321 (Line)
+Info    : [100%] Meshing curve 322 (Line)
+Info    : [100%] Meshing curve 323 (Line)
+Info    : [100%] Meshing curve 324 (Line)
+Info    : [100%] Meshing curve 325 (Line)
+Info    : [100%] Meshing curve 326 (Line)
+Info    : [100%] Meshing curve 327 (Line)
+Info    : Done meshing 1D (Wall 4.32168s, CPU 3.98265s)
+Info    : Meshing 2D...
+Info    : [  0%] Meshing surface 1 (Torus, Frontal-Delaunay)
+Info    : [ 10%] Meshing surface 2 (Cylinder, Frontal-Delaunay)
+Info    : [ 10%] Meshing surface 3 (Plane, Frontal-Delaunay)
+Info    : [ 10%] Meshing surface 4 (Cylinder, Frontal-Delaunay)
+Info    : [ 10%] Meshing surface 5 (Cylinder, Frontal-Delaunay)
+Info    : [ 10%] Meshing surface 6 (Cylinder, Frontal-Delaunay)
+Info    : [ 10%] Meshing surface 7 (Cylinder, Frontal-Delaunay)
+Info    : [ 10%] Meshing surface 8 (Cylinder, Frontal-Delaunay)
+Info    : [ 10%] Meshing surface 9 (Cylinder, Frontal-Delaunay)
+Info    : [ 10%] Meshing surface 10 (Cylinder, Frontal-Delaunay)
+Info    : [ 10%] Meshing surface 11 (Cylinder, Frontal-Delaunay)
+Info    : [ 10%] Meshing surface 12 (Cylinder, Frontal-Delaunay)
+Info    : [ 10%] Meshing surface 13 (Cylinder, Frontal-Delaunay)
+Info    : [ 10%] Meshing surface 14 (Cylinder, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 15 (Cylinder, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 16 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 17 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 18 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 19 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 20 (Cylinder, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 21 (Cylinder, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 22 (Torus, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 23 (Cylinder, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 24 (Plane, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 25 (Torus, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 26 (Cylinder, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 27 (BSpline surface, Frontal-Delaunay)
+Info    : [ 20%] Meshing surface 28 (BSpline surface, Frontal-Delaunay)
+Info    : [ 30%] Meshing surface 29 (Cylinder, Frontal-Delaunay)
+Info    : [ 30%] Meshing surface 30 (Cylinder, Frontal-Delaunay)
+Info    : [ 30%] Meshing surface 31 (BSpline surface, Frontal-Delaunay)
+Info    : [ 30%] Meshing surface 32 (BSpline surface, Frontal-Delaunay)
+Info    : [ 30%] Meshing surface 33 (Cylinder, Frontal-Delaunay)
+Info    : [ 30%] Meshing surface 34 (Cylinder, Frontal-Delaunay)
+Info    : [ 30%] Meshing surface 35 (Plane, Frontal-Delaunay)
+Info    : [ 30%] Meshing surface 36 (Cylinder, Frontal-Delaunay)
+Info    : [ 30%] Meshing surface 37 (Cylinder, Frontal-Delaunay)
+Info    : [ 30%] Meshing surface 38 (Cylinder, Frontal-Delaunay)
+Info    : [ 30%] Meshing surface 39 (Cylinder, Frontal-Delaunay)
+Info    : [ 30%] Meshing surface 40 (Cylinder, Frontal-Delaunay)
+Info    : [ 30%] Meshing surface 41 (Cylinder, Frontal-Delaunay)
+Info    : [ 30%] Meshing surface 42 (Cylinder, Frontal-Delaunay)
+Info    : [ 40%] Meshing surface 43 (Cylinder, Frontal-Delaunay)
+Info    : [ 40%] Meshing surface 44 (Cylinder, Frontal-Delaunay)
+Info    : [ 40%] Meshing surface 45 (Cylinder, Frontal-Delaunay)
+Info    : [ 40%] Meshing surface 46 (Cylinder, Frontal-Delaunay)
+Info    : [ 40%] Meshing surface 47 (Plane, Frontal-Delaunay)
+Info    : [ 40%] Meshing surface 48 (Plane, Frontal-Delaunay)
+Info    : [ 40%] Meshing surface 49 (Cylinder, Frontal-Delaunay)
+Info    : [ 40%] Meshing surface 50 (Plane, Frontal-Delaunay)
+Info    : [ 40%] Meshing surface 51 (Plane, Frontal-Delaunay)
+Info    : [ 40%] Meshing surface 52 (Plane, Frontal-Delaunay)
+Info    : [ 40%] Meshing surface 53 (Plane, Frontal-Delaunay)
+Info    : [ 40%] Meshing surface 54 (Cylinder, Frontal-Delaunay)
+Info    : [ 40%] Meshing surface 55 (Cylinder, Frontal-Delaunay)
+Info    : [ 40%] Meshing surface 56 (Plane, Frontal-Delaunay)
+Info    : [ 50%] Meshing surface 57 (Plane, Frontal-Delaunay)
+Info    : [ 50%] Meshing surface 58 (Cylinder, Frontal-Delaunay)
+Info    : [ 50%] Meshing surface 59 (Cylinder, Frontal-Delaunay)
+Info    : [ 50%] Meshing surface 60 (Cylinder, Frontal-Delaunay)
+Info    : [ 50%] Meshing surface 61 (Cylinder, Frontal-Delaunay)
+Info    : [ 50%] Meshing surface 62 (Cylinder, Frontal-Delaunay)
+Info    : [ 50%] Meshing surface 63 (Cylinder, Frontal-Delaunay)
+Info    : [ 50%] Meshing surface 64 (Cylinder, Frontal-Delaunay)
+Info    : [ 50%] Meshing surface 65 (Cylinder, Frontal-Delaunay)
+Info    : [ 50%] Meshing surface 66 (Cylinder, Frontal-Delaunay)
+Info    : [ 50%] Meshing surface 67 (Cylinder, Frontal-Delaunay)
+Info    : [ 50%] Meshing surface 68 (Cylinder, Frontal-Delaunay)
+Info    : [ 50%] Meshing surface 69 (Cylinder, Frontal-Delaunay)
+Info    : [ 50%] Meshing surface 70 (Cylinder, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 71 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 72 (Cylinder, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 73 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 74 (Cylinder, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 75 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 76 (Cylinder, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 77 (Plane, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 78 (Cylinder, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 79 (Cylinder, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 80 (Cylinder, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 81 (Cylinder, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 82 (Cylinder, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 83 (Cylinder, Frontal-Delaunay)
+Info    : [ 60%] Meshing surface 84 (Cylinder, Frontal-Delaunay)
+Info    : [ 70%] Meshing surface 85 (Cylinder, Frontal-Delaunay)
+Info    : [ 70%] Meshing surface 86 (Cylinder, Frontal-Delaunay)
+Info    : [ 70%] Meshing surface 87 (Cylinder, Frontal-Delaunay)
+Info    : [ 70%] Meshing surface 88 (Cylinder, Frontal-Delaunay)
+Info    : [ 70%] Meshing surface 89 (Cylinder, Frontal-Delaunay)
+Info    : [ 70%] Meshing surface 90 (Cylinder, Frontal-Delaunay)
+Info    : [ 70%] Meshing surface 91 (Cylinder, Frontal-Delaunay)
+Info    : [ 70%] Meshing surface 92 (Cylinder, Frontal-Delaunay)
+Info    : [ 70%] Meshing surface 93 (Cylinder, Frontal-Delaunay)
+Info    : [ 70%] Meshing surface 94 (Cylinder, Frontal-Delaunay)
+Info    : [ 70%] Meshing surface 95 (Cylinder, Frontal-Delaunay)
+Info    : [ 70%] Meshing surface 96 (Cylinder, Frontal-Delaunay)
+Info    : [ 70%] Meshing surface 97 (Cylinder, Frontal-Delaunay)
+Info    : [ 70%] Meshing surface 98 (Cylinder, Frontal-Delaunay)
+Info    : [ 80%] Meshing surface 99 (Cylinder, Frontal-Delaunay)
+Info    : [ 80%] Meshing surface 100 (Cylinder, Frontal-Delaunay)
+Info    : [ 80%] Meshing surface 101 (Cylinder, Frontal-Delaunay)
+Info    : [ 80%] Meshing surface 102 (Cylinder, Frontal-Delaunay)
+Info    : [ 80%] Meshing surface 103 (Cylinder, Frontal-Delaunay)
+Info    : [ 80%] Meshing surface 104 (Cylinder, Frontal-Delaunay)
+Info    : [ 80%] Meshing surface 105 (Cylinder, Frontal-Delaunay)
+Info    : [ 80%] Meshing surface 106 (Cylinder, Frontal-Delaunay)
+Info    : [ 80%] Meshing surface 107 (Cylinder, Frontal-Delaunay)
+Info    : [ 80%] Meshing surface 108 (Cylinder, Frontal-Delaunay)
+Info    : [ 80%] Meshing surface 109 (Cylinder, Frontal-Delaunay)
+Info    : [ 80%] Meshing surface 110 (Cylinder, Frontal-Delaunay)
+Info    : [ 80%] Meshing surface 111 (Cylinder, Frontal-Delaunay)
+Info    : [ 80%] Meshing surface 112 (Cylinder, Frontal-Delaunay)
+Info    : [ 90%] Meshing surface 113 (Cylinder, Frontal-Delaunay)
+Info    : [ 90%] Meshing surface 114 (Cylinder, Frontal-Delaunay)
+Info    : [ 90%] Meshing surface 115 (Cylinder, Frontal-Delaunay)
+Info    : [ 90%] Meshing surface 116 (Cylinder, Frontal-Delaunay)
+Info    : [ 90%] Meshing surface 117 (Cylinder, Frontal-Delaunay)
+Info    : [ 90%] Meshing surface 118 (Cylinder, Frontal-Delaunay)
+Info    : [ 90%] Meshing surface 119 (Cylinder, Frontal-Delaunay)
+Info    : [ 90%] Meshing surface 120 (Cylinder, Frontal-Delaunay)
+Info    : [ 90%] Meshing surface 121 (Cylinder, Frontal-Delaunay)
+Info    : [ 90%] Meshing surface 122 (Cylinder, Frontal-Delaunay)
+Info    : [ 90%] Meshing surface 123 (Cylinder, Frontal-Delaunay)
+Info    : [ 90%] Meshing surface 124 (Cylinder, Frontal-Delaunay)
+Info    : [ 90%] Meshing surface 125 (Cylinder, Frontal-Delaunay)
+Info    : [ 90%] Meshing surface 126 (Cylinder, Frontal-Delaunay)
+Info    : [100%] Meshing surface 127 (Cylinder, Frontal-Delaunay)
+Info    : [100%] Meshing surface 128 (Cylinder, Frontal-Delaunay)
+Info    : [100%] Meshing surface 129 (Cylinder, Frontal-Delaunay)
+Info    : [100%] Meshing surface 130 (Cylinder, Frontal-Delaunay)
+Info    : [100%] Meshing surface 131 (Cylinder, Frontal-Delaunay)
+Info    : [100%] Meshing surface 132 (Cylinder, Frontal-Delaunay)
+Info    : [100%] Meshing surface 133 (Cylinder, Frontal-Delaunay)
+Info    : [100%] Meshing surface 134 (Cylinder, Frontal-Delaunay)
+Info    : [100%] Meshing surface 135 (Cylinder, Frontal-Delaunay)
+Info    : [100%] Meshing surface 136 (Cylinder, Frontal-Delaunay)
+Info    : [100%] Meshing surface 137 (Cylinder, Frontal-Delaunay)
+Info    : [100%] Meshing surface 138 (Cylinder, Frontal-Delaunay)
+Info    : [100%] Meshing surface 139 (Cylinder, Frontal-Delaunay)
+Info    : Done meshing 2D (Wall 0.533762s, CPU 0.433759s)
+Info    : Meshing 3D...
+Info    : 3D Meshing 4 volumes with 1 connected component
+Info    : Tetrahedrizing 6734 nodes...
+Info    : Done tetrahedrizing 6742 nodes (Wall 0.0506241s, CPU 0.04804s)
+Info    : Reconstructing mesh...
+Info    :  - Creating surface mesh
+Info    :  - Identifying boundary edges
+Info    :  - Recovering boundary
+Info    : Done reconstructing mesh (Wall 0.112211s, CPU 0.105709s)
+Info    : Found volume 2
+Info    : Found volume 6
+Info    : Found volume 1
+Info    : Found volume 5
+Info    : Found void region
+Info    : Found void region
+Info    : It. 0 - 0 nodes created - worst tet radius 11.5414 (nodes removed 0 0)
+Info    : It. 500 - 376 nodes created - worst tet radius 1.15192 (nodes removed 10 114)
+Info    : 3D refinement terminated (7274 nodes total):
+Info    :  - 65 Delaunay cavities modified for star shapeness
+Info    :  - 213 nodes could not be inserted
+Info    :  - 26485 tetrahedra created in 0.127038 sec. (208480 tets/s)
+Info    : 82 node relocations
+Info    : Done meshing 3D (Wall 0.408346s, CPU 0.335545s)
+Info    : Optimizing mesh...
+Info    : Optimizing volume 1
+Info    : Optimization starts (volume = 184909) with worst = 0.0032313 / average = 0.53429:
+Info    : 0.00 < quality < 0.10 :        47 elements
+Info    : 0.10 < quality < 0.20 :       182 elements
+Info    : 0.20 < quality < 0.30 :       210 elements
+Info    : 0.30 < quality < 0.40 :       160 elements
+Info    : 0.40 < quality < 0.50 :       232 elements
+Info    : 0.50 < quality < 0.60 :       305 elements
+Info    : 0.60 < quality < 0.70 :       305 elements
+Info    : 0.70 < quality < 0.80 :       320 elements
+Info    : 0.80 < quality < 0.90 :       209 elements
+Info    : 0.90 < quality < 1.00 :        66 elements
+Info    : 138 edge swaps, 0 node relocations (volume = 184909): worst = 0.0430396 / average = 0.554003 (Wall 0.00161767s, CPU 0.001592s)
+Info    : 163 edge swaps, 0 node relocations (volume = 184909): worst = 0.0430396 / average = 0.555073 (Wall 0.00267129s, CPU 0.002641s)
+Info    : No ill-shaped tets in the mesh :-)
+Info    : 0.00 < quality < 0.10 :         5 elements
+Info    : 0.10 < quality < 0.20 :       117 elements
+Info    : 0.20 < quality < 0.30 :       162 elements
+Info    : 0.30 < quality < 0.40 :       174 elements
+Info    : 0.40 < quality < 0.50 :       252 elements
+Info    : 0.50 < quality < 0.60 :       299 elements
+Info    : 0.60 < quality < 0.70 :       303 elements
+Info    : 0.70 < quality < 0.80 :       315 elements
+Info    : 0.80 < quality < 0.90 :       196 elements
+Info    : 0.90 < quality < 1.00 :        61 elements
+Info    : Optimizing volume 2
+Info    : Optimization starts (volume = 399825) with worst = 0.000811607 / average = 0.481559:
+Info    : 0.00 < quality < 0.10 :       249 elements
+Info    : 0.10 < quality < 0.20 :       594 elements
+Info    : 0.20 < quality < 0.30 :      1109 elements
+Info    : 0.30 < quality < 0.40 :      1209 elements
+Info    : 0.40 < quality < 0.50 :      1179 elements
+Info    : 0.50 < quality < 0.60 :       897 elements
+Info    : 0.60 < quality < 0.70 :       810 elements
+Info    : 0.70 < quality < 0.80 :       760 elements
+Info    : 0.80 < quality < 0.90 :       697 elements
+Info    : 0.90 < quality < 1.00 :       213 elements
+Info    : 664 edge swaps, 28 node relocations (volume = 399825): worst = 0.00201272 / average = 0.502167 (Wall 0.0116422s, CPU 0.011605s)
+Info    : 791 edge swaps, 39 node relocations (volume = 399825): worst = 0.00201272 / average = 0.504403 (Wall 0.0207165s, CPU 0.020663s)
+Info    : No ill-shaped tets in the mesh :-)
+Info    : 0.00 < quality < 0.10 :        24 elements
+Info    : 0.10 < quality < 0.20 :       340 elements
+Info    : 0.20 < quality < 0.30 :       866 elements
+Info    : 0.30 < quality < 0.40 :      1226 elements
+Info    : 0.40 < quality < 0.50 :      1190 elements
+Info    : 0.50 < quality < 0.60 :       882 elements
+Info    : 0.60 < quality < 0.70 :       757 elements
+Info    : 0.70 < quality < 0.80 :       756 elements
+Info    : 0.80 < quality < 0.90 :       704 elements
+Info    : 0.90 < quality < 1.00 :       204 elements
+Info    : Optimizing volume 5
+Info    : Optimization starts (volume = 44722.1) with worst = 0.0226258 / average = 0.579605:
+Info    : 0.00 < quality < 0.10 :        26 elements
+Info    : 0.10 < quality < 0.20 :        46 elements
+Info    : 0.20 < quality < 0.30 :        28 elements
+Info    : 0.30 < quality < 0.40 :        33 elements
+Info    : 0.40 < quality < 0.50 :       104 elements
+Info    : 0.50 < quality < 0.60 :       269 elements
+Info    : 0.60 < quality < 0.70 :       334 elements
+Info    : 0.70 < quality < 0.80 :       176 elements
+Info    : 0.80 < quality < 0.90 :        42 elements
+Info    : 0.90 < quality < 1.00 :        24 elements
+Info    : 50 edge swaps, 0 node relocations (volume = 44722.1): worst = 0.08311 / average = 0.585361 (Wall 0.000972667s, CPU 0.000878s)
+Info    : 56 edge swaps, 0 node relocations (volume = 44722.1): worst = 0.08311 / average = 0.588396 (Wall 0.00155075s, CPU 0.00143s)
+Info    : No ill-shaped tets in the mesh :-)
+Info    : 0.00 < quality < 0.10 :         4 elements
+Info    : 0.10 < quality < 0.20 :        38 elements
+Info    : 0.20 < quality < 0.30 :        33 elements
+Info    : 0.30 < quality < 0.40 :        41 elements
+Info    : 0.40 < quality < 0.50 :       101 elements
+Info    : 0.50 < quality < 0.60 :       265 elements
+Info    : 0.60 < quality < 0.70 :       319 elements
+Info    : 0.70 < quality < 0.80 :       179 elements
+Info    : 0.80 < quality < 0.90 :        41 elements
+Info    : 0.90 < quality < 1.00 :        24 elements
+Info    : Optimizing volume 6
+Info    : Optimization starts (volume = 356530) with worst = 0.000670043 / average = 0.507812:
+Info    : 0.00 < quality < 0.10 :       193 elements
+Info    : 0.10 < quality < 0.20 :       521 elements
+Info    : 0.20 < quality < 0.30 :      1373 elements
+Info    : 0.30 < quality < 0.40 :      2739 elements
+Info    : 0.40 < quality < 0.50 :      3183 elements
+Info    : 0.50 < quality < 0.60 :      2618 elements
+Info    : 0.60 < quality < 0.70 :      2132 elements
+Info    : 0.70 < quality < 0.80 :      1757 elements
+Info    : 0.80 < quality < 0.90 :       924 elements
+Info    : 0.90 < quality < 1.00 :       210 elements
+Info    : 1018 edge swaps, 138 node relocations (volume = 356530): worst = 0.0212586 / average = 0.525272 (Wall 0.0169025s, CPU 0.016475s)
+Info    : 1202 edge swaps, 190 node relocations (volume = 356530): worst = 0.0212586 / average = 0.526724 (Wall 0.0252291s, CPU 0.024714s)
+Info    : No ill-shaped tets in the mesh :-)
+Info    : 0.00 < quality < 0.10 :         8 elements
+Info    : 0.10 < quality < 0.20 :       124 elements
+Info    : 0.20 < quality < 0.30 :       759 elements
+Info    : 0.30 < quality < 0.40 :      2880 elements
+Info    : 0.40 < quality < 0.50 :      3315 elements
+Info    : 0.50 < quality < 0.60 :      2649 elements
+Info    : 0.60 < quality < 0.70 :      2043 elements
+Info    : 0.70 < quality < 0.80 :      1673 elements
+Info    : 0.80 < quality < 0.90 :       913 elements
+Info    : 0.90 < quality < 1.00 :       214 elements
+Info    : Done optimizing mesh (Wall 0.0684626s, CPU 0.065806s)
+Info    : Meshing order 2 (curvilinear off)...
+Info    : [  0%] Meshing curve 1 order 2
+Info    : [ 10%] Meshing curve 2 order 2
+Info    : [ 10%] Meshing curve 3 order 2
+Info    : [ 10%] Meshing curve 4 order 2
+Info    : [ 10%] Meshing curve 5 order 2
+Info    : [ 10%] Meshing curve 6 order 2
+Info    : [ 10%] Meshing curve 7 order 2
+Info    : [ 10%] Meshing curve 8 order 2
+Info    : [ 10%] Meshing curve 9 order 2
+Info    : [ 10%] Meshing curve 10 order 2
+Info    : [ 10%] Meshing curve 11 order 2
+Info    : [ 10%] Meshing curve 12 order 2
+Info    : [ 10%] Meshing curve 13 order 2
+Info    : [ 10%] Meshing curve 14 order 2
+Info    : [ 10%] Meshing curve 15 order 2
+Info    : [ 10%] Meshing curve 16 order 2
+Info    : [ 10%] Meshing curve 17 order 2
+Info    : [ 10%] Meshing curve 18 order 2
+Info    : [ 10%] Meshing curve 19 order 2
+Info    : [ 10%] Meshing curve 20 order 2
+Info    : [ 10%] Meshing curve 21 order 2
+Info    : [ 10%] Meshing curve 22 order 2
+Info    : [ 10%] Meshing curve 23 order 2
+Info    : [ 10%] Meshing curve 24 order 2
+Info    : [ 10%] Meshing curve 25 order 2
+Info    : [ 10%] Meshing curve 26 order 2
+Info    : [ 10%] Meshing curve 27 order 2
+Info    : [ 10%] Meshing curve 28 order 2
+Info    : [ 10%] Meshing curve 29 order 2
+Info    : [ 10%] Meshing curve 30 order 2
+Info    : [ 10%] Meshing curve 31 order 2
+Info    : [ 10%] Meshing curve 32 order 2
+Info    : [ 10%] Meshing curve 33 order 2
+Info    : [ 10%] Meshing curve 34 order 2
+Info    : [ 10%] Meshing curve 35 order 2
+Info    : [ 10%] Meshing curve 36 order 2
+Info    : [ 10%] Meshing curve 37 order 2
+Info    : [ 10%] Meshing curve 38 order 2
+Info    : [ 10%] Meshing curve 39 order 2
+Info    : [ 10%] Meshing curve 40 order 2
+Info    : [ 10%] Meshing curve 41 order 2
+Info    : [ 10%] Meshing curve 42 order 2
+Info    : [ 10%] Meshing curve 43 order 2
+Info    : [ 10%] Meshing curve 44 order 2
+Info    : [ 10%] Meshing curve 45 order 2
+Info    : [ 10%] Meshing curve 46 order 2
+Info    : [ 10%] Meshing curve 47 order 2
+Info    : [ 20%] Meshing curve 48 order 2
+Info    : [ 20%] Meshing curve 49 order 2
+Info    : [ 20%] Meshing curve 50 order 2
+Info    : [ 20%] Meshing curve 51 order 2
+Info    : [ 20%] Meshing curve 52 order 2
+Info    : [ 20%] Meshing curve 53 order 2
+Info    : [ 20%] Meshing curve 54 order 2
+Info    : [ 20%] Meshing curve 55 order 2
+Info    : [ 20%] Meshing curve 56 order 2
+Info    : [ 20%] Meshing curve 57 order 2
+Info    : [ 20%] Meshing curve 58 order 2
+Info    : [ 20%] Meshing curve 59 order 2
+Info    : [ 20%] Meshing curve 60 order 2
+Info    : [ 20%] Meshing curve 61 order 2
+Info    : [ 20%] Meshing curve 62 order 2
+Info    : [ 20%] Meshing curve 63 order 2
+Info    : [ 20%] Meshing curve 64 order 2
+Info    : [ 20%] Meshing curve 65 order 2
+Info    : [ 20%] Meshing curve 66 order 2
+Info    : [ 20%] Meshing curve 67 order 2
+Info    : [ 20%] Meshing curve 68 order 2
+Info    : [ 20%] Meshing curve 69 order 2
+Info    : [ 20%] Meshing curve 70 order 2
+Info    : [ 20%] Meshing curve 71 order 2
+Info    : [ 20%] Meshing curve 72 order 2
+Info    : [ 20%] Meshing curve 73 order 2
+Info    : [ 20%] Meshing curve 74 order 2
+Info    : [ 20%] Meshing curve 75 order 2
+Info    : [ 20%] Meshing curve 76 order 2
+Info    : [ 20%] Meshing curve 77 order 2
+Info    : [ 20%] Meshing curve 78 order 2
+Info    : [ 20%] Meshing curve 79 order 2
+Info    : [ 20%] Meshing curve 80 order 2
+Info    : [ 20%] Meshing curve 81 order 2
+Info    : [ 20%] Meshing curve 82 order 2
+Info    : [ 20%] Meshing curve 83 order 2
+Info    : [ 20%] Meshing curve 84 order 2
+Info    : [ 20%] Meshing curve 85 order 2
+Info    : [ 20%] Meshing curve 86 order 2
+Info    : [ 20%] Meshing curve 87 order 2
+Info    : [ 20%] Meshing curve 88 order 2
+Info    : [ 20%] Meshing curve 89 order 2
+Info    : [ 20%] Meshing curve 90 order 2
+Info    : [ 20%] Meshing curve 91 order 2
+Info    : [ 20%] Meshing curve 92 order 2
+Info    : [ 20%] Meshing curve 93 order 2
+Info    : [ 20%] Meshing curve 94 order 2
+Info    : [ 30%] Meshing curve 95 order 2
+Info    : [ 30%] Meshing curve 96 order 2
+Info    : [ 30%] Meshing curve 97 order 2
+Info    : [ 30%] Meshing curve 98 order 2
+Info    : [ 30%] Meshing curve 99 order 2
+Info    : [ 30%] Meshing curve 100 order 2
+Info    : [ 30%] Meshing curve 101 order 2
+Info    : [ 30%] Meshing curve 102 order 2
+Info    : [ 30%] Meshing curve 103 order 2
+Info    : [ 30%] Meshing curve 104 order 2
+Info    : [ 30%] Meshing curve 105 order 2
+Info    : [ 30%] Meshing curve 106 order 2
+Info    : [ 30%] Meshing curve 107 order 2
+Info    : [ 30%] Meshing curve 108 order 2
+Info    : [ 30%] Meshing curve 109 order 2
+Info    : [ 30%] Meshing curve 110 order 2
+Info    : [ 30%] Meshing curve 111 order 2
+Info    : [ 30%] Meshing curve 112 order 2
+Info    : [ 30%] Meshing curve 113 order 2
+Info    : [ 30%] Meshing curve 114 order 2
+Info    : [ 30%] Meshing curve 115 order 2
+Info    : [ 30%] Meshing curve 116 order 2
+Info    : [ 30%] Meshing curve 117 order 2
+Info    : [ 30%] Meshing curve 118 order 2
+Info    : [ 30%] Meshing curve 119 order 2
+Info    : [ 30%] Meshing curve 120 order 2
+Info    : [ 30%] Meshing curve 121 order 2
+Info    : [ 30%] Meshing curve 122 order 2
+Info    : [ 30%] Meshing curve 123 order 2
+Info    : [ 30%] Meshing curve 124 order 2
+Info    : [ 30%] Meshing curve 125 order 2
+Info    : [ 30%] Meshing curve 126 order 2
+Info    : [ 30%] Meshing curve 127 order 2
+Info    : [ 30%] Meshing curve 128 order 2
+Info    : [ 30%] Meshing curve 129 order 2
+Info    : [ 30%] Meshing curve 130 order 2
+Info    : [ 30%] Meshing curve 131 order 2
+Info    : [ 30%] Meshing curve 132 order 2
+Info    : [ 30%] Meshing curve 133 order 2
+Info    : [ 30%] Meshing curve 134 order 2
+Info    : [ 30%] Meshing curve 135 order 2
+Info    : [ 30%] Meshing curve 136 order 2
+Info    : [ 30%] Meshing curve 137 order 2
+Info    : [ 30%] Meshing curve 138 order 2
+Info    : [ 30%] Meshing curve 139 order 2
+Info    : [ 30%] Meshing curve 140 order 2
+Info    : [ 30%] Meshing curve 141 order 2
+Info    : [ 40%] Meshing curve 142 order 2
+Info    : [ 40%] Meshing curve 143 order 2
+Info    : [ 40%] Meshing curve 144 order 2
+Info    : [ 40%] Meshing curve 145 order 2
+Info    : [ 40%] Meshing curve 146 order 2
+Info    : [ 40%] Meshing curve 147 order 2
+Info    : [ 40%] Meshing curve 148 order 2
+Info    : [ 40%] Meshing curve 149 order 2
+Info    : [ 40%] Meshing curve 150 order 2
+Info    : [ 40%] Meshing curve 151 order 2
+Info    : [ 40%] Meshing curve 152 order 2
+Info    : [ 40%] Meshing curve 153 order 2
+Info    : [ 40%] Meshing curve 154 order 2
+Info    : [ 40%] Meshing curve 155 order 2
+Info    : [ 40%] Meshing curve 156 order 2
+Info    : [ 40%] Meshing curve 157 order 2
+Info    : [ 40%] Meshing curve 158 order 2
+Info    : [ 40%] Meshing curve 159 order 2
+Info    : [ 40%] Meshing curve 160 order 2
+Info    : [ 40%] Meshing curve 161 order 2
+Info    : [ 40%] Meshing curve 162 order 2
+Info    : [ 40%] Meshing curve 163 order 2
+Info    : [ 40%] Meshing curve 164 order 2
+Info    : [ 40%] Meshing curve 165 order 2
+Info    : [ 40%] Meshing curve 166 order 2
+Info    : [ 40%] Meshing curve 167 order 2
+Info    : [ 40%] Meshing curve 168 order 2
+Info    : [ 40%] Meshing curve 169 order 2
+Info    : [ 40%] Meshing curve 170 order 2
+Info    : [ 40%] Meshing curve 171 order 2
+Info    : [ 40%] Meshing curve 172 order 2
+Info    : [ 40%] Meshing curve 173 order 2
+Info    : [ 40%] Meshing curve 174 order 2
+Info    : [ 40%] Meshing curve 175 order 2
+Info    : [ 40%] Meshing curve 176 order 2
+Info    : [ 40%] Meshing curve 177 order 2
+Info    : [ 40%] Meshing curve 178 order 2
+Info    : [ 40%] Meshing curve 179 order 2
+Info    : [ 40%] Meshing curve 180 order 2
+Info    : [ 40%] Meshing curve 181 order 2
+Info    : [ 40%] Meshing curve 182 order 2
+Info    : [ 40%] Meshing curve 183 order 2
+Info    : [ 40%] Meshing curve 184 order 2
+Info    : [ 40%] Meshing curve 185 order 2
+Info    : [ 40%] Meshing curve 186 order 2
+Info    : [ 40%] Meshing curve 187 order 2
+Info    : [ 40%] Meshing curve 188 order 2
+Info    : [ 50%] Meshing curve 189 order 2
+Info    : [ 50%] Meshing curve 190 order 2
+Info    : [ 50%] Meshing curve 191 order 2
+Info    : [ 50%] Meshing curve 192 order 2
+Info    : [ 50%] Meshing curve 193 order 2
+Info    : [ 50%] Meshing curve 194 order 2
+Info    : [ 50%] Meshing curve 195 order 2
+Info    : [ 50%] Meshing curve 196 order 2
+Info    : [ 50%] Meshing curve 197 order 2
+Info    : [ 50%] Meshing curve 198 order 2
+Info    : [ 50%] Meshing curve 199 order 2
+Info    : [ 50%] Meshing curve 200 order 2
+Info    : [ 50%] Meshing curve 201 order 2
+Info    : [ 50%] Meshing curve 202 order 2
+Info    : [ 50%] Meshing curve 203 order 2
+Info    : [ 50%] Meshing curve 204 order 2
+Info    : [ 50%] Meshing curve 205 order 2
+Info    : [ 50%] Meshing curve 206 order 2
+Info    : [ 50%] Meshing curve 207 order 2
+Info    : [ 50%] Meshing curve 208 order 2
+Info    : [ 50%] Meshing curve 209 order 2
+Info    : [ 50%] Meshing curve 210 order 2
+Info    : [ 50%] Meshing curve 211 order 2
+Info    : [ 50%] Meshing curve 212 order 2
+Info    : [ 50%] Meshing curve 213 order 2
+Info    : [ 50%] Meshing curve 214 order 2
+Info    : [ 50%] Meshing curve 215 order 2
+Info    : [ 50%] Meshing curve 216 order 2
+Info    : [ 50%] Meshing curve 217 order 2
+Info    : [ 50%] Meshing curve 218 order 2
+Info    : [ 50%] Meshing curve 219 order 2
+Info    : [ 50%] Meshing curve 220 order 2
+Info    : [ 50%] Meshing curve 221 order 2
+Info    : [ 50%] Meshing curve 222 order 2
+Info    : [ 50%] Meshing curve 223 order 2
+Info    : [ 50%] Meshing curve 224 order 2
+Info    : [ 50%] Meshing curve 225 order 2
+Info    : [ 50%] Meshing curve 226 order 2
+Info    : [ 50%] Meshing curve 227 order 2
+Info    : [ 50%] Meshing curve 228 order 2
+Info    : [ 50%] Meshing curve 229 order 2
+Info    : [ 50%] Meshing curve 230 order 2
+Info    : [ 50%] Meshing curve 231 order 2
+Info    : [ 50%] Meshing curve 232 order 2
+Info    : [ 50%] Meshing curve 233 order 2
+Info    : [ 50%] Meshing curve 234 order 2
+Info    : [ 50%] Meshing curve 235 order 2
+Info    : [ 60%] Meshing curve 236 order 2
+Info    : [ 60%] Meshing curve 237 order 2
+Info    : [ 60%] Meshing curve 238 order 2
+Info    : [ 60%] Meshing curve 239 order 2
+Info    : [ 60%] Meshing curve 240 order 2
+Info    : [ 60%] Meshing curve 241 order 2
+Info    : [ 60%] Meshing curve 242 order 2
+Info    : [ 60%] Meshing curve 243 order 2
+Info    : [ 60%] Meshing curve 244 order 2
+Info    : [ 60%] Meshing curve 245 order 2
+Info    : [ 60%] Meshing curve 246 order 2
+Info    : [ 60%] Meshing curve 247 order 2
+Info    : [ 60%] Meshing curve 248 order 2
+Info    : [ 60%] Meshing curve 249 order 2
+Info    : [ 60%] Meshing curve 250 order 2
+Info    : [ 60%] Meshing curve 251 order 2
+Info    : [ 60%] Meshing curve 252 order 2
+Info    : [ 60%] Meshing curve 253 order 2
+Info    : [ 60%] Meshing curve 254 order 2
+Info    : [ 60%] Meshing curve 255 order 2
+Info    : [ 60%] Meshing curve 256 order 2
+Info    : [ 60%] Meshing curve 257 order 2
+Info    : [ 60%] Meshing curve 258 order 2
+Info    : [ 60%] Meshing curve 259 order 2
+Info    : [ 60%] Meshing curve 260 order 2
+Info    : [ 60%] Meshing curve 261 order 2
+Info    : [ 60%] Meshing curve 262 order 2
+Info    : [ 60%] Meshing curve 263 order 2
+Info    : [ 60%] Meshing curve 264 order 2
+Info    : [ 60%] Meshing curve 265 order 2
+Info    : [ 60%] Meshing curve 266 order 2
+Info    : [ 60%] Meshing curve 267 order 2
+Info    : [ 60%] Meshing curve 268 order 2
+Info    : [ 60%] Meshing curve 269 order 2
+Info    : [ 60%] Meshing curve 270 order 2
+Info    : [ 60%] Meshing curve 271 order 2
+Info    : [ 60%] Meshing curve 272 order 2
+Info    : [ 60%] Meshing curve 273 order 2
+Info    : [ 60%] Meshing curve 274 order 2
+Info    : [ 60%] Meshing curve 275 order 2
+Info    : [ 60%] Meshing curve 276 order 2
+Info    : [ 60%] Meshing curve 277 order 2
+Info    : [ 60%] Meshing curve 278 order 2
+Info    : [ 60%] Meshing curve 279 order 2
+Info    : [ 60%] Meshing curve 280 order 2
+Info    : [ 60%] Meshing curve 281 order 2
+Info    : [ 60%] Meshing curve 282 order 2
+Info    : [ 70%] Meshing curve 283 order 2
+Info    : [ 70%] Meshing curve 284 order 2
+Info    : [ 70%] Meshing curve 285 order 2
+Info    : [ 70%] Meshing curve 286 order 2
+Info    : [ 70%] Meshing curve 287 order 2
+Info    : [ 70%] Meshing curve 288 order 2
+Info    : [ 70%] Meshing curve 289 order 2
+Info    : [ 70%] Meshing curve 290 order 2
+Info    : [ 70%] Meshing curve 291 order 2
+Info    : [ 70%] Meshing curve 292 order 2
+Info    : [ 70%] Meshing curve 293 order 2
+Info    : [ 70%] Meshing curve 294 order 2
+Info    : [ 70%] Meshing curve 295 order 2
+Info    : [ 70%] Meshing curve 296 order 2
+Info    : [ 70%] Meshing curve 297 order 2
+Info    : [ 70%] Meshing curve 298 order 2
+Info    : [ 70%] Meshing curve 299 order 2
+Info    : [ 70%] Meshing curve 300 order 2
+Info    : [ 70%] Meshing curve 301 order 2
+Info    : [ 70%] Meshing curve 302 order 2
+Info    : [ 70%] Meshing curve 303 order 2
+Info    : [ 70%] Meshing curve 304 order 2
+Info    : [ 70%] Meshing curve 305 order 2
+Info    : [ 70%] Meshing curve 306 order 2
+Info    : [ 70%] Meshing curve 307 order 2
+Info    : [ 70%] Meshing curve 308 order 2
+Info    : [ 70%] Meshing curve 309 order 2
+Info    : [ 70%] Meshing curve 310 order 2
+Info    : [ 70%] Meshing curve 311 order 2
+Info    : [ 70%] Meshing curve 312 order 2
+Info    : [ 70%] Meshing curve 313 order 2
+Info    : [ 70%] Meshing curve 314 order 2
+Info    : [ 70%] Meshing curve 315 order 2
+Info    : [ 70%] Meshing curve 316 order 2
+Info    : [ 70%] Meshing curve 317 order 2
+Info    : [ 70%] Meshing curve 318 order 2
+Info    : [ 70%] Meshing curve 319 order 2
+Info    : [ 70%] Meshing curve 320 order 2
+Info    : [ 70%] Meshing curve 321 order 2
+Info    : [ 70%] Meshing curve 322 order 2
+Info    : [ 70%] Meshing curve 323 order 2
+Info    : [ 70%] Meshing curve 324 order 2
+Info    : [ 70%] Meshing curve 325 order 2
+Info    : [ 70%] Meshing curve 326 order 2
+Info    : [ 70%] Meshing curve 327 order 2
+Info    : [ 70%] Meshing surface 1 order 2
+Info    : [ 70%] Meshing surface 2 order 2
+Info    : [ 80%] Meshing surface 3 order 2
+Info    : [ 80%] Meshing surface 4 order 2
+Info    : [ 80%] Meshing surface 5 order 2
+Info    : [ 80%] Meshing surface 6 order 2
+Info    : [ 80%] Meshing surface 7 order 2
+Info    : [ 80%] Meshing surface 8 order 2
+Info    : [ 80%] Meshing surface 9 order 2
+Info    : [ 80%] Meshing surface 10 order 2
+Info    : [ 80%] Meshing surface 11 order 2
+Info    : [ 80%] Meshing surface 12 order 2
+Info    : [ 80%] Meshing surface 13 order 2
+Info    : [ 80%] Meshing surface 14 order 2
+Info    : [ 80%] Meshing surface 15 order 2
+Info    : [ 80%] Meshing surface 16 order 2
+Info    : [ 80%] Meshing surface 17 order 2
+Info    : [ 80%] Meshing surface 18 order 2
+Info    : [ 80%] Meshing surface 19 order 2
+Info    : [ 80%] Meshing surface 20 order 2
+Info    : [ 80%] Meshing surface 21 order 2
+Info    : [ 80%] Meshing surface 22 order 2
+Info    : [ 80%] Meshing surface 23 order 2
+Info    : [ 80%] Meshing surface 24 order 2
+Info    : [ 80%] Meshing surface 25 order 2
+Info    : [ 80%] Meshing surface 26 order 2
+Info    : [ 80%] Meshing surface 27 order 2
+Info    : [ 80%] Meshing surface 28 order 2
+Info    : [ 80%] Meshing surface 29 order 2
+Info    : [ 80%] Meshing surface 30 order 2
+Info    : [ 80%] Meshing surface 31 order 2
+Info    : [ 80%] Meshing surface 32 order 2
+Info    : [ 80%] Meshing surface 33 order 2
+Info    : [ 80%] Meshing surface 34 order 2
+Info    : [ 80%] Meshing surface 35 order 2
+Info    : [ 80%] Meshing surface 36 order 2
+Info    : [ 80%] Meshing surface 37 order 2
+Info    : [ 80%] Meshing surface 38 order 2
+Info    : [ 80%] Meshing surface 39 order 2
+Info    : [ 80%] Meshing surface 40 order 2
+Info    : [ 80%] Meshing surface 41 order 2
+Info    : [ 80%] Meshing surface 42 order 2
+Info    : [ 80%] Meshing surface 43 order 2
+Info    : [ 80%] Meshing surface 44 order 2
+Info    : [ 80%] Meshing surface 45 order 2
+Info    : [ 80%] Meshing surface 46 order 2
+Info    : [ 80%] Meshing surface 47 order 2
+Info    : [ 80%] Meshing surface 48 order 2
+Info    : [ 80%] Meshing surface 49 order 2
+Info    : [ 90%] Meshing surface 50 order 2
+Info    : [ 90%] Meshing surface 51 order 2
+Info    : [ 90%] Meshing surface 52 order 2
+Info    : [ 90%] Meshing surface 53 order 2
+Info    : [ 90%] Meshing surface 54 order 2
+Info    : [ 90%] Meshing surface 55 order 2
+Info    : [ 90%] Meshing surface 56 order 2
+Info    : [ 90%] Meshing surface 57 order 2
+Info    : [ 90%] Meshing surface 58 order 2
+Info    : [ 90%] Meshing surface 59 order 2
+Info    : [ 90%] Meshing surface 60 order 2
+Info    : [ 90%] Meshing surface 61 order 2
+Info    : [ 90%] Meshing surface 62 order 2
+Info    : [ 90%] Meshing surface 63 order 2
+Info    : [ 90%] Meshing surface 64 order 2
+Info    : [ 90%] Meshing surface 65 order 2
+Info    : [ 90%] Meshing surface 66 order 2
+Info    : [ 90%] Meshing surface 67 order 2
+Info    : [ 90%] Meshing surface 68 order 2
+Info    : [ 90%] Meshing surface 69 order 2
+Info    : [ 90%] Meshing surface 70 order 2
+Info    : [ 90%] Meshing surface 71 order 2
+Info    : [ 90%] Meshing surface 72 order 2
+Info    : [ 90%] Meshing surface 73 order 2
+Info    : [ 90%] Meshing surface 74 order 2
+Info    : [ 90%] Meshing surface 75 order 2
+Info    : [ 90%] Meshing surface 76 order 2
+Info    : [ 90%] Meshing surface 77 order 2
+Info    : [ 90%] Meshing surface 78 order 2
+Info    : [ 90%] Meshing surface 79 order 2
+Info    : [ 90%] Meshing surface 80 order 2
+Info    : [ 90%] Meshing surface 81 order 2
+Info    : [ 90%] Meshing surface 82 order 2
+Info    : [ 90%] Meshing surface 83 order 2
+Info    : [ 90%] Meshing surface 84 order 2
+Info    : [ 90%] Meshing surface 85 order 2
+Info    : [ 90%] Meshing surface 86 order 2
+Info    : [ 90%] Meshing surface 87 order 2
+Info    : [ 90%] Meshing surface 88 order 2
+Info    : [ 90%] Meshing surface 89 order 2
+Info    : [ 90%] Meshing surface 90 order 2
+Info    : [ 90%] Meshing surface 91 order 2
+Info    : [ 90%] Meshing surface 92 order 2
+Info    : [ 90%] Meshing surface 93 order 2
+Info    : [ 90%] Meshing surface 94 order 2
+Info    : [ 90%] Meshing surface 95 order 2
+Info    : [ 90%] Meshing surface 96 order 2
+Info    : [100%] Meshing surface 97 order 2
+Info    : [100%] Meshing surface 98 order 2
+Info    : [100%] Meshing surface 99 order 2
+Info    : [100%] Meshing surface 100 order 2
+Info    : [100%] Meshing surface 101 order 2
+Info    : [100%] Meshing surface 102 order 2
+Info    : [100%] Meshing surface 103 order 2
+Info    : [100%] Meshing surface 104 order 2
+Info    : [100%] Meshing surface 105 order 2
+Info    : [100%] Meshing surface 106 order 2
+Info    : [100%] Meshing surface 107 order 2
+Info    : [100%] Meshing surface 108 order 2
+Info    : [100%] Meshing surface 109 order 2
+Info    : [100%] Meshing surface 110 order 2
+Info    : [100%] Meshing surface 111 order 2
+Info    : [100%] Meshing surface 112 order 2
+Info    : [100%] Meshing surface 113 order 2
+Info    : [100%] Meshing surface 114 order 2
+Info    : [100%] Meshing surface 115 order 2
+Info    : [100%] Meshing surface 116 order 2
+Info    : [100%] Meshing surface 117 order 2
+Info    : [100%] Meshing surface 118 order 2
+Info    : [100%] Meshing surface 119 order 2
+Info    : [100%] Meshing surface 120 order 2
+Info    : [100%] Meshing surface 121 order 2
+Info    : [100%] Meshing surface 122 order 2
+Info    : [100%] Meshing surface 123 order 2
+Info    : [100%] Meshing surface 124 order 2
+Info    : [100%] Meshing surface 125 order 2
+Info    : [100%] Meshing surface 126 order 2
+Info    : [100%] Meshing surface 127 order 2
+Info    : [100%] Meshing surface 128 order 2
+Info    : [100%] Meshing surface 129 order 2
+Info    : [100%] Meshing surface 130 order 2
+Info    : [100%] Meshing surface 131 order 2
+Info    : [100%] Meshing surface 132 order 2
+Info    : [100%] Meshing surface 133 order 2
+Info    : [100%] Meshing surface 134 order 2
+Info    : [100%] Meshing surface 135 order 2
+Info    : [100%] Meshing surface 136 order 2
+Info    : [100%] Meshing surface 137 order 2
+Info    : [100%] Meshing surface 138 order 2
+Info    : [100%] Meshing surface 139 order 2
+Info    : [100%] Meshing volume 1 order 2
+Info    : [100%] Meshing volume 2 order 2
+Info    : [100%] Meshing volume 5 order 2
+Info    : [100%] Meshing volume 6 order 2
+Info    : Done meshing order 2 (Wall 0.0740732s, CPU 0.07196s)
+Info    : 46336 nodes 42781 elements
+Info    : Writing '/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/analysis/fea/meshes/baseline/baseline_global.msh'...
+Info    : Done writing '/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/analysis/fea/meshes/baseline/baseline_global.msh'
+[baseline] raw mesh: 46336 nodes, 25148 T10 elements
+  body chamber_adapter_ring: 1934 tets
+  body injector_dome: 7241 tets
+  body baffle_plate: 1049 tets
+  body injector_faceplate: 14924 tets
+[baseline] contact split: 1812 duplicated nodes, 1812 contact pairs
+[baseline] boundary T6 faces: 14870
+[baseline] face groups and areas (mm^2):
+  group 0: area=148751.3
+  group 1: area=22412.1
+  group 2: area=28451.9
+  group 3: area=17850.5
+  group 4: area=5678.0
+  group 5: area=3024.7
+[baseline] physical projected axial face area by group (mm^2):
+  group 0: sum(nz*A)=10268.7 mm^2
+  group 1: sum(nz*A)=-1170.2 mm^2
+  group 2: sum(nz*A)=3294.4 mm^2
+  group 3: sum(nz*A)=-12392.8 mm^2
+  group 4: sum(nz*A)=-0.0 mm^2
+  group 5: sum(nz*A)=0.0 mm^2
+[baseline] fixed bolt-hole nodes: 1142
+[baseline] wrote bundle to /Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/analysis/fea/meshes/baseline

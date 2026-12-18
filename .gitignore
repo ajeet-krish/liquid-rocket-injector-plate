@@ -1,2 +1,11 @@
 .DS_Store
 build/
+analysis/cfd/runs/*/snapshot_3d.bin
+analysis/cfd/runs/*/surface_cp.json
+analysis/cfd/runs/*/surface_cp.vtk
+analysis/cfd/runs/*/run.log
+analysis/cfd/runs/*/*.log
+analysis/fea/meshes/
+analysis/fea/runs/*/u.bin
+analysis/fea/runs/*/stress.bin
+analysis/fea/runs/*/run.log

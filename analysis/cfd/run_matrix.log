@@ -1,0 +1,10 @@
+[run ] prod_baffled_baseline_dp1000 u_lat=0.023250 steps=10000 omega_max=1.9
+Traceback (most recent call last):
+  File "/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/analysis/scripts/run_cfd_matrix.py", line 154, in <module>
+  File "/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/analysis/scripts/run_cfd_matrix.py", line 136, in main
+    print(f"[cal ] {variant} dp1000 measured={dp_meas:.4f} MPa", flush=True)
+  File "/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/analysis/scripts/run_cfd_matrix.py", line 113, in run_case
+    subprocess.run(
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/Users/ajeet/Projects/aerodynamics/AK-Vortex/target/release/vortex', 'run', '/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/analysis/cfd/cases/prod_baffled_baseline_dp1000.json', '--steps', '10000', '--gpu', '--out', '/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/analysis/cfd/runs/prod_baffled_baseline_dp1000']' died with <Signals.SIGTERM: 15>.

@@ -1,0 +1,21 @@
+{
+  "variant_dir": "analysis/fea/meshes/baseline",
+  "load_case": "operating",
+  "baffle_dp_pa": 80000,
+  "p_upper_pa": 4580000,
+  "p_plenum_pa": 4500000,
+  "p_down_pa": 3500000,
+  "nodes": 48148,
+  "tets": 25148,
+  "dofs": 144444,
+  "contact_iterations": 3,
+  "contact_pairs_total": 1812,
+  "contact_pairs_active": 934,
+  "contact_max_opening_mm": 0.007398468104,
+  "contact_max_penetration_mm": 9.698646608e-06,
+  "cg_iterations": 1744,
+  "cg_converged": true,
+  "solve_time_ms": 12144.41921,
+  "max_displacement_m": 1.774680554e-05,
+  "max_von_mises_pa": 59516858.12
+}

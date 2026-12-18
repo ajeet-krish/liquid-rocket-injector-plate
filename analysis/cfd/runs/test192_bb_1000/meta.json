@@ -1,0 +1,17 @@
+{
+  "case_id": "test192_bb_1000",
+  "case_name": "3D Liquid Rocket Injector (baffled_baseline, 192 grid)",
+  "backend": "GPU-LBM-3D (Metal)",
+  "nx": 192,
+  "ny": 186,
+  "nz": 186,
+  "reynolds": 60000.0,
+  "steps_requested": 10000,
+  "steps_completed": 10000,
+  "max_speed": 0.07850559,
+  "residual": 0.0014735935,
+  "cd": 888.644,
+  "cl": -0.00093367987,
+  "diverged": false,
+  "elapsed_ms": 500150
+}

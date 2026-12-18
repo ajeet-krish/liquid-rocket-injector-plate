@@ -9,7 +9,15 @@ A parametric multi-body SolidCraft assembly of a liquid rocket injector plate, d
   <img src="https://img.shields.io/badge/CFD_FEA-handoff_geometry-f59e0b?style=flat-square" />
 </p>
 
-**Status:** Rev B3 complete. The verified Rev B solid geometry is unchanged: baseline and thick-plate solid assemblies are closed and watertight with zero pairwise interference. Four fluid domains (baffled and unbaffled, baseline and thick-plate) are single connected closed bodies. STEP read-back matches the native models. The three-sheet Rev B3 drawing package is exported and checked. CFD and FEA results are still planned, not completed.
+**Status:** Rev B3 CAD complete, with cold-flow CFD and pressure-vessel FEA analysis now documented in [`analysis/REPORT.md`](analysis/REPORT.md). The verified Rev B solid geometry is unchanged: baseline and thick-plate solid assemblies are closed and watertight with zero pairwise interference. Four fluid domains (baffled and unbaffled, baseline and thick-plate) are single connected closed bodies. STEP read-back matches the native models. The three-sheet Rev B3 drawing package is exported and checked.
+
+## CFD and FEA Analysis (Rev B3)
+
+Cold-flow CFD (AK-Vortex) and 3D static FEA (CrucibleFEA) cases, scripts, meshes, summaries and plots are stored under `analysis/`. Full details and limitations are in `analysis/REPORT.md`.
+
+- CFD matrix: 16 runs at 0.2, 0.5, 1.0 and 1.5 MPa nominal delta-P targets, cold water, 10,000 LBM steps each. Due to shared GPU contention the full matrix was run on a 128-class grid, with a 192-grid test and the legacy 256-grid baseline outputs retained as resolution checks. The 128-grid production results are under-resolved at the 49 orifices (mass imbalance 23 to 36%, Cd 0.048 to 0.107) and are qualitative only; the legacy 256-grid baselines give Cd 0.292 to 0.320, RMS maldistribution 2.57% unbaffled vs 2.97% baffled, and raise center orifice flow from 95.2% to 102.4% with the baffle. The 2% to 3% global uniformity goal is not proven by these runs.
+- FEA results: full 4-body 316L assembly, linear elastic E = 193 GPa, nu = 0.30, Sy = 205 MPa. Under 6.0 MPa proof pressure, baseline faceplate center deflection is 0.0835 mm vs 0.0446 mm for the thick plate; global peak stress is 139.7 MPa vs 102.1 MPa; the local R0.4 gland fillet peak is 231.8 MPa (SF 0.88, at/below yield) for the baseline vs 159.9 MPa (SF 1.28) for the thick plate. Upper flange opening at the Ø132 mm gland is 0.0135 mm baseline and 0.0103 mm thick, with circumferential tilt below 0.001 mm peak-to-peak.
+- Plots: `analysis/figures/fig1_orifice_maldistribution.png` through `fig5c_faceplate_deflection_stress.png`.
 
 ## Revision B3 Drawing Polish
 
@@ -313,6 +321,7 @@ liquid-rocket-injector-plate/
 │       ├── show_assembled.json
 │       ├── show_faceplate_only.json
 │       └── show_fluid_only.json
+├── analysis/                            # CFD/FEA cases, scripts, meshes, figures, REPORT.md
 ├── exports/
 ├── drawings/
 └── screenshots/
@@ -336,4 +345,4 @@ liquid-rocket-injector-plate/
 - Rev B2 drawing and BOM seal callouts: upper PTFE / FKM (VITON), lower METALLIC C-SEAL / FFKM. CAD `oring_upper`/`oring_lower` bodies remain EPDM for verified mass/volume records.
 - Rev B2 baffle retention: braze or tack-weld the baffle plate to the Ø116.0 shoulder after CNC machining to react forward propellant delta-P (do not rely on slip fit alone).
 - The faceplate has a flat bottom face with a lower O-ring gland; the chamber bore interface reference circle Ø120.0 is shown on the Sheet 3 bottom view as a reference only and does not represent a cut in the faceplate.
-- CFD and FEA results are not claimed. This repository contains geometry, verification data, exports, screenshots, and manufacturing drawings only.
+- `analysis/` contains the CFD/FEA cases, scripts, meshes, summaries, plots, and `REPORT.md`. Large raw snapshots and solver binary outputs are regenerable and ignored by git.

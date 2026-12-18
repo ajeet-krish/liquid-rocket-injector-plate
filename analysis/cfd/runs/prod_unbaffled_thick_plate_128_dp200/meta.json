@@ -1,0 +1,17 @@
+{
+  "case_id": "prod_unbaffled_thick_plate_128_dp200",
+  "case_name": "3D Liquid Rocket Injector (unbaffled_thick_plate, 128 grid)",
+  "backend": "GPU-LBM-3D (Metal)",
+  "nx": 132,
+  "ny": 124,
+  "nz": 124,
+  "reynolds": 60000.0,
+  "steps_requested": 10000,
+  "steps_completed": 10000,
+  "max_speed": 0.0214439,
+  "residual": 0.0014289174,
+  "cd": 2929.001,
+  "cl": 0.004248024,
+  "diverged": false,
+  "elapsed_ms": 564549
+}

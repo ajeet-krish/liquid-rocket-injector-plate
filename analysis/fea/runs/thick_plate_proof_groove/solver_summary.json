@@ -1,0 +1,14 @@
+{
+  "local_dir": "analysis/fea/meshes/thick_plate_groove_local",
+  "global_run": "analysis/fea/runs/thick_plate_proof",
+  "load_case": "proof",
+  "nodes": 89737,
+  "tets": 47115,
+  "dofs": 269211,
+  "dirichlet_nodes": 3904,
+  "cg_iterations": 366,
+  "cg_converged": true,
+  "solve_time_ms": 9468.329792,
+  "max_displacement_m": 1.203024212e-05,
+  "max_von_mises_pa": 2294285514
+}

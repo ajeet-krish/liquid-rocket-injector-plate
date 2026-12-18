@@ -1,0 +1,17 @@
+{
+  "case_id": "prod_baffled_baseline_128_dp1500",
+  "case_name": "3D Liquid Rocket Injector (baffled_baseline, 128 grid)",
+  "backend": "GPU-LBM-3D (Metal)",
+  "nx": 128,
+  "ny": 124,
+  "nz": 124,
+  "reynolds": 60000.0,
+  "steps_requested": 10000,
+  "steps_completed": 10000,
+  "max_speed": 0.039270166,
+  "residual": 0.0004730616,
+  "cd": 1535.9873,
+  "cl": 0.00025939036,
+  "diverged": false,
+  "elapsed_ms": 648400
+}
