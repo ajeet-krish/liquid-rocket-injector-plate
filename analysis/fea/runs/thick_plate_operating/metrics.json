@@ -5,23 +5,23 @@
     "center_deflection": {
       "top": {
         "n_nodes": 220,
-        "center_uz_mm": -0.00777559295479688,
-        "tilt_x_rad": -1.145553042117449e-08,
-        "tilt_y_rad": 2.0664431481784293e-07,
-        "quad_coeff": 0.002134100846168911
+        "center_uz_mm": -0.007775907845583611,
+        "tilt_x_rad": -1.274883450566068e-08,
+        "tilt_y_rad": 2.0583291261354025e-07,
+        "quad_coeff": 0.002134111970948981
       },
       "bottom": {
         "n_nodes": 253,
-        "center_uz_mm": -0.007459500554820089,
-        "tilt_x_rad": 1.7388040951527017e-08,
-        "tilt_y_rad": 2.1460348810051666e-07,
-        "quad_coeff": 0.002134848058238449
+        "center_uz_mm": -0.007459864838119265,
+        "tilt_x_rad": 1.6039384431515077e-08,
+        "tilt_y_rad": 2.1376708101267366e-07,
+        "quad_coeff": 0.0021348586630578607
       },
-      "mid_surface_center_uz_mm": -0.007617546754808484
+      "mid_surface_center_uz_mm": -0.007617886341851439
     },
     "peak_overall": {
-      "max_von_mises_mpa": 60.32425008525364,
-      "safety_factor": 3.398301673212388,
+      "max_von_mises_mpa": 60.36039614883731,
+      "safety_factor": 3.3962666430238264,
       "location_mm": [
         -65.06714625000001,
         37.98283625,
@@ -32,8 +32,8 @@
       "elements": 29562
     },
     "peak_faceplate_inner_plate": {
-      "max_von_mises_mpa": 17.096328840150015,
-      "safety_factor": 11.990878387795517,
+      "max_von_mises_mpa": 17.095055825798802,
+      "safety_factor": 11.99177131031223,
       "location_mm": [
         -1.66062325,
         1.204481,
@@ -44,8 +44,8 @@
       "elements": 16625
     },
     "peak_faceplate_ligament_zone": {
-      "max_von_mises_mpa": 17.096328840150015,
-      "safety_factor": 11.990878387795517,
+      "max_von_mises_mpa": 17.095055825798802,
+      "safety_factor": 11.99177131031223,
       "location_mm": [
         -1.66062325,
         1.204481,
@@ -56,8 +56,8 @@
       "elements": 16423
     },
     "peak_dome_r4_root_fillet": {
-      "max_von_mises_mpa": 60.32425008525364,
-      "safety_factor": 3.398301673212388,
+      "max_von_mises_mpa": 60.36039614883731,
+      "safety_factor": 3.3962666430238264,
       "location_mm": [
         -65.06714625000001,
         37.98283625,
@@ -69,8 +69,8 @@
     },
     "peak_groove_edge_global": null,
     "peak_baffle": {
-      "max_von_mises_mpa": 18.53852571703788,
-      "safety_factor": 11.05805300426852,
+      "max_von_mises_mpa": 18.564684078809275,
+      "safety_factor": 11.042471777583222,
       "location_mm": [
         -16.8334825,
         31.411827999999996,
@@ -81,8 +81,8 @@
       "elements": 1048
     },
     "peak_adapter": {
-      "max_von_mises_mpa": 17.98101294227191,
-      "safety_factor": 11.400914990615547,
+      "max_von_mises_mpa": 17.981739900294894,
+      "safety_factor": 11.400454079342905,
       "location_mm": [
         -36.0588955,
         65.31166474999999,
@@ -94,30 +94,30 @@
     },
     "flange_upper_gland_r66": {
       "n_pairs": 912,
-      "separation_mm": 0.004331908170547147,
-      "tilt_ptp_mm": 0.00019069057356380052,
-      "tilt_equiv_angle_mrad": 0.001444625557301519,
-      "plane_rotation_mrad": 0.0012987649849892876,
-      "raw_opening_min_mm": -8.960037688308612e-06,
-      "raw_opening_max_mm": 0.00635214112921035,
-      "raw_opening_mean_mm": 0.001772782698332583
+      "separation_mm": 0.00434400135473454,
+      "tilt_ptp_mm": 0.0001900857309413685,
+      "tilt_equiv_angle_mrad": 0.0014400434162224883,
+      "plane_rotation_mrad": 0.0012889876988816417,
+      "raw_opening_min_mm": -9.023288828759862e-06,
+      "raw_opening_max_mm": 0.006372203850262581,
+      "raw_opening_mean_mm": 0.0017767691714591532
     },
     "flange_lower_gland_r66": {
       "n_pairs": 900,
-      "separation_mm": -8.92933669655584e-07,
-      "tilt_ptp_mm": 7.268381535870929e-08,
-      "tilt_equiv_angle_mrad": 5.506349648387067e-07,
-      "plane_rotation_mrad": 4.171243327557286e-07,
-      "raw_opening_min_mm": -3.1330827506941317e-06,
-      "raw_opening_max_mm": 1.2710153966838331e-06,
-      "raw_opening_mean_mm": -3.552470974587617e-07
+      "separation_mm": -8.931477217660144e-07,
+      "tilt_ptp_mm": 7.285250803655532e-08,
+      "tilt_equiv_angle_mrad": 5.519129396708736e-07,
+      "plane_rotation_mrad": 4.1830765589196705e-07,
+      "raw_opening_min_mm": -3.133079307916224e-06,
+      "raw_opening_max_mm": 1.2707903923230207e-06,
+      "raw_opening_mean_mm": -3.55853491647966e-07
     },
-    "max_displacement_mm": 0.018255930185563193
+    "max_displacement_mm": 0.01788988122970163
   },
   "local_groove": {
     "peak_upper_gland_fillet": {
-      "max_von_mises_mpa": 33.723871693968974,
-      "safety_factor": 6.078780095603948,
+      "max_von_mises_mpa": 33.72153696852486,
+      "safety_factor": 6.079200962617561,
       "location_mm": [
         66.79971775,
         10.60283125,
@@ -127,8 +127,8 @@
       "elements": 12436
     },
     "peak_lower_gland_fillet": {
-      "max_von_mises_mpa": 19.302630025027973,
-      "safety_factor": 10.620314420065819,
+      "max_von_mises_mpa": 19.303457614241278,
+      "safety_factor": 10.619859099685831,
       "location_mm": [
         63.016588999999996,
         24.16580075,
@@ -138,8 +138,8 @@
       "elements": 12279
     },
     "peak_upper_groove_interior": {
-      "max_von_mises_mpa": 42.96801344660456,
-      "safety_factor": 4.770990873356274,
+      "max_von_mises_mpa": 42.9644186282116,
+      "safety_factor": 4.771390060550976,
       "location_mm": [
         61.474072,
         17.252357500000002,
@@ -149,8 +149,8 @@
       "elements": 14140
     },
     "peak_lower_groove_interior": {
-      "max_von_mises_mpa": 28.176211441180122,
-      "safety_factor": 7.2756410288853886,
+      "max_von_mises_mpa": 28.176706487432156,
+      "safety_factor": 7.275513200644565,
       "location_mm": [
         61.69362875000001,
         17.4076565,
@@ -159,6 +159,6 @@
       "radius_mm": 64.10249864993422,
       "elements": 14031
     },
-    "max_displacement_mm": 0.0020945394887174557
+    "max_displacement_mm": 0.0020947658322785544
   }
 }

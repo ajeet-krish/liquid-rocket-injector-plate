@@ -5,21 +5,30 @@
       "nodes": 7453,
       "upper_fillet_mpa": 138.06975648378332,
       "lower_fillet_mpa": 132.5731840855774,
-      "upper_sf": 1.484756728922585
+      "upper_sf": 1.484756728922585,
+      "lower_sf": 1.5463157305452535,
+      "min_fillet_sf": 1.484756728922585,
+      "governing_fillet": "upper"
     },
     "medium": {
       "tets": 7463,
       "nodes": 14693,
       "upper_fillet_mpa": 178.72656740783768,
       "lower_fillet_mpa": 173.432792709966,
-      "upper_sf": 1.1470035091772828
+      "upper_sf": 1.1470035091772828,
+      "lower_sf": 1.1820140631813745,
+      "min_fillet_sf": 1.1470035091772828,
+      "governing_fillet": "upper"
     },
     "fine": {
       "tets": 17943,
       "nodes": 34620,
       "upper_fillet_mpa": 208.63957501653732,
       "lower_fillet_mpa": 221.80134930210733,
-      "upper_sf": 0.9825556823711473
+      "upper_sf": 0.9825556823711473,
+      "lower_sf": 0.9242504639625847,
+      "min_fillet_sf": 0.9242504639625847,
+      "governing_fillet": "lower"
     }
   },
   "thick_plate": {
@@ -28,21 +37,31 @@
       "nodes": 7462,
       "upper_fillet_mpa": 93.06324271071684,
       "lower_fillet_mpa": 76.49223620636408,
-      "upper_sf": 2.2028031049512626
+      "upper_sf": 2.2028031049512626,
+      "lower_sf": 2.680010549658165,
+      "min_fillet_sf": 2.2028031049512626,
+      "governing_fillet": "upper"
     },
     "medium": {
       "tets": 7564,
       "nodes": 14879,
       "upper_fillet_mpa": 117.98382248274224,
       "lower_fillet_mpa": 113.4439447340708,
-      "upper_sf": 1.737526346291974
+      "upper_sf": 1.737526346291974,
+      "lower_sf": 1.8070598697934033,
+      "min_fillet_sf": 1.737526346291974,
+      "governing_fillet": "upper"
     },
     "fine": {
       "tets": 18102,
       "nodes": 34871,
       "upper_fillet_mpa": 149.30594989123267,
       "lower_fillet_mpa": 134.3856880068435,
-      "upper_sf": 1.3730196294879051
+      "upper_sf": 1.3730196294879051,
+      "lower_sf": 1.525460062306341,
+      "min_fillet_sf": 1.3730196294879051,
+      "governing_fillet": "upper"
     }
-  }
+  },
+  "fine_mesh_note": "On the fine baseline proof mesh the lower fillet (221.8 MPa) exceeds the upper fillet (208.6 MPa), giving true minimum fine-mesh SF = 205/221.8 = 0.924."
 }

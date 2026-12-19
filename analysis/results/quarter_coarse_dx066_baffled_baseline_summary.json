@@ -1,0 +1,866 @@
+{
+  "run_dir": "/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/analysis/cfd/quarter_runs/test_bb_coarse_long",
+  "variant": "baffled_baseline",
+  "snapshot_file": "snapshot_avg_3d.bin",
+  "grid": {
+    "nx": 193,
+    "ny": 91,
+    "nz": 91,
+    "lx": 0.127,
+    "ly": 0.06,
+    "lz": 0.06,
+    "dx_mm": 0.6580310880829016,
+    "dy_mm": 0.6593406593406593,
+    "dz_mm": 0.6593406593406593,
+    "cells": 1598233
+  },
+  "step": 10000,
+  "meta": {
+    "case_id": "quarter_baffled_baseline_coarse_u0.020000",
+    "case_name": "Quarter-sector manifold baffled_baseline coarse",
+    "backend": "GPU-LBM-3D (Metal)",
+    "nx": 193,
+    "ny": 91,
+    "nz": 91,
+    "reynolds": 60000.0,
+    "steps_requested": 10000,
+    "steps_completed": 10000,
+    "max_speed": 0.14410341,
+    "residual": 0.43877718,
+    "cd": 1410.2499,
+    "cl": -1216.7986,
+    "diverged": false,
+    "elapsed_ms": 189761,
+    "flux_history": [],
+    "force_history": [
+      {
+        "cd": 658.448974609375,
+        "cl": -62.06559371948242,
+        "cz": -61.7230339050293,
+        "step": 7000
+      },
+      {
+        "cd": 1302.2640380859375,
+        "cl": -1112.9732666015625,
+        "cz": -1112.83837890625,
+        "step": 7250
+      },
+      {
+        "cd": 260.78839111328125,
+        "cl": 484.56494140625,
+        "cz": 484.7350769042969,
+        "step": 7500
+      },
+      {
+        "cd": 1612.0411376953125,
+        "cl": -1585.1488037109375,
+        "cz": -1584.9129638671875,
+        "step": 7750
+      },
+      {
+        "cd": 313.14141845703125,
+        "cl": 427.3347473144531,
+        "cz": 427.5703125,
+        "step": 8000
+      },
+      {
+        "cd": 1356.703369140625,
+        "cl": -1115.14306640625,
+        "cz": -1114.9613037109375,
+        "step": 8250
+      },
+      {
+        "cd": 832.552734375,
+        "cl": -343.1446533203125,
+        "cz": -342.96710205078125,
+        "step": 8500
+      },
+      {
+        "cd": 745.3313598632812,
+        "cl": -187.8509979248047,
+        "cz": -187.5607147216797,
+        "step": 8750
+      },
+      {
+        "cd": 1521.3094482421875,
+        "cl": -1417.884765625,
+        "cz": -1417.61767578125,
+        "step": 9000
+      },
+      {
+        "cd": 208.62074279785156,
+        "cl": 617.2802124023438,
+        "cz": 617.5464477539062,
+        "step": 9250
+      },
+      {
+        "cd": 1730.215087890625,
+        "cl": -1717.9482421875,
+        "cz": -1717.8896484375,
+        "step": 9500
+      },
+      {
+        "cd": 210.13998413085938,
+        "cl": 646.8573608398438,
+        "cz": 646.718017578125,
+        "step": 9750
+      },
+      {
+        "cd": 1410.2498779296875,
+        "cl": -1216.798583984375,
+        "cz": -1216.4759521484375,
+        "step": 10000
+      }
+    ]
+  },
+  "verification_verdict": null,
+  "u_scale_m_s_per_lat": 280.0,
+  "mass_flux_method": "time-averaged rho*u momentum artifact (momentum_x_avg_3d.bin); fallback sum(rho_local * u * U_SCALE) * RHO_water * cell_area",
+  "planes": {
+    "inlet": {
+      "ix": 2,
+      "fluid_cells": 461,
+      "p_mean_pa": 1064331.8740208016,
+      "p_area_weighted_pa": 1064331.8740208016,
+      "rho_mean_lattice": 1.0408086375921253,
+      "m_dot_quarter_kg_s": 1.1592326324528788,
+      "u_mean_phys_m_s": 5.5685251834650815
+    },
+    "outlet": {
+      "ix": 190,
+      "fluid_cells": 6502,
+      "p_mean_pa": -221.09370566491575,
+      "p_area_weighted_pa": -221.09370566491575,
+      "rho_mean_lattice": 0.9999915604699908,
+      "m_dot_quarter_kg_s": 0.896744057959421,
+      "u_mean_phys_m_s": 0.31789548317983457
+    },
+    "baffle_upstream": {
+      "ix": 94,
+      "fluid_cells": 6239,
+      "p_mean_pa": 1034967.7201012346,
+      "p_area_weighted_pa": 1034967.7201012346,
+      "rho_mean_lattice": 1.0396827576461942,
+      "m_dot_quarter_kg_s": 1.0129307088805546,
+      "u_mean_phys_m_s": 0.3598602996225796
+    },
+    "plenum_between_baffle_faceplate": {
+      "ix": 121,
+      "fluid_cells": 6502,
+      "p_mean_pa": 1022994.3504713717,
+      "p_area_weighted_pa": 1022994.3504713717,
+      "rho_mean_lattice": 1.0392236739662895,
+      "m_dot_quarter_kg_s": 1.0729172086985626,
+      "u_mean_phys_m_s": 0.3659874228313994
+    },
+    "downstream_5mm": {
+      "ix": 162,
+      "fluid_cells": 6502,
+      "p_mean_pa": -3235.652808549732,
+      "p_area_weighted_pa": -3235.652808549732,
+      "rho_mean_lattice": 0.999875974908164,
+      "m_dot_quarter_kg_s": 0.9906284187495061,
+      "u_mean_phys_m_s": 0.3512181387000908
+    }
+  },
+  "dp_total_pa": 1064552.9677264665,
+  "dp_total_mpa": 1.0645529677264665,
+  "dp_orifice_pa": 1026230.0032799214,
+  "dp_orifice_mpa": 1.0262300032799214,
+  "mass_flow_in_kg_s": 4.636930529811515,
+  "mass_flow_out_kg_s": 3.586976231837684,
+  "mass_flow_out_plane_momentum_kg_s": 3.586976231837684,
+  "mass_flow_ports_kg_s": 4.403557781062474,
+  "mass_err_in_out_pct": 22.6433044709969,
+  "mass_err_in_out_plane_momentum_pct": 22.6433044709969,
+  "mass_out_closure": null,
+  "mass_err_in_ports_pct": 5.032914494807559,
+  "cd_overall": 0.33339928131785773,
+  "cd_orifice": 0.3395673637313639,
+  "reynolds_orifice": 40784.20349079515,
+  "reynolds_inlet": 177481.45734445195,
+  "v_orifice_mean_m_s": 14.624166868657579,
+  "maldistribution": {
+    "mean_kg_s": 0.08986852614413213,
+    "rms_pct": 4.993314556110478,
+    "max_pct": 26.281835314888667,
+    "max_min_ratio": 1.4342262213144388,
+    "ring_stats": {
+      "Center": {
+        "count": 1,
+        "mean_kg_s": 0.06624942810301365,
+        "min_kg_s": 0.06624942810301365,
+        "max_kg_s": 0.06624942810301365,
+        "norm_pct": 73.71816468511133
+      },
+      "Ring 1": {
+        "count": 8,
+        "mean_kg_s": 0.08661773672663411,
+        "min_kg_s": 0.08502782634853762,
+        "max_kg_s": 0.08830584020705351,
+        "norm_pct": 96.3827275721821
+      },
+      "Ring 2": {
+        "count": 16,
+        "mean_kg_s": 0.09033352089731032,
+        "min_kg_s": 0.08660158821807096,
+        "max_kg_s": 0.09303572488137071,
+        "norm_pct": 100.51741668983469
+      },
+      "Ring 3": {
+        "count": 24,
+        "mean_kg_s": 0.09162625519955929,
+        "min_kg_s": 0.0893510108455897,
+        "max_kg_s": 0.09501666693242786,
+        "norm_pct": 101.95588948750323
+      }
+    },
+    "port_flows": [
+      {
+        "ring": "Center",
+        "x_mm": 0.0,
+        "y_mm": 0.0,
+        "quarter_key_mm": [
+          0.0,
+          0.0
+        ],
+        "mirror_fraction": 0.25,
+        "m_dot_kg_s": 0.06624942810301365,
+        "v_exit_m_s": 10.780667416062482,
+        "fluid_cells": 3
+      },
+      {
+        "ring": "Ring 1",
+        "x_mm": 20.0,
+        "y_mm": 0.0,
+        "quarter_key_mm": [
+          20.0,
+          0.0
+        ],
+        "mirror_fraction": 0.5,
+        "m_dot_kg_s": 0.08830584020705351,
+        "v_exit_m_s": 14.36987339253569,
+        "fluid_cells": 7
+      },
+      {
+        "ring": "Ring 1",
+        "x_mm": 14.142135623730953,
+        "y_mm": 14.14213562373095,
+        "quarter_key_mm": [
+          14.142,
+          14.142
+        ],
+        "mirror_fraction": 1.0,
+        "m_dot_kg_s": 0.08502782634853762,
+        "v_exit_m_s": 13.836447245234412,
+        "fluid_cells": 13
+      },
+      {
+        "ring": "Ring 1",
+        "x_mm": 1.2246467991473533e-15,
+        "y_mm": 20.0,
+        "quarter_key_mm": [
+          0.0,
+          20.0
+        ],
+        "mirror_fraction": 0.5,
+        "m_dot_kg_s": 0.08810945400240772,
+        "v_exit_m_s": 14.337915767873676,
+        "fluid_cells": 7
+      },
+      {
+        "ring": "Ring 1",
+        "x_mm": -14.14213562373095,
+        "y_mm": 14.142135623730953,
+        "quarter_key_mm": [
+          14.142,
+          14.142
+        ],
+        "mirror_fraction": 1.0,
+        "m_dot_kg_s": 0.08502782634853762,
+        "v_exit_m_s": 13.836447245234412,
+        "fluid_cells": 13
+      },
+      {
+        "ring": "Ring 1",
+        "x_mm": -20.0,
+        "y_mm": 2.4492935982947065e-15,
+        "quarter_key_mm": [
+          20.0,
+          0.0
+        ],
+        "mirror_fraction": 0.5,
+        "m_dot_kg_s": 0.08830584020705351,
+        "v_exit_m_s": 14.36987339253569,
+        "fluid_cells": 7
+      },
+      {
+        "ring": "Ring 1",
+        "x_mm": -14.142135623730955,
+        "y_mm": -14.14213562373095,
+        "quarter_key_mm": [
+          14.142,
+          14.142
+        ],
+        "mirror_fraction": 1.0,
+        "m_dot_kg_s": 0.08502782634853762,
+        "v_exit_m_s": 13.836447245234412,
+        "fluid_cells": 13
+      },
+      {
+        "ring": "Ring 1",
+        "x_mm": -3.673940397442059e-15,
+        "y_mm": -20.0,
+        "quarter_key_mm": [
+          0.0,
+          20.0
+        ],
+        "mirror_fraction": 0.5,
+        "m_dot_kg_s": 0.08810945400240772,
+        "v_exit_m_s": 14.337915767873676,
+        "fluid_cells": 7
+      },
+      {
+        "ring": "Ring 1",
+        "x_mm": 14.142135623730947,
+        "y_mm": -14.142135623730955,
+        "quarter_key_mm": [
+          14.142,
+          14.142
+        ],
+        "mirror_fraction": 1.0,
+        "m_dot_kg_s": 0.08502782634853762,
+        "v_exit_m_s": 13.836447245234412,
+        "fluid_cells": 13
+      },
+      {
+        "ring": "Ring 2",
+        "x_mm": 36.0,
+        "y_mm": 0.0,
+        "quarter_key_mm": [
+          36.0,
+          0.0
+        ],
+        "mirror_fraction": 0.5,
+        "m_dot_kg_s": 0.08688845703800685,
+        "v_exit_m_s": 14.139224812100295,
+        "fluid_cells": 7
+      },
+      {
+        "ring": "Ring 2",
+        "x_mm": 33.25966317040632,
+        "y_mm": 13.776603565143231,
+        "quarter_key_mm": [
+          33.26,
+          13.777
+        ],
+        "mirror_fraction": 1.0,
+        "m_dot_kg_s": 0.09265291849875122,
+        "v_exit_m_s": 15.077266748769752,
+        "fluid_cells": 15
+      },
+      {
+        "ring": "Ring 2",
+        "x_mm": 25.45584412271571,
+        "y_mm": 25.455844122715707,
+        "quarter_key_mm": [
+          25.456,
+          25.456
+        ],
+        "mirror_fraction": 1.0,
+        "m_dot_kg_s": 0.08890041758108047,
+        "v_exit_m_s": 14.46662805300662,
+        "fluid_cells": 14
+      },
+      {
+        "ring": "Ring 2",
+        "x_mm": 13.776603565143233,
+        "y_mm": 33.25966317040632,
+        "quarter_key_mm": [
+          13.777,
+          33.26
+        ],
+        "mirror_fraction": 1.0,
+        "m_dot_kg_s": 0.09303572488137071,
+        "v_exit_m_s": 15.139560241920359,
+        "fluid_cells": 15
+      },
+      {
+        "ring": "Ring 2",
+        "x_mm": 2.2043642384652354e-15,
+        "y_mm": 36.0,
+        "quarter_key_mm": [
+          0.0,
+          36.0
+        ],
+        "mirror_fraction": 0.5,
+        "m_dot_kg_s": 0.08660158821807096,
+        "v_exit_m_s": 14.092543090788554,
+        "fluid_cells": 7
+      },
+      {
+        "ring": "Ring 2",
+        "x_mm": -13.77660356514323,
+        "y_mm": 33.25966317040632,
+        "quarter_key_mm": [
+          13.777,
+          33.26
+        ],
+        "mirror_fraction": 1.0,
+        "m_dot_kg_s": 0.09303572488137071,
+        "v_exit_m_s": 15.139560241920359,
+        "fluid_cells": 15
+      },
+      {
+        "ring": "Ring 2",
+        "x_mm": -25.455844122715707,
+        "y_mm": 25.45584412271571,
+        "quarter_key_mm": [
+          25.456,
+          25.456
+        ],
+        "mirror_fraction": 1.0,
+        "m_dot_kg_s": 0.08890041758108047,
+        "v_exit_m_s": 14.46662805300662,
+        "fluid_cells": 14
+      },
+      {
+        "ring": "Ring 2",
+        "x_mm": -33.25966317040632,
+        "y_mm": 13.776603565143235,
+        "quarter_key_mm": [
+          33.26,
+          13.777
+        ],
+        "mirror_fraction": 1.0,
+        "m_dot_kg_s": 0.09265291849875122,
+        "v_exit_m_s": 15.077266748769752,
+        "fluid_cells": 15
+      },
+      {
+        "ring": "Ring 2",
+        "x_mm": -36.0,
+        "y_mm": 4.408728476930471e-15,
+        "quarter_key_mm": [
+          36.0,
+          0.0
+        ],
+        "mirror_fraction": 0.5,
+        "m_dot_kg_s": 0.08688845703800685,
+        "v_exit_m_s": 14.139224812100295,
+        "fluid_cells": 7
+      },
+      {
+        "ring": "Ring 2",
+        "x_mm": -33.25966317040632,
+        "y_mm": -13.776603565143228,
+        "quarter_key_mm": [
+          33.26,
+          13.777
+        ],
+        "mirror_fraction": 1.0,
+        "m_dot_kg_s": 0.09265291849875122,
+        "v_exit_m_s": 15.077266748769752,
+        "fluid_cells": 15
+      },
+      {
+        "ring": "Ring 2",
+        "x_mm": -25.455844122715714,
+        "y_mm": -25.455844122715707,
+        "quarter_key_mm": [
+          25.456,
+          25.456
+        ],
+        "mirror_fraction": 1.0,
+        "m_dot_kg_s": 0.08890041758108047,
+        "v_exit_m_s": 14.46662805300662,
+        "fluid_cells": 14
+      },
+      {
+        "ring": "Ring 2",
+        "x_mm": -13.776603565143251,
+        "y_mm": -33.259663170406306,
+        "quarter_key_mm": [
+          13.777,
+          33.26
+        ],
+        "mirror_fraction": 1.0,
+        "m_dot_kg_s": 0.09303572488137071,
+        "v_exit_m_s": 15.139560241920359,
+        "fluid_cells": 15
+      },
+      {
+        "ring": "Ring 2",
+        "x_mm": -6.613092715395707e-15,
+        "y_mm": -36.0,
+        "quarter_key_mm": [
+          0.0,
+          36.0
+        ],
+        "mirror_fraction": 0.5,
+        "m_dot_kg_s": 0.08660158821807096,
+        "v_exit_m_s": 14.092543090788554,
+        "fluid_cells": 7
+      },
+      {
+        "ring": "Ring 2",
+        "x_mm": 13.77660356514324,
+        "y_mm": -33.25966317040631,
+        "quarter_key_mm": [
+          13.777,
+          33.26
+        ],
+        "mirror_fraction": 1.0,
+        "m_dot_kg_s": 0.09303572488137071,
+        "v_exit_m_s": 15.139560241920359,
+        "fluid_cells": 15
+      },
+      {
+        "ring": "Ring 2",
+        "x_mm": 25.455844122715703,
+        "y_mm": -25.455844122715714,
+        "quarter_key_mm": [
+          25.456,
+          25.456
+        ],
+        "mirror_fraction": 1.0,
+        "m_dot_kg_s": 0.08890041758108047,
+        "v_exit_m_s": 14.46662805300662,
+        "fluid_cells": 14
+      },
+      {
+        "ring": "Ring 2",
+        "x_mm": 33.259663170406306,
+        "y_mm": -13.776603565143253,
+        "quarter_key_mm": [
+          33.26,
+          13.777
+        ],
+        "mirror_fraction": 1.0,
+        "m_dot_kg_s": 0.09265291849875122,
+        "v_exit_m_s": 15.077266748769752,
+        "fluid_cells": 15
+      },
+      {
+        "ring": "Ring 3",
+        "x_mm": 50.0,
+        "y_mm": 0.0,
+        "quarter_key_mm": [
+          50.0,
+          0.0
+        ],
+        "mirror_fraction": 0.5,
+        "m_dot_kg_s": 0.09095856805554907,
+        "v_exit_m_s": 14.801547710319825,
+        "fluid_cells": 7
+      },
+      {
+        "ring": "Ring 3",
+        "x_mm": 48.29629131445342,
+        "y_mm": 12.940952255126037,
+        "quarter_key_mm": [
+          48.296,
+          12.940999999999999
+        ],
+        "mirror_fraction": 1.0,
+        "m_dot_kg_s": 0.08960841003877495,
+        "v_exit_m_s": 14.58183857539206,
+        "fluid_cells": 14
+      },
+      {
+        "ring": "Ring 3",
+        "x_mm": 43.30127018922194,
+        "y_mm": 24.999999999999996,
+        "quarter_key_mm": [
+          43.301,
+          25.0
+        ],
+        "mirror_fraction": 1.0,
+        "m_dot_kg_s": 0.09501666693242786,
+        "v_exit_m_s": 15.461915891386989,
+        "fluid_cells": 14
+      },
+      {
+        "ring": "Ring 3",
+        "x_mm": 35.355339059327385,
+        "y_mm": 35.35533905932738,
+        "quarter_key_mm": [
+          35.355,
+          35.355
+        ],
+        "mirror_fraction": 1.0,
+        "m_dot_kg_s": 0.0893510108455897,
+        "v_exit_m_s": 14.53995240106044,
+        "fluid_cells": 13
+      },
+      {
+        "ring": "Ring 3",
+        "x_mm": 25.000000000000007,
+        "y_mm": 43.30127018922193,
+        "quarter_key_mm": [
+          25.0,
+          43.301
+        ],
+        "mirror_fraction": 1.0,
+        "m_dot_kg_s": 0.09482668985287535,
+        "v_exit_m_s": 15.431001213781833,
+        "fluid_cells": 14
+      },
+      {
+        "ring": "Ring 3",
+        "x_mm": 12.940952255126037,
+        "y_mm": 48.29629131445342,
+        "quarter_key_mm": [
+          12.940999999999999,
+          48.296
+        ],
+        "mirror_fraction": 1.0,
+        "m_dot_kg_s": 0.09006186113013655,
+        "v_exit_m_s": 14.655627973208727,
+        "fluid_cells": 14
+      },
+      {
+        "ring": "Ring 3",
+        "x_mm": 3.061616997868383e-15,
+        "y_mm": 50.0,
+        "quarter_key_mm": [
+          0.0,
+          50.0
+        ],
+        "mirror_fraction": 0.5,
+        "m_dot_kg_s": 0.09082721673955373,
+        "v_exit_m_s": 14.780173112939059,
+        "fluid_cells": 7
+      },
+      {
+        "ring": "Ring 3",
+        "x_mm": -12.940952255126032,
+        "y_mm": 48.29629131445342,
+        "quarter_key_mm": [
+          12.940999999999999,
+          48.296
+        ],
+        "mirror_fraction": 1.0,
+        "m_dot_kg_s": 0.09006186113013655,
+        "v_exit_m_s": 14.655627973208727,
+        "fluid_cells": 14
+      },
+      {
+        "ring": "Ring 3",
+        "x_mm": -24.999999999999993,
+        "y_mm": 43.30127018922194,
+        "quarter_key_mm": [
+          25.0,
+          43.301
+        ],
+        "mirror_fraction": 1.0,
+        "m_dot_kg_s": 0.09482668985287535,
+        "v_exit_m_s": 15.431001213781833,
+        "fluid_cells": 14
+      },
+      {
+        "ring": "Ring 3",
+        "x_mm": -35.35533905932738,
+        "y_mm": 35.355339059327385,
+        "quarter_key_mm": [
+          35.355,
+          35.355
+        ],
+        "mirror_fraction": 1.0,
+        "m_dot_kg_s": 0.0893510108455897,
+        "v_exit_m_s": 14.53995240106044,
+        "fluid_cells": 13
+      },
+      {
+        "ring": "Ring 3",
+        "x_mm": -43.30127018922194,
+        "y_mm": 24.999999999999996,
+        "quarter_key_mm": [
+          43.301,
+          25.0
+        ],
+        "mirror_fraction": 1.0,
+        "m_dot_kg_s": 0.09501666693242786,
+        "v_exit_m_s": 15.461915891386989,
+        "fluid_cells": 14
+      },
+      {
+        "ring": "Ring 3",
+        "x_mm": -48.29629131445341,
+        "y_mm": 12.940952255126051,
+        "quarter_key_mm": [
+          48.296,
+          12.940999999999999
+        ],
+        "mirror_fraction": 1.0,
+        "m_dot_kg_s": 0.08960841003877495,
+        "v_exit_m_s": 14.58183857539206,
+        "fluid_cells": 14
+      },
+      {
+        "ring": "Ring 3",
+        "x_mm": -50.0,
+        "y_mm": 6.123233995736766e-15,
+        "quarter_key_mm": [
+          50.0,
+          0.0
+        ],
+        "mirror_fraction": 0.5,
+        "m_dot_kg_s": 0.09095856805554907,
+        "v_exit_m_s": 14.801547710319825,
+        "fluid_cells": 7
+      },
+      {
+        "ring": "Ring 3",
+        "x_mm": -48.29629131445342,
+        "y_mm": -12.94095225512604,
+        "quarter_key_mm": [
+          48.296,
+          12.940999999999999
+        ],
+        "mirror_fraction": 1.0,
+        "m_dot_kg_s": 0.08960841003877495,
+        "v_exit_m_s": 14.58183857539206,
+        "fluid_cells": 14
+      },
+      {
+        "ring": "Ring 3",
+        "x_mm": -43.301270189221945,
+        "y_mm": -24.99999999999999,
+        "quarter_key_mm": [
+          43.301,
+          25.0
+        ],
+        "mirror_fraction": 1.0,
+        "m_dot_kg_s": 0.09501666693242786,
+        "v_exit_m_s": 15.461915891386989,
+        "fluid_cells": 14
+      },
+      {
+        "ring": "Ring 3",
+        "x_mm": -35.3553390593274,
+        "y_mm": -35.355339059327356,
+        "quarter_key_mm": [
+          35.355,
+          35.355
+        ],
+        "mirror_fraction": 1.0,
+        "m_dot_kg_s": 0.0893510108455897,
+        "v_exit_m_s": 14.53995240106044,
+        "fluid_cells": 13
+      },
+      {
+        "ring": "Ring 3",
+        "x_mm": -25.00000000000002,
+        "y_mm": -43.30127018922192,
+        "quarter_key_mm": [
+          25.0,
+          43.301
+        ],
+        "mirror_fraction": 1.0,
+        "m_dot_kg_s": 0.09482668985287535,
+        "v_exit_m_s": 15.431001213781833,
+        "fluid_cells": 14
+      },
+      {
+        "ring": "Ring 3",
+        "x_mm": -12.940952255126032,
+        "y_mm": -48.29629131445342,
+        "quarter_key_mm": [
+          12.940999999999999,
+          48.296
+        ],
+        "mirror_fraction": 1.0,
+        "m_dot_kg_s": 0.09006186113013655,
+        "v_exit_m_s": 14.655627973208727,
+        "fluid_cells": 14
+      },
+      {
+        "ring": "Ring 3",
+        "x_mm": -9.184850993605149e-15,
+        "y_mm": -50.0,
+        "quarter_key_mm": [
+          0.0,
+          50.0
+        ],
+        "mirror_fraction": 0.5,
+        "m_dot_kg_s": 0.09082721673955373,
+        "v_exit_m_s": 14.780173112939059,
+        "fluid_cells": 7
+      },
+      {
+        "ring": "Ring 3",
+        "x_mm": 12.940952255126016,
+        "y_mm": -48.29629131445343,
+        "quarter_key_mm": [
+          12.940999999999999,
+          48.296
+        ],
+        "mirror_fraction": 1.0,
+        "m_dot_kg_s": 0.09006186113013655,
+        "v_exit_m_s": 14.655627973208727,
+        "fluid_cells": 14
+      },
+      {
+        "ring": "Ring 3",
+        "x_mm": 25.000000000000007,
+        "y_mm": -43.30127018922193,
+        "quarter_key_mm": [
+          25.0,
+          43.301
+        ],
+        "mirror_fraction": 1.0,
+        "m_dot_kg_s": 0.09482668985287535,
+        "v_exit_m_s": 15.431001213781833,
+        "fluid_cells": 14
+      },
+      {
+        "ring": "Ring 3",
+        "x_mm": 35.35533905932737,
+        "y_mm": -35.355339059327385,
+        "quarter_key_mm": [
+          35.355,
+          35.355
+        ],
+        "mirror_fraction": 1.0,
+        "m_dot_kg_s": 0.0893510108455897,
+        "v_exit_m_s": 14.53995240106044,
+        "fluid_cells": 13
+      },
+      {
+        "ring": "Ring 3",
+        "x_mm": 43.30127018922192,
+        "y_mm": -25.00000000000002,
+        "quarter_key_mm": [
+          43.301,
+          25.0
+        ],
+        "mirror_fraction": 1.0,
+        "m_dot_kg_s": 0.09501666693242786,
+        "v_exit_m_s": 15.461915891386989,
+        "fluid_cells": 14
+      },
+      {
+        "ring": "Ring 3",
+        "x_mm": 48.296291314453406,
+        "y_mm": -12.940952255126078,
+        "quarter_key_mm": [
+          48.296,
+          12.940999999999999
+        ],
+        "mirror_fraction": 1.0,
+        "m_dot_kg_s": 0.08960841003877495,
+        "v_exit_m_s": 14.58183857539206,
+        "fluid_cells": 14
+      }
+    ]
+  },
+  "loss_breakdown": {
+    "inlet_dome_pa": 29364.153919567005,
+    "baffle_pa": 11973.369629862951,
+    "orifices_pa": 1023215.4441770366,
+    "inlet_dome_pct": 2.7583553669742837,
+    "baffle_pct": 1.1247321639085854,
+    "orifices_pct": 96.11691246911714
+  }
+}

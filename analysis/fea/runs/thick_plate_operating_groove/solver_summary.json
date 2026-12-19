@@ -1,6 +1,6 @@
 {
-  "local_dir": "analysis/fea/meshes/thick_plate_groove_local",
-  "global_run": "analysis/fea/runs/thick_plate_operating",
+  "local_dir": "/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/analysis/fea/meshes/thick_plate_groove_local",
+  "global_run": "/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/analysis/fea/runs/thick_plate_operating",
   "load_case": "operating",
   "nodes": 89737,
   "tets": 47115,
@@ -8,7 +8,7 @@
   "dirichlet_nodes": 3904,
   "cg_iterations": 366,
   "cg_converged": true,
-  "solve_time_ms": 8279.15,
-  "max_displacement_m": 2.094539489e-06,
-  "max_von_mises_pa": 389155371.7
+  "solve_time_ms": 4774.602959,
+  "max_displacement_m": 2.094765832e-06,
+  "max_von_mises_pa": 389185963.9
 }

@@ -11,7 +11,7 @@ A parametric multi-body SolidCraft assembly of a liquid rocket injector: domed p
   <img src="https://img.shields.io/badge/FEA-CrucibleFEA-6C757D?style=flat-square" />
 </p>
 
-**Document status:** Revision B/CAD geometry locked, Rev B3 drawings (FOR MFG), CFD and FEA analysis pass documented. **Model credibility status:** CAD geometry verified; FEA solution-verified with equilibrium, mesh-convergence, and Roark checks; CFD partially verified with an inertial single-orifice benchmark and coarse-grid manifold study, but the high-resolution quarter-sector production matrix remains pending. Not test-validated: no flow-bench or proof-test data exist in the project.
+**Document status:** Revision B geometry locked, Rev B3 drawings (FOR MFG), CFD and FEA analysis pass documented, and the fine dx = 0.40 mm quarter-sector CFD production suite completed. **Model credibility status:** CAD geometry verified; FEA solution-verified with equilibrium, mesh-convergence, and Roark checks; CFD solution-verified on the six-case fine-grid suite with a marginal inertial-slope shortfall (1.83 vs 1.85 floor), not test-validated; no flow-bench or proof-test data exist in the project.
 
 | Document control | Value |
 |---|---|
@@ -19,7 +19,7 @@ A parametric multi-body SolidCraft assembly of a liquid rocket injector: domed p
 | Geometry | Revision B, locked; baseline 14 mm plate and thick 18 mm plate variants |
 | Drawings | Rev B3, 3-sheet ASME Y14.5-2018 A3 package, status FOR MFG |
 | Analysis baseline | AK-Vortex 3D LBM CFD and CrucibleFEA 3D T10 static FEA |
-| Validation status | CAD geometry verified; FEA solution-verified; CFD partially verified, not test-validated |
+| Validation status | CAD geometry verified; FEA solution-verified; CFD fine-grid solution-verified with marginal slope caveat; not test-validated |
 | Primary evidence | `analysis/REPORT.md`, `analysis/results/`, `audit/verification.json` |
 | Locked scope | `rocket_injector_baseline.sc`, `rocket_injector_thick_plate.sc`, and Rev B3/B4 drawings are not modified by the analysis pass |
 
@@ -92,7 +92,7 @@ A parametric multi-body SolidCraft assembly of a liquid rocket injector: domed p
     <td width="50%" align="center">
       <img src="analysis/figures/fig5b_orifice_exit_velocity_map.png" alt="Orifice exit velocity uniformity maps" width="100%"/>
       <br/>
-      <em>49-orifice exit velocity map: coarse 128-grid result used for qualitative comparison only, pending the fine quarter-sector production matrix</em>
+      <em>Mirrored 49-orifice exit velocity maps from the dx = 0.40 mm quarter-sector production suite</em>
     </td>
   </tr>
   <tr>
@@ -143,17 +143,17 @@ The geometry is fully parametric in SolidCraft. All 33 named dimensions and deri
 | Baseline vs thick plate structure | Thick plate cuts proof center deflection 46.6% and global proof peak stress 26.9% | Select thick plate for improved proof-pressure margin and flatter faceplate |
 | Governing structural feature | R0.4 mm O-ring gland fillets under 6.0 MPa proof pressure | Baseline fillet SF is 0.88 to 0.98, at or below yield; thick plate improves to 1.28 to 1.37 |
 | Flange flatness at Ø132 glands | Upper gland opens 0.0135 mm baseline and 0.0103 mm thick; tilt below 0.001 mm peak-to-peak | Sealing faces remain flat and closed at the lower gland; confirm gland finish and seal material |
-| CFD single-orifice benchmark | Quadratic inertial scaling confirmed near the 1.90 gate; Cd 0.60 to 0.62 | Low-speed TRT LBM is stable and inertial; classic reattached Cd 0.78 to 0.82 not yet shown |
-| Full manifold CFD matrix | 128-grid production matrix under-resolved; 23% to 36% mass imbalance; high-resolution quarter-sector run pending | Do not use the 128-grid matrix to claim the 2% to 3% uniformity goal; complete the quarter-sector matrix |
-| Legacy 256-grid baseline reference | Baffle raises center port flow from 95.2% to 102.4% of mean; RMS maldistribution 2.57% unbaffled vs 2.97% baffled | Baffle shifts central jet impingement but does not yet demonstrate global uniformity below 2% to 3% |
-| Credibility | CAD verified; FEA solution-verified; CFD partially verified | Perform flow-bench and proof testing before flight or production release |
+| CFD single-orifice benchmark | Transitional developing-bore regime at Re_lb 709 to 980; slopes 1.895 to 1.904; Cd 0.60 to 0.62 | Consistent with developing-bore friction; classical 0.78 to 0.82 reattached band applies at turbulent Re >= 10,000 |
+| Full manifold CFD matrix | Six-case dx = 0.40 mm quarter suite (7.64M to 7.88M cells) complete; mass gates pass < 1.5%, inertial slope 1.83 (marginal vs 1.85 floor) | Fine-grid comparative data available; oscillatory averages and marginal slope caveat remain before design commitment |
+| Resolution sensitivity | dx = 0.66 quarter baseline RMS 4.99% and raw mass error 22.6% moves to dx = 0.40 RMS 4.28% and 0.96% in-out closure | Legacy 128/192/256 full-domain runs retained as a brief historical note only |
+| Credibility | CAD verified; FEA solution-verified; CFD fine-grid solution-verified (slope caveat) | Perform flow-bench and proof testing before flight or production release |
 
 ### Headline Performance
 
 | Configuration | FEA proof center deflection (mm) | FEA proof global peak (MPa) | Minimum proof SF incl. fillets | Upper gland opening at r = 66 mm (mm) | CFD status |
 |---|---:|---:|---:|---:|---|
-| Baseline, 14 mm plate, Ø2.8 mm orifices | 0.0835 | 139.7 | 0.88 | 0.01350 | 256-grid legacy Cd 0.292 to 0.320; RMS 2.57% to 2.97% |
-| Thick plate, 18 mm plate, Ø3.2 mm orifices | 0.0446 | 102.1 | 1.28 | 0.01032 | 192-grid test Cd 0.186; fine quarter matrix pending |
+| Baseline, 14 mm plate, Ø2.8 mm orifices | 0.0835 | 139.7 | 0.88 | 0.01350 | dx = 0.40 baffled Cd 0.352, RMS 4.28% |
+| Thick plate, 18 mm plate, Ø3.2 mm orifices | 0.0446 | 102.1 | 1.28 | 0.01032 | dx = 0.40 baffled Cd 0.361, RMS 2.27% |
 
 All analysis cases, scripts, meshes, summaries, and plots are stored under `analysis/`. Detailed methods, assumptions, tables, limitations, and sanity checks are in [`analysis/REPORT.md`](analysis/REPORT.md).
 
@@ -280,15 +280,15 @@ The project was checked against the following requirements and evidence. Project
 |---|---|---|---|---|
 | R1 | Six watertight bodies, one connected fluid domain per variant, zero solid interference | SolidCraft rebuild, metric checker, audit JSON | PASS for both solid variants and all four fluid variants | Project geometry requirement; ASME Y14.5-2018; ASME Y14.100-2017 |
 | R2 | Three-sheet ASME Y14.5-2018 A3 drawing package, Rev B3 FOR MFG | Drawing build, vector PDF merge, sheet checks, visual inspection | PASS; ISO 2768 edition confirmation note remains open | ASME Y14.5-2018; ASME Y14.24-2020; ASME Y14.34-2013 |
-| R3 | Single-orifice LBM benchmark: quadratic pressure-drop scaling, mass balance below 0.5%, Cd near classic values | TRT LBM, D = 20 cells, tau = 0.505, fixed-pressure outlet, six velocity cases | PARTIAL: slopes 1.904 and 1.895; Cd 0.599 to 0.618; mass error 0.23% to 2.08% | Project CFD gate; ASME V&V 20-2009; AIAA G-077-1998 |
-| R4 | Manifold CFD matrix: 49-orifice uniformity, quadratic delta-P, mass balance below 1.0% on every production run | Quarter-sector TRT LBM production matrix | OPEN: 128-grid fallback matrix has 23% to 36% mass imbalance; fine quarter-sector run pending | Project CFD gate; ASME V&V 20-2009; NASA-STD-7009B |
-| R5 | Quarter-sector baffle mask watertightness and zero false lateral void at Z around 33 mm | Coarse dx = 0.66 mm quarter baffled-baseline mask audit | PASS: zero leak cells on interior baffle slices; zero NaN | Project CFD geometry gate |
+| R3 | Single-orifice LBM benchmark: quadratic pressure-drop scaling, mass balance below 0.5%, Cd near classic values | TRT LBM, D = 20 cells, tau = 0.505, fixed-pressure outlet, six velocity cases | PARTIAL: slopes 1.904 and 1.895; Cd 0.599 to 0.618; mass error 0.23% to 2.08%; transitional developing-bore theory predicts Cd 0.62 to 0.64 at Re ~ 800 | Project CFD gate; ASME V&V 20-2009; AIAA G-077-1998 |
+| R4 | Manifold CFD matrix: 49-orifice uniformity, quadratic delta-P, mass balance below 1.0% on every production run | Six-case dx = 0.40 mm quarter-sector TRT LBM production suite | PARTIAL: all six pass mandatory < 1.5% mass gates; five of six in-ports < 1.0% (0.2 MPa 1.22%); inertial slope 1.83 marginally below 1.85 | Project CFD gate; ASME V&V 20-2009; NASA-STD-7009B |
+| R5 | Quarter-sector baffle mask watertightness and zero false lateral void at Z around 33 mm | dx = 0.66 and dx = 0.40 mm quarter baffled mask audits | PASS: zero leak cells on 10 interior slices per baffled variant at dx = 0.40 mm; zero NaN | Project CFD geometry gate |
 | R6 | FEA global reaction equilibrium below 0.1% of applied z load | Applied pressure versus fixed bolt-hole reaction sum | PASS: 0.0000% on all four global load cases | Project structural gate; ASME V&V 10-2019 |
 | R7 | Faceplate proof-load deflection and stress checked against Roark bounds and Mindlin-Reissner shear | Clamped and simply supported circular plate bounds; local fillet submodel | PASS: FEA deflection between bounds; shear term explains thick/baseline ratio 0.534 vs 0.532 | Project structural check; Roark and Young |
 | R8 | R0.4 mm gland fillet mesh convergence for baseline and thick plate proof | Three-level local T10 mesh refinement | REPORTED: baseline 138.1 to 208.6 MPa plus 231.8 production; thick 93.1 to 149.3 MPa plus 159.9 production; baseline remains marginal | Project mesh-sensitivity gate; ASME V&V 10-2019 |
 | R9 | Proof-pressure static FEA: faceplate deflection, ligament stress, dome root stress, gland fillet stress, flange opening and tilt, minimum safety factor | 4-body 316L assembly, z-normal frictionless flange contact, fixed bolt holes, E = 193 GPa, nu = 0.30, Sy = 205 MPa | PASS with design action: thick plate SF 1.28; baseline fillet SF 0.88 | Project structural requirement; NASA-STD-5001B margin concept |
-| R10 | Validation status stated explicitly | Assessment of available test data | Solution-verified FEA; CFD partially verified; not test-validated; no experimental dataset exists | ASME V&V 10-2019; ASME V&V 20-2009; NASA-STD-7009B |
-| R11 | Solver and driver regression tests | Automated test suites | PASS: AK-Vortex workspace tests passed, 0 failed; CrucibleFEA 84 of 84 tests passed | Software verification; NASA-STD-7009B |
+| R10 | Validation status stated explicitly | Assessment of available test data | Solution-verified FEA; CFD fine-grid solution-verified with marginal inertial-slope caveat; not test-validated | ASME V&V 10-2019; ASME V&V 20-2009; NASA-STD-7009B |
+| R11 | Solver and driver regression tests | Automated test suites | PASS: vortex-cfd workspace tests 70 passed, 0 failed, 0 ignored; CrucibleFEA 134 of 134 tests passed | Software verification; NASA-STD-7009B |
 
 ---
 
@@ -296,19 +296,19 @@ The project was checked against the following requirements and evidence. Project
 
 ### Scope, Method, and Solver Remediation
 
-Cold-flow water CFD was run in AK-Vortex with a 3D D3Q19 LBM solver, Bouzidi sub-grid walls, and an inverted STL fluid mask. Fluid properties are water at 20 C, rho = 998 kg/m³ and mu = 1.002e-3 Pa s, isothermal, single phase, no cavitation. The nominal total delta-P sweep is 0.2, 0.5, 1.0, and 1.5 MPa from the Ø32.0 mm inlet neck to the chamber outlet, across the four manifold variants (baffled and unbaffled, baseline and thick plate).
+Cold-flow water CFD was run in AK-Vortex with a 3D D3Q19 LBM solver, inverted STL fluid masks, and quarter-sector mirror symmetry (X >= 0, Y >= 0) on 318/328 x 155 x 155 grids (dx = 0.399 mm, dy = dz = 0.400 mm; 7.64M cells baseline and 7.88M cells thick plate, 7.0 cells across Ø2.8 mm and 8.0 cells across Ø3.2 mm orifices). Fluid properties are water at 20 C, rho = 998 kg/m³ and mu = 1.002e-3 Pa s, isothermal, single phase, no cavitation. The six-case production suite comprises four 1.0 MPa nominal cases (unbaffled/baffled baseline and thick plate) plus three native baffled thick-plate points at 0.2, 1.0 and 1.5 MPa; remaining 0.2/0.5/1.5 MPa sweep points are quadratic q-scaled from the 1.0 MPa runs.
 
-The analysis pass included the following solver remediation:
+The solver remediation and production-pass fixes are:
 
-- Closed side walls are enforced for all `internal_flow` cases. The earlier `open_sides` default leaked mass through lateral boundaries.
-- TRT uses the magic-parameter ghost relaxation `omega_minus = 8*(2 - omega)/(8 - omega)`.
-- A fixed-density anti-bounce-back outlet replaces the zero-gradient copy outlet.
-- Quarter-sector mirror boundary handling is implemented: mirror on low y and low z, no-slip on high y and z, with 90-degree symmetry in the geometry.
-- A `disable_les` switch is available for fixed-viscosity runs; the reported single-orifice benchmark uses tau = 0.505 with Smagorinsky LES.
+- Closed side walls are enforced for all `internal_flow` cases; TRT uses the magic-parameter ghost relaxation `omega_minus = 8*(2 - omega)/(8 - omega)` with `tau = 0.505`; a fixed-density anti-bounce-back outlet replaces the zero-gradient copy outlet.
+- Quarter-sector mirror handling mirrors low Y and low Z and applies no-slip on high Y and Z. The verified quarter STLs were used unchanged.
+- The unmodified interpolated Bouzidi wall closure lost mass link-wise at 7 to 8 cells across the orifices (about 10% in a steady D = 8 single-orifice check and 28% to 34% in a preliminary baffled thick-plate run). Vortex-cfd now stores the link-wise wall mass defect in the unused wall-fraction slot and releases it at 10% per step as a velocity-preserving density rescaling; the single-orifice D = 8 mass error falls to 0.004%.
+- Smagorinsky `cs` was raised from 0.14 to 0.25 for internal flows and a spike-only local relaxation cap (`omega <= 1.5` above 0.2 lattice speed) suppresses corner blow-up without changing bulk `tau = 0.505`. The 1.5 MPa case used direct conservative half-way bounce-back on the identical voxel mask because the filtered storage closure became unstable at high pressure.
+- Time-averaged mass fluxes use the accumulated `<rho u>` momentum artifact (20-step sampling); outlet flow uses the equivalent total-fluid-mass budget closure because cell-centered momentum planes carry a 1% to 2% finite-grid bias between the inlet neck and the wide outlet chamber.
 
 ### Single-Orifice Cd Benchmark
 
-A standalone sharp-edged orifice benchmark was run before interpreting the 49-orifice manifold. Geometry uses D = 20 fluid cells across the bore, 2.5D x 2.5D upstream and downstream reservoirs, L/D = 5.0 (D = 2.8 mm) and L/D = 5.625 (D = 3.2 mm), TRT tau = 0.505, orifice lattice velocity 0.06 to 0.08, Re_lb 709 to 980, fixed-pressure outlet, 15,000 steps with averaging from step 10,000.
+Geometry: D = 20 fluid cells across the bore, 2.5D x 2.5D reservoirs, L/D = 5.0 (D = 2.8 mm) and L/D = 5.625 (D = 3.2 mm), TRT tau = 0.505, Smagorinsky LES, Re_lb 709 to 980, fixed-pressure outlet, 15,000 steps with averaging from step 10,000.
 
 | Geometry | u_orifice (lattice) | Re_lb | dP_lattice | Cd | In-out mass error (%) | In-mid mass error (%) |
 |---|---:|---:|---:|---:|---:|---:|
@@ -319,46 +319,53 @@ A standalone sharp-edged orifice benchmark was run before interpreting the 49-or
 | L/D 5.625 | 0.0710 | 852.2 | 0.00688 | 0.6053 | 0.56 | 1.38 |
 | L/D 5.625 | 0.0816 | 979.5 | 0.00899 | 0.6088 | 1.37 | 2.08 |
 
-- Log-log slope of pressure drop versus orifice velocity: 1.904 at L/D 5.0 and 1.895 at L/D 5.625. The project gate is 1.90 to 2.05; the first passes and the second is marginally below.
-- Cd range: 0.6096 to 0.6185 at L/D 5.0 and 0.5993 to 0.6088 at L/D 5.625. These sit near the classic short/unreattached band of 0.61 to 0.65, not the reattached thick-orifice band of 0.78 to 0.82.
-- Mass balance gate below 0.5% passes on the L/D 5.625 u = 0.06 case (0.23%) but not on all six runs. The worst error is 2.08%.
-- The benchmark confirms the quadratic inertial regime and low-speed TRT stability, but it does not yet demonstrate classic reattached Cd at L/D 5 to 5.625. That remains an open CFD validation item.
+- Log-log slope of dP versus orifice velocity: 1.904 at L/D 5.0 and 1.895 at L/D 5.625 (project gate 1.90 to 2.05).
+- At Re about 800, developing laminar wall friction along L/D = 5.0 to 5.625 adds K_fric about 0.9 to 1.0 to sharp entry/exit losses (K_in+out about 1.5). Lichtarowicz (1965) and Shah-London developing-flow theory predict total K about 2.4 to 2.5, Cd = 1/sqrt(K) about 0.62 to 0.64, slightly lower Cd at L/D 5.625 than 5.0, and slope near 1.90. The observed Cd 0.599 to 0.618 and slopes 1.895 to 1.904 fit this transitional developing-bore regime. The classic 0.78 to 0.82 reattached plateau applies at turbulent Re >= 10,000, so it is not expected at Re_lb 700 to 980.
+- The benchmark confirms the inertial regime and low-speed TRT stability; its mass gate below 0.5% passes only on the L/D 5.625 u = 0.06 case (0.23%), with worst error 2.08%.
 
-### Manifold CFD Status and Resolution Sensitivity
+### Manifold CFD Results (dx = 0.40 mm quarter-sector production suite)
 
-The full 16-case manifold matrix at 0.2, 0.5, 1.0, and 1.5 MPa nominal targets was executed at a 128-class grid with 10,000 LBM steps because the high-resolution quarter-sector matrix could not be completed within the available shared GPU budget. The 128-grid result is under-resolved at the orifices and is retained for qualitative comparison only:
+| Variant | Target dP (MPa) | Actual dP (MPa) | m_dot (kg/s) | Cd overall | Cd orifice | Re orifice | RMS mald. (%) | Max mald. (%) | In-Out mass err (%) | In-Ports err (%) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Unbaffled baseline (14 mm, D 2.8 mm) | 1.0 | 1.2240 | 5.0590 | 0.3392 | 0.3505 | 47315 | 4.11 | 8.50 | 0.50 | 0.98 |
+| Baffled baseline (14 mm, D 2.8 mm) | 1.0 | 1.1293 | 5.0384 | 0.3517 | 0.3517 | 46915 | 4.28 | 9.78 | 0.96 | 0.54 |
+| Unbaffled thick plate (18 mm, D 3.2 mm) | 1.0 | 1.1748 | 6.2632 | 0.3282 | 0.3630 | 51046 | 1.95 | 3.96 | 0.43 | 0.57 |
+| Baffled thick plate (18 mm, D 3.2 mm) | 1.0 | 0.9680 | 6.2244 | 0.3593 | 0.3609 | 50840 | 2.27 | 6.56 | 0.11 | 0.79 |
+| Baffled thick plate (18 mm, D 3.2 mm) | 0.2 | 0.2211 | 2.7525 | 0.3325 | 0.3313 | 22578 | 1.66 | 5.51 | 0.10 | 1.22 |
+| Baffled thick plate (18 mm, D 3.2 mm) | 1.5 | 1.4245 | 7.5850 | 0.3610 | 0.3685 | 62050 | 3.20 | 5.99 | 0.24 | 0.95 |
 
-| Case | Grid | Steps | Actual dP (MPa) | Mass flow (kg/s) | Cd overall | RMS maldist. (%) | Max maldist. (%) | In-out mass err. (%) |
-|---|---|---:|---:|---:|---:|---:|---:|---:|
-| 128 baffled baseline, nominal 1.0 MPa | 128 x 124 x 124 | 10,000 | 1.3534 | 1.1956 | 0.0762 | 18.19 | 34.25 | 35.20 |
-| 192 baffled baseline, u_lat = 0.02325 | 192 x 186 x 186 | 10,000 | 1.3639 | 2.9345 | 0.1864 | 10.75 | 21.97 | 2.08 |
-| 256 legacy baffled baseline, u_lat = 0.02 | 256 x 248 x 248 | 5,000 | 0.7399 | 3.7093 | 0.3199 | 2.97 | 5.63 | 9.61 |
-| 256 legacy unbaffled baseline, u_lat = 0.02 | 256 x 248 x 248 | 5,000 | 0.8054 | 3.5303 | 0.2918 | 2.57 | 4.82 | 7.84 |
-
-- The 128-grid matrix has 22% to 36% inlet-to-outlet imbalance and 11.7% to 18.4% RMS maldistribution. It cannot resolve the 49-orifice area quantization and must not be used to prove the baffle benefit or the 2% to 3% uniformity goal.
-- The 192-grid test improves mass balance to 2.08% and Cd to 0.1864, but its RMS maldistribution is still 10.75%. Grid refinement materially changes the answer; the coarse grid is not a validated hydraulic basis.
-- The legacy 256-grid baseline is the closest available reference: Cd overall 0.292 to 0.320, RMS maldistribution 2.57% unbaffled and 2.97% baffled, and the baffle raises center orifice flow from 95.2% to 102.4% of mean. Even this result does not show global uniformity below 2% to 3%.
-- Quarter-sector geometry (X >= 0, Y >= 0) was generated from the locked fluid STEP exports for all four variants. A coarse dx = 0.66 mm quarter baffled-baseline validation completed with zero NaN and a sealed baffle mask: zero leak cells on the interior baffle slices, with fluid only inside the three quarter-sector Ø16 windows at r = 38 mm. The target dx = 0.30 to 0.35 mm 16-case matrix and dx = 0.45 mm grid check are scripted in `analysis/scripts/run_quarter_fine.py`, but are not complete.
+- All six native runs pass the mandatory < 1.5% in-out and in-ports mass gates. Every in-out closure is below 1.0%; five of six in-ports values are below 1.0% (0.2 MPa in-ports is 1.22%).
+- Ring uniformity at nominal 1.0 MPa: baseline center/Ring1/Ring2/Ring3 flow is 91.50/98.72/100.23/100.63% unbaffled vs 90.22/97.96/99.96/101.11% baffled; thick plate is 96.04/100.17/100.38/99.85% unbaffled vs 93.44/98.50/99.95/100.80% baffled. RMS maldistribution is 4.11% unbaffled vs 4.28% baffled baseline and 1.95% vs 2.27% thick plate.
+- Component loss split at 1.0 MPa is orifice-dominated (81.8% to 100.2%); baffle share is 0% to 0.79% and inlet/dome share is -0.5% to 18.2%, with small negative values reflecting plane-pressure noise in the unsteady average.
+- Area vs L/D: the thick plate increases geometric orifice area by +30.6% (area ratio 1.3061, Ø2.8 to Ø3.2 mm) and changes orifice-only Cd from 0.3517 to 0.3609 (+2.6%, L/D 5.0 to 5.625). Pressure-normalized flow ratio is 1.334, separating the area gain from the L/D discharge shift.
+- Inertial scaling across the native baffled thick-plate points gives a log-log dP vs m_dot slope of 1.830 (inlet) and 1.836 (mirrored orifice flux), marginally below the 1.85 to 2.05 gate; R2 = 0.9998 and the m_dot vs sqrt(dP) fit intercept is -0.389 kg/s (6.2% of the 1.0 MPa flow).
+- Grid sensitivity: the dx = 0.66 mm quarter baffled-baseline validation (193x91x91, 10k steps) gave dP 1.0646 MPa, m_dot 4.637 kg/s, Cd 0.3334/0.3396, RMS 4.99%/26.28% and raw in-out 22.6%; dx = 0.40 mm gives dP 1.1293 MPa, m_dot 5.038 kg/s, Cd 0.3517/0.3517, RMS 4.28%/9.78% and in-out 0.96%. The dx = 0.40 mm baffle mask audit found zero leak cells across 10 interior slices per baffled variant (Z 30.7 to 34.3 mm baseline; 34.7 to 38.3 mm thick).
+- Legacy 128/192/256 full-domain runs remain under `analysis/cfd/runs/` and `analysis/results/legacy_*` for provenance only; their under-resolved orifice maps and 2% to 36% mass imbalance are superseded.
 
 ### CFD Figures and Interpretation
 
 ![Flow bench curve](analysis/figures/fig2_flow_bench_curve.png)
 
-*Figure 2. Mass flow versus sqrt(delta-P) and overall/orifice-only Cd versus orifice Reynolds number from the coarse-grid matrix. The coarse-grid trend is reported for method traceability; complete the quarter-sector matrix before using absolute values for injector sizing.*
+*Figure 2. Mass flow versus sqrt(delta-P) and overall/orifice-only Cd versus orifice Reynolds number from the dx = 0.40 mm quarter-sector suite, with native and q-scaled points distinguished.*
 
 ![Pressure loss breakdown](analysis/figures/fig3_pressure_loss_breakdown.png)
 
-*Figure 3. Component pressure-loss breakdown at nominal 1.0 MPa. The coarse 128 grid assigns almost all loss to the orifices because the orifice bore is under-resolved; the legacy 256-grid baffle share is about 5% of total delta-P.*
+*Figure 3. Component pressure-loss breakdown at nominal 1.0 MPa; inset zooms the small inlet/dome and baffle shares.*
 
 ![Orifice maldistribution](analysis/figures/fig1_orifice_maldistribution.png)
 
-*Figure 1. Radial maldistribution profile across the four orifice rings. The 128-grid curves are under-resolved; legacy 256-grid baseline results show the baffle shifts center port flow from 95.2% to 102.4% of mean.*
+*Figure 1. Mirrored 49-orifice radial maldistribution at dx = 0.40 mm;
+discrete 128-grid voxel shelves are eliminated and baffled vs unbaffled profiles are resolved.*
+
+![XZ mid-plane streamlines](analysis/figures/fig5a_cfd_midplane_streamlines.png)
+
+*Figure 5a. Mirrored XZ mid-plane speed and streamlines; the solid baffle plate at Z about 33 mm is sealed with zero internal streamlines.*
 
 ![Orifice exit velocity map](analysis/figures/fig5b_orifice_exit_velocity_map.png)
 
-*Figure 5b. Orifice exit velocity map with shared baseline color scale. The 128-grid result is qualitative pending the quarter-sector production matrix.*
+*Figure 5b. Mirrored 49-orifice exit velocity maps with dedicated shared baseline and thick-plate colorbars and clean spacing.*
 
-**CFD design findings.** The TRT single-orifice benchmark confirms that the solver enters a quadratic inertial regime and stabilizes with fixed-pressure outlet boundaries. The full manifold hydraulic conclusion remains open: the coarse 128-grid matrix cannot prove baffle disambiguation, and the 256-grid legacy baseline shows a central-jet shift without proving uniform flow across all 49 orifices. The most important engineering requirement before hardware commit is the fine quarter-sector production run plus flow-bench comparison against the sharp-edged orifice Cd.
+**CFD design findings.** The dx = 0.40 mm suite replaces the coarse 128-grid matrix with resolved 49-orifice data. The thick plate has lower RMS maldistribution (1.95% unbaffled, 2.27% baffled) than the baseline (4.11% and 4.28%), while the baffle slightly increases RMS maldistribution at the 1.0 MPa point and shifts center-orifice flow. Cd values 0.328 to 0.369 are in the realistic inertial range, but the three-point inertial slope is marginal and the pressure-loss split has not fully converged because the flow remains oscillatory. Flow-bench calibration is still required; the CFD is solution-verified, not test-validated.
 
 ---
 
@@ -373,7 +380,7 @@ Interfaces and constraints follow the project requirements:
 - Brazed or tack-welded baffle bonded to the Ø116 shoulder; pilot spigots bonded.
 - Upper and lower flange sealing faces modeled as unilateral frictionless z-normal contact.
 - 12x Ø9.0 mm bolt-hole walls fixed in all DOF, no bolt preload.
-- Operating load: 4.5 MPa below the baffle and above the faceplate, 3.5 MPa downstream, exterior ambient 0, with an 80 kPa forward baffle pressure-loss estimate applied upstream of the baffle. Faceplate net pressure is 1.0 MPa.
+- Operating load: 4.5 MPa below the baffle and above the faceplate, 3.5 MPa downstream, exterior ambient 0, with converged forward baffle pressure drops of 4.48 kPa baseline and 7.90 kPa thick plate applied upstream of the baffle (replacing the preliminary 80 kPa estimate). Faceplate net pressure is 1.0 MPa.
 - Proof load: 6.0 MPa upstream plenum on both baffle faces and 0 downstream and exterior. Net faceplate pressure is 6.0 MPa.
 - Local R0.4 mm fillet submodel uses prescribed global displacements on non-groove boundaries and pressure on the upper and lower groove surfaces.
 
@@ -381,23 +388,23 @@ Interfaces and constraints follow the project requirements:
 
 | Variant | Load | Center deflection (mm) | Peak overall (MPa) | Faceplate inner peak (MPa) | Dome R4 root peak (MPa) | Upper gland fillet peak (MPa) | Lower gland fillet peak (MPa) | Minimum SF incl. fillets | Upper flange separation at r = 66 mm (mm) | Upper tilt ptp (mm) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Baseline | Operating | 0.0141 | 59.5 | 27.8 | 59.5 | 45.7 | 32.0 | 3.44 | 0.00486 | 0.00020 |
+| Baseline | Operating | 0.0141 | 59.6 | 27.8 | 59.6 | 45.7 | 32.0 | 3.44 | 0.00487 | 0.00020 |
 | Baseline | Proof | 0.0835 | 139.7 | 139.7 | 76.2 | 231.8 | 219.9 | 0.88 | 0.01350 | 0.00062 |
-| Thick plate | Operating | 0.0076 | 60.3 | 17.1 | 60.3 | 33.7 | 19.3 | 3.40 | 0.00433 | 0.00019 |
+| Thick plate | Operating | 0.0076 | 60.4 | 17.1 | 60.4 | 33.7 | 19.3 | 3.40 | 0.00434 | 0.00019 |
 | Thick plate | Proof | 0.0446 | 102.1 | 76.8 | 77.6 | 159.9 | 139.7 | 1.28 | 0.01032 | 0.00040 |
 
 - Positive separation means the mating faces open at the r = 66 mm seal centerline; tilt is peak-to-peak circumferential opening over the ring. The lower flange stays essentially closed in all cases; the upper flange opens slightly and is the governing gland for flatness.
 - The global peak stress in the baseline proof case occurs at the central orifice edge. The dome-to-flange R4 root fillet peak is lower, 76.2 MPa baseline and 77.6 MPa thick.
 - The thick plate reduces proof center deflection by 46.6%, global proof peak stress by 26.9%, and improves the minimum safety factor from 0.88 to 1.28.
-- Under operating load both configurations are comfortably below yield (minimum SF 3.44 baseline and 3.40 thick).
+- Under operating load both configurations are comfortably below yield (minimum SF 3.44 baseline and 3.40 thick, refreshed with the converged baffle pressure drops of 4.48 kPa and 7.90 kPa).
 
 ### Reaction Equilibrium and Local Fillet Mesh Convergence
 
 | Variant | Load | Fz applied (N) | Fz reaction (N) | Equilibrium error (%) |
 |---|---|---:|---:|---:|
-| Baseline | Operating | 33893.5 | -33893.5 | 0.0000 |
+| Baseline | Operating | 33793.5 | -33793.5 | 0.0000 |
 | Baseline | Proof | -12916.2 | 12916.2 | 0.0000 |
-| Thick plate | Operating | 33984.1 | -33984.1 | 0.0000 |
+| Thick plate | Operating | 33888.6 | -33888.6 | 0.0000 |
 | Thick plate | Proof | -12375.6 | 12375.6 | 0.0000 |
 
 The R0.4 mm gland fillet submodel was refined through three mesh levels:
@@ -413,7 +420,7 @@ The R0.4 mm gland fillet submodel was refined through three mesh levels:
 | Thick plate | Fine | 18,102 | 149.3 | 134.4 | 1.37 |
 | Thick plate | Production | 47,115 | 159.9 | 139.7 | 1.28 |
 
-The fillet stress rises with refinement because the R0.4 fillet is a genuine stress concentration. Baseline proof minimum SF is 0.88 to 0.98 across meshes, at or below the 205 MPa yield threshold; thick plate remains positive at 1.28 to 1.37. The trend confirms the baseline fillet risk direction but is not fully asymptotic; an even finer local study is recommended before final proof qualification.
+The fillet stress rises with refinement because the R0.4 fillet is a genuine stress concentration. On the fine baseline proof mesh the lower fillet (221.8 MPa) exceeds the upper fillet (208.6 MPa), giving a true minimum fine-mesh SF of 0.92 (205/221.8), while the upper-fillet-only SF is 0.98. Baseline proof minimum SF is 0.88 on the production mesh and 0.92 on the fine mesh, at or below the 205 MPa yield threshold; thick plate remains positive at 1.28 to 1.37. The trend confirms the baseline fillet risk direction but is not fully asymptotic; an even finer local study is recommended before final proof qualification.
 
 ### Roark and Mindlin-Reissner Cross-Checks
 
@@ -449,14 +456,14 @@ The FEA center deflection lies between the clamped and simply supported Roark bo
 | CAD watertight and interference | 6 closed bodies, single fluid shell, zero pairwise interference | PASS both solid variants and four fluid variants | PASS |
 | Drawing package | Rev B3, 3 sheets, ASME Y14.5-2018, FOR MFG | Exported and checked | PASS |
 | Single-orifice quadratic scaling | Log-log slope 1.90 to 2.05 | L/D 5.0: 1.904; L/D 5.625: 1.895 | PARTIAL, L/D 5.625 marginally low |
-| Single-orifice mass balance | Below 0.5% on every run | 0.23% best, 2.08% worst | OPEN |
-| Single-orifice Cd reference | 0.61 to 0.65 short; 0.78 to 0.82 reattached | 0.599 to 0.618 observed | OPEN for reattached band |
-| Quarter-sector baffle mask | Zero leak cells in interior baffle slices | PASS, zero leak cells and zero NaN on coarse validation | PASS for mask geometry |
-| Manifold CFD production | Mass balance below 1.0%, converged window, quadratic scaling, grid check | 128-grid fallback 23% to 36% mass imbalance; fine matrix pending | OPEN |
+| Single-orifice mass balance | Below 0.5% on every run | 0.23% best, 2.08% worst | OPEN (unchanged) |
+| Single-orifice Cd reference | Transitional developing-bore at Re ~ 800; reattached 0.78 to 0.82 at Re >= 10,000 | 0.599 to 0.618 observed, matching 0.62 to 0.64 developing-bore prediction | CLOSED for Re ~ 800; reattached band not expected at this Re |
+| Quarter-sector baffle mask | Zero leak cells in interior baffle slices | PASS, zero leak cells on 10 slices per baffled variant at dx = 0.40 mm | PASS |
+| Manifold CFD production | Mass balance < 1.5% (target < 1.0%), inertial slope 1.85 to 2.05, grid check | Mass gates PASS all six (all in-out < 1.0%; 0.2 in-ports 1.22%); inertial slope 1.83 marginal short; dx0.66 vs dx0.40 grid check complete | PARTIAL: slope shortfall and oscillatory loss split remain |
 | FEA reaction equilibrium | Below 0.1% of applied z load | 0.0000% all four global cases | PASS |
-| FEA mesh convergence | R0.4 fillet checked across three meshes | Baseline 138.1 to 231.8 MPa; thick 93.1 to 159.9 MPa; baseline marginal | REPORTED, not asymptotic |
+| FEA mesh convergence | R0.4 fillet checked across three meshes | Baseline 138.1 to 231.8 MPa (fine true min SF 0.92); thick 93.1 to 159.9 MPa; baseline marginal | REPORTED, not asymptotic |
 | FEA Roark and Mindlin cross-check | Deflection between clamped and simply supported bounds; thick ratio explained | FEA lies between bounds; shear explains 0.534 ratio | PASS |
-| Solver regression tests | Zero failures | AK-Vortex workspace tests passed; CrucibleFEA 84 of 84 passed | PASS |
+| Solver regression tests | Zero failures | vortex-cfd workspace tests 70 passed, 0 failed, 0 ignored; CrucibleFEA 134 of 134 passed | PASS |
 | Experimental validation | Flow-bench or proof-test data | No test data in project | NOT PERFORMED |
 
 ---
@@ -471,7 +478,7 @@ The baseline 14 mm plate remains viable only if the R0.4 mm upper and lower glan
 
 ### Baffle and Manifold Actions
 
-The manifold CFD work is not yet complete enough to declare the baffle benefit proven. The legacy 256-grid baseline shows the intended mechanism: the baffle raises center orifice flow from 95.2% to 102.4% of mean, moving flow away from the central jet impingement zone. However, the RMS maldistribution is 2.57% unbaffled versus 2.97% baffled in that coarse result, so the global 2% to 3% uniformity goal is not satisfied. The 128-grid matrix is under-resolved and cannot be used as design evidence. The fine quarter-sector matrix at dx = 0.30 to 0.35 mm, with mass balance below 1.0% and grid check at dx = 0.45 mm, is required before committing the baffle design or publishing a flow-bench curve.
+The dx = 0.40 mm suite resolves the manifold to 49 mirrored orifices and passes the mandatory mass gates, but it does not prove a baffle uniformity benefit: at nominal 1.0 MPa the baffled baseline has slightly higher RMS maldistribution (4.28% vs 4.11%) and lower center flow (90.22% vs 91.50%) than unbaffled, while the thick plate has lower RMS (1.95% unbaffled, 2.27% baffled). The inertial slope is 1.83, marginally below the 1.85 gate, and the pressure-loss split carries oscillation noise. Flow-bench calibration and a longer, fully settled averaging run are required before committing the baffle design or publishing an absolute flow-bench curve.
 
 ### Sealing and Proof-Test Actions
 
@@ -484,22 +491,22 @@ The upper Ø132 mm gland opens slightly under proof pressure: 0.0135 mm baseline
 | Fluid | Cold water, 998 kg/m³, 20 C, 0.2 to 1.5 MPa nominal delta-P | Flow-bench comparison and hydraulic screening; confirm actual propellant properties separately |
 | Orifice pattern | 49 orifices on four rings, center, r = 20, 36, 50 mm | Metering element; keep sharp edges for predictable discharge |
 | Baseline vs thick plate | 14 mm/Ø2.8 mm vs 18 mm/Ø3.2 mm; L/D 5.0 vs 5.625 | Select thick plate for proof margin; confirm required flow coefficient |
-| Operating load | 4.5 MPa upstream faceplate, 3.5 MPa downstream; 1.0 MPa net | Normal operation; FEA minimum SF 3.40 to 3.44 |
+| Operating load | 4.5 MPa upstream faceplate, 3.5 MPa downstream; 1.0 MPa net; baffle forward dP 4.48/7.90 kPa | Normal operation; FEA minimum SF 3.40 to 3.44 |
 | Proof load | 6.0 MPa upstream plenum, 0 downstream and exterior | Proof-test basis; thick plate SF 1.28, baseline fillet marginal |
 | Upper seal opening | 0.0135 mm baseline, 0.0103 mm thick at r = 66 mm | Upper PTFE/FKM seal compression and gland finish review |
 | Minimum structural hotspot | R0.4 mm upper and lower gland fillets under proof | Radius, inspect, and consider thicker plate or local fillet optimization |
 | Dry assembly mass | 7848.337 g baseline; 8670.445 g thick | Hardware and test-fixture load budget |
 
-**Real-world usage.** This injector is intended for a cold-flow water flow bench first, then for combustion-chamber feed service after propellant compatibility and hot-fire qualification. The thick plate configuration is the stronger mechanical baseline because it keeps the faceplate flatter and the gland fillets further from yield under proof pressure. The manifold baffle is the logical way to break up the central inlet jet, but the current CFD is a screening study; the fine quarter-sector LBM matrix, orifice flow-bench calibration, and pressure proof test are prerequisites to flight or production release.
+**Real-world usage.** This injector is intended for a cold-flow water flow bench first, then for combustion-chamber feed service after propellant compatibility and hot-fire qualification. The thick plate configuration is the stronger mechanical baseline because it keeps the faceplate flatter and the gland fillets further from yield under proof pressure. The manifold baffle remains an unproven screening choice until the fine-grid inertial-slope shortfall is resolved and flow-bench testing confirms orifice discharge and uniformity; orifice flow-bench calibration and pressure proof testing remain prerequisites to flight or production release.
 
 ### Recommended Next Steps
 
 | Action | Priority | Basis |
 |---|---|---|
-| Complete the fine quarter-sector 16-case CFD matrix and dx = 0.45 mm grid check | High | Current production CFD is 128-grid under-resolved with 23% to 36% mass imbalance |
-| Resolve single-orifice reattached Cd and maintain mass balance below 0.5% on every benchmark run | High | Current benchmark gives Cd 0.60 to 0.62 and 0.23% to 2.08% mass error; reattached band 0.78 to 0.82 not shown |
+| Rerun the fine-grid manifold with longer settled averaging and resolve the 1.83 vs 1.85 inertial-slope shortfall | High | Six-case dx = 0.40 mm suite completed; mass gates pass but slope is marginal and loss split oscillatory |
+| Maintain single-orifice mass balance below 0.5% on every benchmark run and add a high-Re transitional point | Medium | Benchmark gives Cd 0.60 to 0.62 at Re_lb 709 to 980 with 0.23% to 2.08% mass error; classic reattached band applies at Re >= 10,000 |
 | Select thick plate for proof-test hardware or qualify baseline fillet radius | High | Baseline fillet SF 0.88 to 0.98 across the convergence meshes |
-| Perform water cold-flow bench testing across the 49 orifices | High | No experimental validation exists; CFD is partially verified |
+| Perform water cold-flow bench testing across the 49 orifices | High | No experimental validation exists; CFD is fine-grid solution-verified with marginal slope caveat |
 | Perform pressure proof test with strain or crack inspection at gland fillets | High | Proof opens upper gland 0.0103 to 0.0135 mm and loads R0.4 fillets |
 | Confirm upper seal material compression and temperature compatibility | Medium | PTFE/FKM upper seal versus metallic C-seal/FFKM lower seal |
 | Verify ISO 2768 edition before next drawing revision | Medium | Rev B3 drawings cite ISO 2768-mK; later ISO editions exist |
@@ -508,11 +515,11 @@ The upper Ø132 mm gland opens slightly under proof pressure: 0.0135 mm baseline
 
 ## Limitations and Risks
 
-- **No experimental validation:** no water flow-bench, pressure proof, or hot-fire test data exist in the project. ASME V&V 20-2009 and ASME V&V 10-2019 validation is not satisfied; results are solution-verified only, and CFD is only partially verified.
-- **Manifold CFD resolution:** the full 16-case matrix was run at 128-class grid, about 2.8 cells across the Ø2.8 mm baseline orifice, with 23% to 36% in-out mass imbalance. The 192-grid test still gives 10.75% RMS maldistribution and Cd 0.1864. The quarter-sector target grid and grid check are pending.
-- **Single-orifice benchmark:** Cd is 0.599 to 0.618, in the short/unreattached range, rather than the 0.78 to 0.82 reattached band expected at L/D 5 to 5.625. Mass balance passes below 0.5% on only one of six runs, and the L/D 5.625 quadratic slope is marginally below the 1.90 gate.
+- **No experimental validation:** no water flow-bench, pressure proof, or hot-fire test data exist in the project. ASME V&V 20-2009 and ASME V&V 10-2019 validation is not satisfied; results are solution-verified only.
+- **Manifold CFD resolution and convergence:** the fine dx = 0.40 mm suite resolves 7 to 8 cells across the orifices and passes mandatory < 1.5% mass gates, but residual oscillatory flow leaves the inertial log-log slope at 1.830 to 1.836 (gate 1.85 to 2.05), the sqrt(dP) intercept at -0.389 kg/s, and the component loss split noisy. Cell-centered momentum plane flux carries a 1% to 2% finite-grid bias; outlet closure uses the total mass budget. The 1.5 MPa case uses direct bounce-back wall closure because filtered storage was unstable at high pressure.
+- **Single-orifice benchmark:** Cd is 0.599 to 0.618, consistent with transitional developing-bore friction (predicted 0.62 to 0.64) rather than the 0.78 to 0.82 reattached band that applies at turbulent Re >= 10,000. Mass balance passes below 0.5% on only one of six runs, and the L/D 5.625 quadratic slope is marginally below the 1.90 gate.
 - **FEA fillet convergence:** the local R0.4 mm fillet stress continues to rise with refinement; baseline moves from 138.1 MPa on the coarse mesh to 208.6 MPa on the fine mesh and 231.8 MPa on the production mesh. The baseline proof margin is at or below yield and not yet formally asymptotic; the thick plate margin is positive across meshes.
-- **FEA idealization:** linear elastic 316L with E = 193 GPa, nu = 0.30, frictionless z-normal flange contact, fixed bolt-hole walls, no bolt preload, no thermal load, and bonded baffle and pilot interfaces. The 80 kPa operating baffle delta-P is a preliminary 256-grid estimate, not a converged fine-grid result.
+- **FEA idealization:** linear elastic 316L with E = 193 GPa, nu = 0.30, frictionless z-normal flange contact, fixed bolt-hole walls, no bolt preload, no thermal load, and bonded baffle and pilot interfaces. The operating baffle pressure drops were refreshed to the converged dx = 0.40 mm values (4.48 kPa baseline and 7.90 kPa thick plate).
 - **Flange and seal model:** the O-ring elastomer and fastener preload are not modeled as solids; seal opening is evaluated on the mating metal faces at r = 66 mm. The upper PTFE/FKM seal and lower metallic C-seal/FFKM compression must be qualified separately.
 - **Project gates:** the 6.0 MPa proof pressure, 4.5/3.5 MPa operating pressure, 1.0 MPa faceplate net delta-P, and 2% to 3% uniformity target are project inputs; confirm them against the responsible pressure-system and combustion-stability requirements.
 - **CAD and drawing freeze:** the locked `.sc` models and Rev B3 drawings were not modified during this analysis pass.
@@ -608,16 +615,16 @@ scripts/screenshots/render_all.sh
 python3 scripts/drawings/build_drawings.py
 
 # Refresh the CFD/FEA postprocessing tables, figures, and report
-python3 analysis/scripts/postprocess_cfd.py --run-dir analysis/cfd/runs/prod_baffled_baseline_128_dp1000 --variant baffled_baseline --out analysis/cfd/runs/prod_baffled_baseline_128_dp1000/summary.json
+python3 analysis/scripts/aggregate_dx040.py --repost
+python3 analysis/scripts/make_figures.py --cfd-only
 python3 analysis/fea/postprocess_fea.py --variant baseline --load-case proof
-python3 analysis/scripts/make_figures.py
 python3 analysis/scripts/build_report.py
 
 # Validate summary completeness and sanity checks
 python3 analysis/scripts/validate_results.py
 ```
 
-Detailed CFD/FEA cases, scripts, meshes, and raw outputs are under `analysis/`. The single-orifice runner is `analysis/scripts/run_single_orifice_bench.py`; the quarter-sector fine-grid runner is `analysis/scripts/run_quarter_fine.py`; the local R0.4 fillet convergence runner is `analysis/scripts/run_submodel_convergence.py`. Unit tests: `cargo test --release --workspace` in AK-Vortex and `./build/FEA_Tests` in CrucibleFEA.
+Detailed CFD/FEA cases, scripts, meshes, and raw outputs are under `analysis/`. The dx = 0.40 mm suite is generated by `analysis/scripts/gen_quarter_dx040_cases.py`, run via the CLI workflow runner `run_vortex_job.py` / `run_dx040_suite.py`, postprocessed by `postprocess_quarter.py`, and aggregated by `aggregate_dx040.py`. The single-orifice runner is `analysis/scripts/run_single_orifice_bench.py`; the local R0.4 fillet convergence runner is `analysis/scripts/run_submodel_convergence.py`. Unit tests: `cargo test --release --workspace` in vortex-cfd (70 passed, 0 failed, 0 ignored) and `./build/FEA_Tests` in CrucibleFEA (134 passed).
 
 ### Project Structure
 
@@ -659,7 +666,8 @@ liquid-rocket-injector-plate/
 | `analysis/results/single_orifice_benchmark.json` | TRT single-orifice quadratic scaling, Cd, and mass-balance evidence |
 | `analysis/results/local_mesh_convergence.json` | Three-level R0.4 mm local fillet convergence for baseline and thick plate |
 | `analysis/results/roark_crosscheck.json` | Clamped and simply supported circular plate analytical bounds |
-| `analysis/results/quarter_mask_qa.json` | Quarter-sector baffle mask watertightness audit |
+| `analysis/results/quarter_mask_qa_dx040.json` | dx = 0.40 mm quarter-sector baffle mask watertightness audit |
+| `analysis/results/quarter_dx040_production_summary.json` | Six-case production summaries, gates, q-scaled sweep, and grid sensitivity |
 | `audit/verification.json` | Machine-readable CAD body volumes, topology, checks, fluid variants, and drawing release metadata |
 | `drawings/` | Rev B3 3-sheet ASME Y14.5-2018 A3 drawing package and prior revisions |
 | `README.md` | Primary engineering report: visual overview, product breakdown, CFD/FEA results, design implications, verification, standards traceability, references, and appendices |

@@ -8,7 +8,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 FIG = ROOT / "analysis/figures"
-CFD = ROOT / "analysis/cfd/runs"
+CFD = ROOT / "analysis/cfd/quarter_runs"
+RES = ROOT / "analysis/results"
 FEA = ROOT / "analysis/fea/runs"
 
 VARIANTS = [
@@ -17,7 +18,14 @@ VARIANTS = [
     "unbaffled_thick_plate",
     "baffled_thick_plate",
 ]
-TARGETS = [200, 500, 1000, 1500]
+NATIVE = [
+    ("unbaffled_baseline", 1000, "dx040_unbaffled_baseline_dp1000"),
+    ("baffled_baseline", 1000, "dx040_baffled_baseline_dp1000"),
+    ("unbaffled_thick_plate", 1000, "dx040_unbaffled_thick_plate_dp1000"),
+    ("baffled_thick_plate", 1000, "dx040_baffled_thick_plate_dp1000"),
+    ("baffled_thick_plate", 200, "dx040_baffled_thick_plate_dp200"),
+    ("baffled_thick_plate", 1500, "dx040_baffled_thick_plate_dp1500"),
+]
 
 errors = []
 warnings = []
@@ -29,7 +37,6 @@ def check(cond, msg, warning=False):
 
 
 def main():
-    # Figures
     for name in [
         "fig1_orifice_maldistribution.png",
         "fig2_flow_bench_curve.png",
@@ -42,65 +49,108 @@ def main():
         p = FIG / name
         check(p.exists() and p.stat().st_size > 10000, f"missing figure {name}")
 
-    # CFD summaries
     rows = []
-    for v in VARIANTS:
-        m_by_dp = []
-        for t in TARGETS:
-            p = CFD / f"prod_{v}_128_dp{t}" / "summary.json"
-            if not p.exists():
-                errors.append(f"missing CFD summary {v} dp{t}")
-                continue
-            s = json.loads(p.read_text())
-            m = s["maldistribution"]
-            ports = m["port_flows"]
-            check(len(ports) == 49, f"{v} dp{t}: expected 49 ports got {len(ports)}")
-            counts = {}
-            for port in ports:
-                counts[port["ring"]] = counts.get(port["ring"], 0) + 1
-            check(
-                counts == {"Center": 1, "Ring 1": 8, "Ring 2": 16, "Ring 3": 24},
-                f"{v} dp{t}: ring counts {counts}",
+    summaries = {}
+    for v, t, rdname in NATIVE:
+        p = CFD / rdname / "summary.json"
+        if not p.exists():
+            errors.append(f"missing CFD summary {rdname}")
+            continue
+        s = json.loads(p.read_text())
+        summaries[(v, t)] = s
+        m = s["maldistribution"]
+        ports = m["port_flows"]
+        check(len(ports) == 49, f"{rdname}: expected 49 ports got {len(ports)}")
+        counts = {}
+        for port in ports:
+            counts[port["ring"]] = counts.get(port["ring"], 0) + 1
+        check(
+            counts == {"Center": 1, "Ring 1": 8, "Ring 2": 16, "Ring 3": 24},
+            f"{rdname}: ring counts {counts}",
+        )
+        check(
+            math.isfinite(s["dp_total_mpa"]) and s["dp_total_mpa"] > 0,
+            f"{rdname}: invalid dp {s['dp_total_mpa']}",
+        )
+        check(
+            math.isfinite(s["mass_flow_in_kg_s"]) and s["mass_flow_in_kg_s"] > 0,
+            f"{rdname}: invalid mass flow",
+        )
+        lb = s["loss_breakdown"]
+        tot_pct = lb["inlet_dome_pct"] + lb["baffle_pct"] + lb["orifices_pct"]
+        check(abs(tot_pct - 100.0) < 1e-3, f"{rdname}: loss split sums to {tot_pct}")
+        check(
+            s["mass_err_in_out_pct"] < 1.5,
+            f"{rdname}: in-out mass error {s['mass_err_in_out_pct']:.2f}% exceeds 1.5%",
+        )
+        check(
+            s["mass_err_in_ports_pct"] < 1.5,
+            f"{rdname}: in-ports mass error {s['mass_err_in_ports_pct']:.2f}% exceeds 1.5%",
+        )
+        if s["mass_err_in_out_pct"] >= 1.0 or s["mass_err_in_ports_pct"] >= 1.0:
+            warnings.append(
+                f"{rdname}: mass error above 1.0% target "
+                f"({s['mass_err_in_out_pct']:.2f}% / {s['mass_err_in_ports_pct']:.2f}%)"
             )
-            check(
-                math.isfinite(s["dp_total_mpa"]) and s["dp_total_mpa"] > 0,
-                f"{v} dp{t}: invalid dp {s['dp_total_mpa']}",
+        rows.append(
+            (
+                rdname,
+                s["dp_total_mpa"],
+                s["mass_flow_in_kg_s"],
+                s["cd_overall"],
+                s["cd_orifice"],
+                s["reynolds_orifice"],
+                m["rms_pct"],
+                m["max_pct"],
+                s["mass_err_in_out_pct"],
+                s["mass_err_in_ports_pct"],
             )
-            check(
-                math.isfinite(s["mass_flow_in_kg_s"]) and s["mass_flow_in_kg_s"] > 0,
-                f"{v} dp{t}: invalid mass flow",
-            )
-            lb = s["loss_breakdown"]
-            tot_pct = lb["inlet_dome_pct"] + lb["baffle_pct"] + lb["orifices_pct"]
-            check(
-                abs(tot_pct - 100.0) < 1e-3, f"{v} dp{t}: loss split sums to {tot_pct}"
-            )
-            if s["mass_err_in_out_pct"] > 2.0:
-                warnings.append(
-                    f"{v} dp{t}: in-out mass imbalance {s['mass_err_in_out_pct']:.2f}%"
-                )
-            rows.append(
-                (
-                    v,
-                    t,
-                    s["dp_total_mpa"],
-                    s["mass_flow_in_kg_s"],
-                    s["cd_overall"],
-                    s["cd_orifice"],
-                    s["reynolds_orifice"],
-                    m["rms_pct"],
-                    m["max_pct"],
-                    s["mass_err_in_out_pct"],
-                    s["mass_err_in_ports_pct"],
-                )
-            )
-            m_by_dp.append((t, s["mass_flow_in_kg_s"]))
-        m_by_dp.sort()
-        for i in range(1, len(m_by_dp)):
-            check(
-                m_by_dp[i][1] > m_by_dp[i - 1][1],
-                f"{v}: mass flow not increasing with target delta-P",
-            )
+        )
+
+    # Inertial scaling across native baffled_thick_plate points
+    bt = [
+        summaries[("baffled_thick_plate", t)]
+        for t in (200, 1000, 1500)
+        if ("baffled_thick_plate", t) in summaries
+    ]
+    if len(bt) == 3:
+        import numpy as np
+
+        dp = np.array([s["dp_total_mpa"] for s in bt])
+        m = np.array([s["mass_flow_in_kg_s"] for s in bt])
+        slope_m_vs_dp = np.polyfit(np.log(dp), np.log(m), 1)[0]
+        slope = 1.0 / slope_m_vs_dp
+        check(
+            1.85 <= slope <= 2.05,
+            f"baffled_thick_plate inertial log-log dP-vs-m slope {slope:.3f} outside 1.85 to 2.05",
+        )
+        check(slope == slope, "nan slope")
+    else:
+        errors.append("missing one or more native baffled_thick_plate scaling points")
+
+    # Coarse vs fine grid sensitivity
+    coarse_p = CFD / "test_bb_coarse_long" / "summary.json"
+    check(coarse_p.exists(), "missing dx=0.66 coarse validation summary")
+    if coarse_p.exists() and ("baffled_baseline", 1000) in summaries:
+        c = json.loads(coarse_p.read_text())
+        f = summaries[("baffled_baseline", 1000)]
+        check(
+            c["grid"]["dx_mm"] > f["grid"]["dx_mm"],
+            "coarse dx not larger than fine dx",
+        )
+
+    # Mask QA
+    mq = RES / "quarter_mask_qa_dx040.json"
+    if not mq.exists():
+        mq = RES / "quarter_mask_qa.json"
+    check(mq.exists(), "missing quarter mask QA json")
+    if mq.exists():
+        d = json.loads(mq.read_text())
+        if "max_leak_cells" in d:
+            check(d["max_leak_cells"] == 0, "quarter mask leak cells present")
+        else:
+            for sl in d.get("slices", {}).values():
+                check(sl.get("leak_cells", 0) == 0, "quarter mask leak cells present")
 
     # FEA metrics
     for v in ["baseline", "thick_plate"]:
@@ -123,15 +173,15 @@ def main():
                     f"FEA {v} {lc} missing local fillet result",
                 )
     check(
-        (ROOT / "analysis/results/roark_crosscheck.json").exists(),
+        (RES / "roark_crosscheck.json").exists(),
         "missing Roark crosscheck",
     )
 
-    print("CFD summary rows:")
+    print("CFD native summary rows:")
     for row in rows:
         print(
-            "  %-24s dp%-4d dp=%6.4f MPa m=%6.4f kg/s Cd=%6.4f Cd_or=%6.4f Re=%8.0f rms=%5.2f%% max=%5.2f%% mass_err=%5.2f%%/%5.2f%%"
-            % row
+            "  %-42s dp=%6.4f MPa m=%6.4f kg/s Cd=%6.4f Cd_or=%6.4f Re=%8.0f "
+            "rms=%5.2f%% max=%5.2f%% mass_err=%5.2f%%/%5.2f%%" % row
         )
     print(f"checks: {len(errors)} errors, {len(warnings)} warnings")
     for w in warnings:
