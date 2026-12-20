@@ -13,6 +13,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.gridspec import GridSpec
 from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
 from matplotlib.tri import Triangulation
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -290,14 +291,18 @@ def fig2_flow_bench(summaries):
         loc="upper left",
     )
     axes[1].axhspan(
-        0.61, 0.65, color="gray", alpha=0.15, label="classic short/orifice Cd 0.61-0.65"
+        0.61,
+        0.65,
+        color="gray",
+        alpha=0.15,
+        label="classic short/unreattached Cd 0.61 to 0.65",
     )
     axes[1].axhspan(
         0.78,
         0.82,
-        color="purple",
-        alpha=0.10,
-        label="classic reattached L/D~5.6 Cd 0.78-0.82",
+        color="pink",
+        alpha=0.18,
+        label="classic turbulent reattached L/D ~ 5.6 Cd 0.78 to 0.82",
     )
     axes[1].set_xlabel("Orifice Reynolds number (mirrored 49-orifice flux)")
     axes[1].set_ylabel("Discharge coefficient Cd")
@@ -355,8 +360,20 @@ def fig2_flow_bench(summaries):
             ms=5,
             label="q-scaled orifice-only (open square)",
         ),
+        Patch(
+            facecolor="gray",
+            alpha=0.25,
+            edgecolor="none",
+            label="classic short/unreattached Cd 0.61 to 0.65",
+        ),
+        Patch(
+            facecolor="pink",
+            alpha=0.35,
+            edgecolor="none",
+            label="classic turbulent reattached L/D ~ 5.6 Cd 0.78 to 0.82",
+        ),
     ]
-    axes[1].legend(fontsize=6.5, loc="best", handles=style_right)
+    axes[1].legend(fontsize=6.2, loc="upper right", handles=style_right)
     fig.tight_layout()
     fig.savefig(FIG / "fig2_flow_bench_curve.png", dpi=300)
     plt.close(fig)
@@ -442,7 +459,6 @@ def fig3_loss_breakdown(summaries):
                 va="bottom",
                 color="black",
                 fontsize=6,
-                rotation=90,
             )
         if baffle[i] > 0:
             if baffle[i] > 0.08 * top:
