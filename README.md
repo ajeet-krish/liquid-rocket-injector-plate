@@ -87,7 +87,7 @@ A parametric multi-body SolidCraft assembly of a liquid rocket injector: domed p
     <td width="50%" align="center">
       <img src="analysis/figures/fig5a_cfd_midplane_streamlines.png" alt="XZ mid-plane CFD velocity magnitude and streamlines for unbaffled and baffled baseline" width="100%"/>
       <br/>
-      <em>XZ mid-plane speed and streamlines: unbaffled inlet jet impingement (top) versus baffled diffused plenum flow (bottom)</em>
+      <em>XZ mid-plane speed and streamlines: unbaffled inlet jet impingement (left) versus baffled diffused plenum flow (right)</em>
     </td>
     <td width="50%" align="center">
       <img src="analysis/figures/fig5b_orifice_exit_velocity_map.png" alt="Orifice exit velocity uniformity maps" width="100%"/>

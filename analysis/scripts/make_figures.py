@@ -611,7 +611,7 @@ def fig5a_cfd_midplane(summaries):
         ("unbaffled_baseline", "Unbaffled baseline"),
         ("baffled_baseline", "Baffled baseline"),
     ]
-    fig, axes = plt.subplots(2, 1, figsize=(8.8, 11.4), dpi=260, sharex=True)
+    fig, axes = plt.subplots(1, 2, figsize=(14.8, 6.6), dpi=260, sharey=True)
     any_data = False
     for ax, (v, label) in zip(axes, pairs):
         s = summaries.get((v, 1000))
@@ -693,9 +693,10 @@ def fig5a_cfd_midplane(summaries):
             fontweight="bold",
             fontsize=9.5,
         )
-        ax.set_ylabel("CAD Z (mm)")
+        if ax is axes[0]:
+            ax.set_ylabel("CAD Z (mm)")
+        ax.set_xlabel("CAD X (mm)")
         fig.colorbar(im, ax=ax, fraction=0.035, pad=0.02, label="|U| (m/s)")
-    axes[-1].set_xlabel("CAD X (mm)")
     if not any_data:
         print("fig5a skipped")
         plt.close(fig)
